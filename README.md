@@ -13,6 +13,7 @@
 - কপি/পেজ ও একক মূল্য দিয়ে আনুমানিক মোট হিসাব
 - কাজ Local Storage-এ সংরক্ষণ, তালিকা দেখা, আগের ফর্ম পুনরায় ব্যবহার, কাজের অবস্থা পরিবর্তন এবং মুছে ফেলা
 - কাজের তালিকা CSV এবং JSON ব্যাকআপ হিসেবে ডাউনলোড; JSON ব্যাকআপ থেকে কাজ ফিরিয়ে আনা
+- লোকাল ছবি এডিটর: ছবি রিসাইজ, ৯০°/১৮০°/২৭০° ঘোরানো, brightness পরিবর্তন, grayscale এবং JPG/PNG ডাউনলোড
 
 ## চালানো
 
@@ -20,7 +21,7 @@ GitHub Pages সক্রিয় থাকলে repository root-এর `index.ht
 
 ## গুরুত্বপূর্ণ সীমাবদ্ধতা
 
-এটি এখনো browser-only prototype। সংরক্ষিত কাজ, ছবি ও ডেটা একই browser/device-এর মধ্যে সীমাবদ্ধ; স্বয়ংক্রিয় cloud sync নেই। JSON backup অন্য ডিভাইসে স্থানান্তরের একটি উপায়, কিন্তু এটি online database নয়। Login, নিরাপদ user roles, shared database, cloud storage, payment, পূর্ণাঙ্গ PDF merge/split, advanced photo editor, inventory/accounting, school management এবং organization multi-user dashboard এখনো তৈরি হয়নি। সরকারি পোর্টালে OTP/password ব্যবহারকারী নিজে নিয়ন্ত্রণ করবেন; এই সাইট সেগুলো সংগ্রহ বা স্বয়ংক্রিয়ভাবে জমা দেয় না।
+এটি এখনো browser-only prototype। সংরক্ষিত কাজ, ছবি ও ডেটা একই browser/device-এর মধ্যে সীমাবদ্ধ; স্বয়ংক্রিয় cloud sync নেই। JSON backup অন্য ডিভাইসে স্থানান্তরের একটি উপায়, কিন্তু এটি online database নয়। Login, নিরাপদ user roles, shared database, cloud storage, payment, PDF merge/split, background removal, advanced layer-based photo editor, inventory/accounting, school management এবং organization multi-user dashboard এখনো তৈরি হয়নি। সরকারি পোর্টালে OTP/password ব্যবহারকারী নিজে নিয়ন্ত্রণ করবেন; এই সাইট সেগুলো সংগ্রহ বা স্বয়ংক্রিয়ভাবে জমা দেয় না।
 
 ## পরবর্তী ধাপ
 
