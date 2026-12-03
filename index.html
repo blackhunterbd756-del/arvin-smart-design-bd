@@ -64,6 +64,30 @@ html{background:#f4f7fb}body{background:linear-gradient(145deg,#f8fafc,#edf3fa)!
 @media(max-width:760px){.app{padding:10px!important}.layout{display:flex!important;flex-direction:column!important}.side{order:0;position:static!important}.main{order:1}.top{align-items:center}.nav{font-size:13px}.hero{padding:20px!important}}
 @media(max-width:520px){.top{flex-wrap:wrap}.top-actions{width:100%}.top-actions .btn{flex:1}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.services{grid-template-columns:repeat(2,minmax(0,1fr))}.service{min-width:0}.formgrid{grid-template-columns:1fr!important}.field.full{grid-column:auto!important}}
 
+/* ARVIN premium identity, page motion and live preview */
+:root{--bg:#f5f8fc;--panel:#fff;--line:#dfe7f1;--blue:#2459d3;--cyan:#0c9fa5;--ink:#17243a;--muted:#64748b}
+body{background:radial-gradient(circle at 92% 2%,#dcecff 0,transparent 28%),linear-gradient(145deg,#fbfdff,#eef3fa)!important;color:#17243a!important}
+.top{padding:14px 18px!important;background:#ffffffed!important;border:1px solid #e5ebf3!important;box-shadow:0 12px 32px #203b6010!important}
+.logo{position:relative;isolation:isolate;background:linear-gradient(135deg,#1748bd,#0da7a5)!important;color:white!important;box-shadow:0 0 0 5px #eaf1ff,0 0 24px #2e73e766!important;animation:logoGlow 3.8s ease-in-out infinite}
+.logo:after{content:"";position:absolute;inset:-5px;border:1px solid #60a5fa;border-radius:18px;opacity:.55;animation:ringGlow 3s ease-in-out infinite;z-index:-1}
+@keyframes logoGlow{50%{box-shadow:0 0 0 5px #eaf1ff,0 0 30px #0ea5a566!important}}
+@keyframes ringGlow{50%{transform:scale(1.12);opacity:.08}}
+.brand h1{letter-spacing:.7px;color:#142747!important;text-shadow:0 1px #fff}
+.view.active{animation:pageIn .32s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.btn,.service,.nav{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover,.service:hover{transform:translateY(-2px);box-shadow:0 9px 22px #2459d326}
+.btn:active,.service:active{transform:scale(.98)}
+.btn.primary{background:linear-gradient(115deg,#2459d3,#0c9fa5)!important;color:#fff!important}
+.panel,.side,.stat,.hero{border:1px solid #e3eaf3!important;box-shadow:0 10px 30px #1b35550b!important}
+.live-preview-card{border:1px solid #dce7f4;border-radius:16px;padding:12px;background:linear-gradient(135deg,#f7faff,#fff)}
+.live-preview-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;color:#18345d}
+.live-preview-head span{font-size:12px;color:#0b8992}
+.live-preview-card .previewwrap{max-height:430px;overflow:auto}
+.live-preview-card .paper{min-height:300px;padding:22px;width:100%;box-shadow:0 5px 20px #203b6010}
+@media(max-width:520px){.live-preview-head{align-items:flex-start;flex-direction:column}.live-preview-card{padding:9px}.live-preview-card .paper{padding:14px;min-height:240px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -101,7 +125,7 @@ html{background:#f4f7fb}body{background:linear-gradient(145deg,#f8fafc,#edf3fa)!
   <div class="field"><label>কপি / পেজ সংখ্যা</label><input id="copies" type="number" min="1" value="1"></div>
   <div class="field"><label>রঙ</label><select id="colorMode"><option>সাদা-কালো</option><option>কালার</option></select></div>
   <div class="field full"><label>ডকুমেন্টের শিরোনাম</label><input id="docTitle" placeholder="যেমন: চাকরির আবেদন / প্রিন্ট অর্ডার"></div>
-  <div class="field full"><label>কোন ধরনের ফরম / কাগজ বানাবেন?</label><select id="docTemplate" onchange="renderTemplateFields()"><option value="shop-order">দোকানের কাজের অর্ডার</option><option value="office-challan">অফিস কপি / ডেলিভারি চালান</option><option value="money-receipt">মানি রিসিট</option><option value="job-application">চাকরির আবেদন</option><option value="admission">ভর্তি আবেদন</option><option value="cv">CV / বায়োডাটা</option><option value="member-form">সংগঠনের সদস্য ভর্তি</option><option value="member-card">সদস্য পরিচয়পত্র</option><option value="committee">কমিটি তালিকা</option><option value="meeting">সভা / কার্যবিবরণী</option><option value="notice">সংগঠনের নোটিশ</option><option value="donation">চাঁদা / অনুদান রসিদ</option><option value="certificate">প্রত্যয়নপত্র / সার্টিফিকেট</option><option value="marksheet">মার্কশিট</option><option value="id-card">আইডি কার্ড</option></select><span class="hint">নির্বাচিত ডকুমেন্ট অনুযায়ী আলাদা তথ্যের ঘর আসবে।</span></div><div class="field full"><div id="templateFields" class="formgrid"></div></div>
+  <div class="field full"><label>কোন ধরনের ফরম / কাগজ বানাবেন?</label><select id="docTemplate" onchange="renderTemplateFields()"><option value="shop-order">দোকানের কাজের অর্ডার</option><option value="office-challan">অফিস কপি / ডেলিভারি চালান</option><option value="money-receipt">মানি রিসিট</option><option value="job-application">চাকরির আবেদন</option><option value="admission">ভর্তি আবেদন</option><option value="cv">CV / বায়োডাটা</option><option value="member-form">সংগঠনের সদস্য ভর্তি</option><option value="member-card">সদস্য পরিচয়পত্র</option><option value="committee">কমিটি তালিকা</option><option value="meeting">সভা / কার্যবিবরণী</option><option value="notice">সংগঠনের নোটিশ</option><option value="donation">চাঁদা / অনুদান রসিদ</option><option value="certificate">প্রত্যয়নপত্র / সার্টিফিকেট</option><option value="marksheet">মার্কশিট</option><option value="id-card">আইডি কার্ড</option></select><span class="hint">নির্বাচিত ডকুমেন্ট অনুযায়ী আলাদা তথ্যের ঘর আসবে।</span></div><div class="field full"><div id="templateFields" class="formgrid"></div></div><div class="field full"><div class="live-preview-card"><div class="live-preview-head"><b>✨ আপনার ডিজাইনের লাইভ নমুনা</b><span>লিখলেই সঙ্গে সঙ্গে বদলাবে</span></div><div class="previewwrap"><article id="livePaper" class="paper"></article></div></div></div>
   <div class="field full"><label>বিস্তারিত লেখা</label><textarea id="details" placeholder="যে লেখা বা নির্দেশনা প্রিন্টে দেখাতে চান..."></textarea></div>
   <div class="field full"><label>ডকুমেন্টে ছবি যুক্ত করুন</label><div class="uploadbox"><input id="jobImage" type="file" accept="image/*"><div class="hint">ব্যক্তির ছবি / CV / আইডি কার্ডের ছবি।</div></div></div><div class="field"><label>প্রতিষ্ঠান / সংগঠনের লোগো</label><input id="logoImage" type="file" accept="image/*"></div><div class="field"><label>স্বাক্ষর / সিলের ছবি</label><input id="signatureImage" type="file" accept="image/*"><span class="hint">স্বাক্ষর/সিলের ছবি থাকলে প্রিন্টে যুক্ত হবে।</span></div>
  </div>
@@ -149,7 +173,7 @@ const templateConfig={
 function renderTemplateFields(){const key=document.getElementById('docTemplate')?.value||'shop-order',cfg=templateConfig[key],host=document.getElementById('templateFields');if(!host||!cfg)return;const longFields=['items','committeeRows','attendees','agenda','decisions','applicationBody','noticeBody','certificateBody','subjects'];host.innerHTML=cfg.fields.map(([id,label])=>{const long=longFields.includes(id),placeholder=long?'প্রতি লাইনে একটি করে লিখুন...':'এখানে '+label+' লিখুন';return '<div class="field '+(long?'full':'')+'"><label>'+esc(label)+'</label>'+(long?'<textarea data-template-field="'+id+'" placeholder="'+placeholder+'"></textarea>':'<input data-template-field="'+id+'" placeholder="'+placeholder+'" autocomplete="off">')+'<span class="hint">প্রয়োজন না হলে ফাঁকা রাখতে পারেন।</span></div>'}).join('')}
 function templateValues(){const out={};document.querySelectorAll('[data-template-field]').forEach(el=>out[el.dataset.templateField]=el.value.trim());return out}
 function lineRows(value,heads){const lines=String(value||'').split(/\\n+/).map(x=>x.trim()).filter(Boolean);return '<table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+lines.map((line,i)=>{const parts=line.split(/\\s*[—|,-]\\s*/);return '<tr><td>'+(i+1)+'</td>'+heads.slice(1).map((h,j)=>'<td>'+esc(parts[j]||'—')+'</td>').join('')+'</tr>'}).join('')+'</tbody></table>'}
-function buildPreview(){
+function buildPreview(openPrint=true){
  const val=id=>document.getElementById(id).value,key=val('docTemplate'),cfg=templateConfig[key]||templateConfig['shop-order'],data=templateValues(),title=val('docTitle')||cfg.title;
  const img=attachedImage?'<img class="photo" src="'+attachedImage+'" alt="সংযুক্ত ছবি">':'';
  const logo=attachedLogo?'<img src="'+attachedLogo+'" alt="প্রতিষ্ঠানের লোগো" style="width:76px;height:76px;object-fit:contain;display:block;margin:0 auto 8px">':'';
@@ -183,17 +207,19 @@ function buildPreview(){
  }
  if(key!=='member-card'&&key!=='id-card')body+='<div class="signrow"><span>প্রস্তুতকারীর স্বাক্ষর</span><span>'+(key==='member-form'?'আবেদনকারীর স্বাক্ষর':'কর্তৃপক্ষের স্বাক্ষর ও সিল')+'</span></div>'+sign;
  body+='<p class="print-foot">প্রস্তুতকৃত ডকুমেন্ট • '+esc(new Date().toLocaleDateString('bn-BD'))+'</p>';
- document.getElementById('paper').innerHTML=body;showView('print');
+ document.getElementById('paper').innerHTML=body;const live=document.getElementById('livePaper');if(live)live.innerHTML=body;if(openPrint)showView('print');
 }
 function resetJob(){document.querySelectorAll('[data-template-field]').forEach(e=>e.value='');['customer','phone','copies','docTitle','details'].forEach(id=>document.getElementById(id).value=id==='copies'?'1':'');['jobImage','logoImage','signatureImage'].forEach(id=>document.getElementById(id).value='');attachedImage='';attachedLogo='';attachedSignature='';}
 let photoSource=null,photoFileName='photo';
 function drawPhoto(){if(!photoSource)return;const w=Math.max(1,Math.min(6000,Number(document.getElementById('photoWidth').value)||photoSource.naturalWidth)),h=Math.max(1,Math.min(6000,Number(document.getElementById('photoHeight').value)||photoSource.naturalHeight)),rot=Number(document.getElementById('photoRotate').value),canvas=document.getElementById('photoCanvas'),ctx=canvas.getContext('2d'),sw=photoSource.naturalWidth,sh=photoSource.naturalHeight;canvas.width=w;canvas.height=h;ctx.save();ctx.translate(w/2,h/2);ctx.rotate(rot*Math.PI/180);const rotated=(rot%180)!==0;const dw=rotated?h:w,dh=rotated?w:h;ctx.filter='brightness('+document.getElementById('photoBrightness').value+'%)'+(document.getElementById('photoGray').checked?' grayscale(1)':'');ctx.drawImage(photoSource,-dw/2,-dh/2,dw,dh);ctx.restore()}
 function loadPhotoFile(f){const out=document.getElementById('photoResult');if(!f){out.textContent='প্রথমে একটি ছবি নির্বাচন করুন।';return}photoFileName=f.name.replace(/\\.[^.]+$/,'');if(!f.type.startsWith('image/')){photoSource=null;document.getElementById('photoTools').classList.add('hidden');out.textContent=f.name+' • '+Math.round(f.size/1024)+' KB — PDF/অন্যান্য ফাইলের প্রিভিউ বা সম্পাদনা এখনো সমর্থিত নয়।';return}if(f.size>12*1024*1024){alert('ছবির আকার ১২ MB-এর মধ্যে রাখুন।');return}const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{photoSource=img;document.getElementById('photoWidth').value=img.naturalWidth;document.getElementById('photoHeight').value=img.naturalHeight;document.getElementById('photoRotate').value='0';document.getElementById('photoBrightness').value='100';document.getElementById('photoGray').checked=false;document.getElementById('photoTools').classList.remove('hidden');out.textContent=f.name+' • '+Math.round(f.size/1024)+' KB • '+img.naturalWidth+' × '+img.naturalHeight+' px';drawPhoto();URL.revokeObjectURL(url)};img.onerror=()=>{out.textContent='ছবিটি খোলা যায়নি।';URL.revokeObjectURL(url)};img.src=url}
+document.getElementById('job').addEventListener('input',e=>{if(e.target.matches('input,textarea,select'))buildPreview(false)});
+document.getElementById('docTemplate').addEventListener('change',()=>buildPreview(false));
 document.getElementById('photoInput').addEventListener('change',e=>loadPhotoFile(e.target.files[0]));['photoWidth','photoHeight','photoRotate','photoBrightness','photoGray'].forEach(id=>document.getElementById(id).addEventListener('input',drawPhoto));
 document.getElementById('photoDownload').addEventListener('click',()=>{if(!photoSource)return;drawPhoto();const canvas=document.getElementById('photoCanvas'),mime=document.getElementById('photoFormat').value;canvas.toBlob(blob=>{if(!blob)return;const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=photoFileName+'-edited.'+(mime==='image/png'?'png':'jpg');a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)},mime,.92)});
 document.getElementById('photoReset').addEventListener('click',()=>{if(!photoSource)return;document.getElementById('photoWidth').value=photoSource.naturalWidth;document.getElementById('photoHeight').value=photoSource.naturalHeight;document.getElementById('photoRotate').value='0';document.getElementById('photoBrightness').value='100';document.getElementById('photoGray').checked=false;drawPhoto()});
 document.getElementById('langBtn').addEventListener('click',()=>alert('বাংলা ইন্টারফেস সক্রিয় আছে। ইংরেজি ভাষা সংস্করণ পরবর্তী ধাপে যুক্ত হবে।'));
-serviceCards('homeServices',services.slice(0,6));serviceCards('allServices',services);renderTemplateFields();
+serviceCards('homeServices',services.slice(0,6));serviceCards('allServices',services);renderTemplateFields();buildPreview(false);
 
 function getOrders(){try{return JSON.parse(localStorage.getItem('arvin_orders_v1')||'[]')}catch(e){return []}}
 function setOrders(items){localStorage.setItem('arvin_orders_v1',JSON.stringify(items))}
