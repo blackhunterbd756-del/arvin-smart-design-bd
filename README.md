@@ -37,3 +37,8 @@ GitHub Pages সক্রিয় থাকলে repository root-এর `index.ht
 - Add an organization logo, person/team photo, and signature/seal image; edit text, theme color, page size (A4/A5/card/poster), alignment and heading size.
 - Download the complete editable project as JSON and reopen it later; download the current print design as HTML or export its text as TXT.
 - Print layouts are available for A4, A5, cards and poster format. The studio works locally in the browser and does not upload images or sync work between devices.
+
+## Form usability update
+- Clear Bengali instructions and simpler labels across the dashboard and design studio.
+- Mobile screens use a single-column form and larger, easier-to-read inputs.
+- Dynamic document fields include plain-language placeholders and optional-field guidance.
