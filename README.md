@@ -21,7 +21,7 @@ GitHub Pages সক্রিয় থাকলে repository root-এর `index.ht
 
 ## গুরুত্বপূর্ণ সীমাবদ্ধতা
 
-এটি এখনো browser-only prototype। সংরক্ষিত কাজ, ছবি ও ডেটা একই browser/device-এর মধ্যে সীমাবদ্ধ; স্বয়ংক্রিয় cloud sync নেই। JSON backup অন্য ডিভাইসে স্থানান্তরের একটি উপায়, কিন্তু এটি online database নয়। Login, নিরাপদ user roles, shared database, cloud storage, payment, PDF merge/split, background removal, advanced layer-based photo editor, inventory/accounting, school management এবং organization multi-user dashboard এখনো তৈরি হয়নি। সরকারি পোর্টালে OTP/password ব্যবহারকারী নিজে নিয়ন্ত্রণ করবেন; এই সাইট সেগুলো সংগ্রহ বা স্বয়ংক্রিয়ভাবে জমা দেয় না।
+এটি এখনো browser-only prototype। সংরক্ষিত কাজ, ছবি ও ডেটা একই browser/device-এর মধ্যে সীমাবদ্ধ; স্বয়ংক্রিয় cloud sync নেই। JSON backup অন্য ডিভাইসে স্থানান্তরের একটি উপায়, কিন্তু এটি online database নয়। Login, নিরাপদ user roles, shared database, cloud storage, payment এবং multi-user dashboard এখনো তৈরি হয়নি। `pdf-tools.html`-এ ব্রাউজার-ভিত্তিক PDF merge/split আছে; PDF ইঞ্জিন CDN থেকে লোড করতে ইন্টারনেট লাগে, বড় বা password-protected PDF সীমাবদ্ধ হতে পারে। `management.html`-এ দোকানের আয়-ব্যয়, শিক্ষার্থী/ফি/উপস্থিতি এবং সংগঠনের সদস্য তালিকার প্রাথমিক local record, CSV ও JSON backup আছে; এটি পূর্ণ inventory, marksheet automation বা multi-user software নয়। ছবি এডিটরে resize/rotate/brightness/grayscale আছে; background removal ও advanced layer editor নেই। সরকারি পোর্টালে OTP/password ব্যবহারকারী নিজে নিয়ন্ত্রণ করবেন; এই সাইট সেগুলো সংগ্রহ বা স্বয়ংক্রিয়ভাবে জমা দেয় না।
 
 ## পরবর্তী ধাপ
 
