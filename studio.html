@@ -38,6 +38,19 @@ html,body{background:linear-gradient(145deg,#f8fafc,#edf3fa)!important;color:#17
 @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)!important}.editor{order:0}.layout>.panel:last-child{order:1}}
 @media(max-width:560px){.wrap{padding:9px!important}.top{gap:10px}.panel{border-radius:14px!important}.preview-shell{background:#e8edf4!important}}
 
+/* ARVIN brand motion and premium white workspace */
+:root{--bg:#f5f8fc;--panel:#fff;--line:#dfe7f1;--blue:#2459d3;--cyan:#0c9fa5;--muted:#64748b}
+body{background:radial-gradient(circle at 92% 2%,#dcecff 0,transparent 28%),linear-gradient(145deg,#fbfdff,#eef3fa)!important;color:#17243a!important}
+.brand{letter-spacing:.7px;color:#142747!important;text-shadow:0 1px #fff}
+.brand:before{content:"AS";display:inline-grid;place-items:center;width:38px;height:38px;margin-right:10px;border-radius:12px;color:#fff;background:linear-gradient(135deg,#1748bd,#0da7a5);box-shadow:0 0 20px #2e73e766;vertical-align:middle;animation:logoGlow 3.8s ease-in-out infinite}
+@keyframes logoGlow{50%{box-shadow:0 0 30px #0ea5a566}}
+.btn,.panel{transition:transform .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 9px 22px #2459d326}
+.layout>.panel{animation:pageIn .32s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.btn.primary{background:linear-gradient(115deg,#2459d3,#0c9fa5)!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
 </style></head>
 <body><div class="wrap">
 <header class="top"><div class="brand">✦ ARVIN SMART DESIGN BD <small>DESIGN STUDIO · ফরম, পোস্টার ও অফিসিয়াল ডকুমেন্ট</small></div><div><a class="btn" href="./index.html" style="text-decoration:none">← মূল ড্যাশবোর্ড</a></div></header>
@@ -73,7 +86,7 @@ function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function imgFile(id,key){$(id).addEventListener('change',e=>{const f=e.target.files[0];if(!f){images[key]='';update();return}if(f.size>5*1024*1024){alert('ছবির আকার ৫ MB-এর মধ্যে রাখুন।');e.target.value='';return}const r=new FileReader();r.onload=()=>{images[key]=r.result;update()};r.readAsDataURL(f)})}
 imgFile('logo','logo');imgFile('photo','photo');imgFile('sign','sign');
 function theme(){return {green:['#087d4c','#063a2e','#e5c84d'],blue:['#eaf4ff','#c8e6f5','#164b78'],red:['#a70d20','#280b12','#f5d35d'],navy:['#102b4c','#071426','#e5c84d']}[$('theme').value]}
-function fields(){const k=$('kind').value,isSport=['cricket','football'].includes(k),isSchedule=['fixture','result'].includes(k);$('playersField').classList.toggle('hidden',!isSport);$('rulesField').classList.toggle('hidden',!isSport);$('scheduleField').classList.toggle('hidden',!isSchedule&&k!=='invoice');$('fee').parentElement.classList.toggle('hidden',!isSport);$('nameField').classList.toggle('hidden',['notice','fixture','result'].includes(k));$('bodyField').classList.toggle('hidden',isSport||isSchedule||k==='invoice');$('designationField').classList.toggle('hidden',!['letter','certificate','member','receipt'].includes(k));$('recipientField').classList.toggle('hidden',!['letter','notice','invitation'].includes(k));$('amountField').classList.toggle('hidden',!['receipt','invoice'].includes(k));$('extraField').classList.toggle('hidden',!['member','certificate','receipt','invoice'].includes(k));update()}
+function fields(){const k=$('kind').value,isSport=['cricket','football'].includes(k),isSchedule=['fixture','result'].includes(k),isPoster=['poster','banner'].includes(k),isCard=k==='business';$('playersField').classList.toggle('hidden',!isSport);$('rulesField').classList.toggle('hidden',!isSport);$('scheduleField').classList.toggle('hidden',!isSchedule&&k!=='invoice');$('fee').parentElement.classList.toggle('hidden',!isSport);$('nameField').classList.toggle('hidden',['notice','fixture','result'].includes(k));$('bodyField').classList.toggle('hidden',isSport||isSchedule||k==='invoice'||isCard);$('designationField').classList.toggle('hidden',!['letter','certificate','member','receipt'].includes(k));$('recipientField').classList.toggle('hidden',!['letter','notice','invitation'].includes(k));$('amountField').classList.toggle('hidden',!['receipt','invoice'].includes(k));$('extraField').classList.toggle('hidden',!['member','certificate','receipt','invoice'].includes(k));$('playersField').querySelector('textarea').placeholder='প্রতি লাইনে একজন খেলোয়াড়ের নাম লিখুন';$('scheduleField').querySelector('textarea').placeholder='প্রতি লাইনে একটি ম্যাচ বা কাজ লিখুন';update()}
 
 function update(){const k=$('kind').value,t=theme(),title=esc($('title').value),org=esc($('org').value),addr=esc($('address').value),date=esc($('date').value),phone=esc($('phone').value),fee=esc($('fee').value),name=esc($('name').value),body=esc($('body').value).replace(/\n/g,'<br>'),logo=images.logo?'<img class="doc-logo" src="'+images.logo+'">':'',photo=images.photo?'<img class="hero-photo" src="'+images.photo+'">':'',sign=images.sign?'<img src="'+images.sign+'">':'';
 const p=$('paper');const page=$('pageSize').value;p.className='paper '+((k==='poster'||k==='banner'||page==='poster')?'poster':page==='a5'?'a5':page==='card'?'card':'a4');p.style.background=['poster','banner'].includes(k)?'linear-gradient(145deg,'+t[0]+','+t[1]+')':'white';p.style.color=['poster','banner'].includes(k)?'white':'#172536';p.style.borderColor=t[2];p.style.textAlign=$('textAlign').value;p.style.setProperty('--title-scale',$('titleSize').value==='xlarge'?'1.45':$('titleSize').value==='large'?'1.2':'1');
