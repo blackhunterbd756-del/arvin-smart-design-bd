@@ -17,8 +17,8 @@ const get=k=>{try{return JSON.parse(localStorage.getItem(keys[k])||'[]')}catch{r
 const set=(k,v)=>localStorage.setItem(keys[k],JSON.stringify(v));
 const money=n=>'৳'+Number(n||0).toLocaleString('bn-BD');
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.querySelectorAll('.tab').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.module').forEach(x=>x.classList.toggle('hidden',x.id!==btn.dataset.tab))});
-function render(){const sh=get('shop'),inc=sh.filter(x=>x.type==='আয়').reduce((a,x)=>a+Number(x.amount),0),exp=sh.filter(x=>x.type==='খরচ').reduce((a,x)=>a+Number(x.amount),0);income.textContent=money(inc);expense.textContent=money(exp);profit.textContent=money(inc-exp);
+document.querySelectorAll('.tab').forEach(btn=>btn.onclick=()=>activate(btn.dataset.tab));function activate(key){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===key));document.querySelectorAll('.module').forEach(x=>x.classList.toggle('hidden',x.id!==key))}if(location.hash==='#school'||location.hash==='#org')activate(location.hash.slice(1));
+function render(){const sh=get('shop'),inc=sh.filter(x=>x.type==='আয়').reduce((a,x)=>a+Number(x.amount),0),exp=sh.filter(x=>x.type==='খরচ').reduce((a,x)=>a+Number(x.amount),0);document.getElementById('income').textContent=money(inc);document.getElementById('expense').textContent=money(exp);document.getElementById('profit').textContent=money(inc-exp);
 table('shop', ['তারিখ','ধরন','বিবরণ','নাম/নোট','টাকা'],x=>[x.date,x.type,x.note,x.person,money(x.amount)]);
 table('school',['নাম','শ্রেণি/ব্যাচ','রোল','মোবাইল','ফি','উপস্থিতি'],x=>[x.name,x.className,x.roll,x.phone,money(x.fee),x.attendance]);
 table('org',['নাম','পদবি','মোবাইল','সদস্য নম্বর','তারিখ','নোট'],x=>[x.name,x.role,x.phone,x.memberId,x.date,x.note]);}
