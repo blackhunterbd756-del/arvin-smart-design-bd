@@ -31,3 +31,7 @@ GitHub Pages সক্রিয় থাকলে repository root-এর `index.ht
 5. বাস্তব deployment, mobile testing এবং প্রতিটি ফর্মের print quality যাচাই
 
 কোনো ফিচার সম্পূর্ণ না হলে সেটিকে সম্পূর্ণ বলে দাবি করা হবে না। বাহ্যিক backend বা billing লাগলে আগে তা পরিষ্কারভাবে জানানো হবে।
+## Design Studio
+- `studio.html` opens a dedicated design workspace for promotional/event posters, cricket and football tournament registration forms, and organization letter/application layouts.
+- Add an organization logo, person/team photo, and signature/seal image; edit the text and theme color; preview and print or save as PDF.
+- The studio works locally in the browser. It does not upload images or sync work between devices.
