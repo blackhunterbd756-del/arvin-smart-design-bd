@@ -42,3 +42,6 @@ GitHub Pages সক্রিয় থাকলে repository root-এর `index.ht
 - Clear Bengali instructions and simpler labels across the dashboard and design studio.
 - Mobile screens use a single-column form and larger, easier-to-read inputs.
 - Dynamic document fields include plain-language placeholders and optional-field guidance.
+
+## Visual theme
+- Main dashboard and design studio use a clean premium white interface with blue-teal accents, readable dark text, soft borders and mobile-friendly layouts.
