@@ -26,8 +26,8 @@ GitHub Pages সক্রিয় থাকলে repository root-এর `index.ht
 ## পরবর্তী ধাপ
 
 1. দোকানের কাজের বিস্তারিত line-item, মূল্য তালিকা, customer ledger, আয়-ব্যয় ও রিপোর্ট
-2. ছবি crop/resize, background tools এবং PDF utilities
-3. সংগঠন/স্কুল/অফিসের পৃথক dashboard ও permission workflow
+2. ছবি crop/resize, background tools এবং উন্নত PDF utilities
+3. সংগঠন/স্কুল/অফিসের পৃথক dashboard, marksheet ও permission workflow
 4. নিরাপদ authentication, shared database এবং প্রয়োজন অনুযায়ী cloud file storage
 5. বাস্তব deployment, mobile testing এবং প্রতিটি ফর্মের print quality যাচাই
 
