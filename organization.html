@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>সংগঠন ম্যানেজার | ARVIN SMART DESIGN BD</title>
+<style>
+:root{--navy:#10227a;--blue:#2563eb;--line:#d9e2ef;--bg:#eef3fb;--ink:#17243a;--muted:#64748b;--red:#c62828}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Bengali",system-ui,Arial,sans-serif;font-size:15px}
+.hdr{background:var(--navy);color:#fff}
+.hdr-in{max-width:1300px;margin:auto;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:900}
+.brand b{font-size:20px;display:block}
+.brand small{letter-spacing:1px;opacity:.8;font-size:12px}
+.hlinks a{color:#cfd9ff;font-size:13px;margin-left:14px}
+nav.tabs{background:var(--navy);border-top:1px solid rgba(255,255,255,.15)}
+nav.tabs .in{max-width:1300px;margin:auto;display:flex;overflow-x:auto;padding:0 10px}
+nav.tabs button{background:none;border:0;color:#dbe4ff;padding:14px;font:inherit;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs button.on{color:#fff;border-bottom-color:#fff;font-weight:700}
+main{max-width:1300px;margin:auto;padding:18px}
+h1.pt{font-size:22px;margin:4px 0 14px;color:var(--navy)}
+h2{font-size:17px;margin:0 0 12px;color:var(--navy)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.filters .wide{grid-column:1/-1}
+label.f{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid #c5d1e3;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.big{font-size:17px;padding:13px}
+.btn{border:1px solid #c5d1e3;background:#fff;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer;color:var(--ink)}
+.btn:hover{background:#f3f7fd}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.btn.p:hover{background:#1d4ed8}
+.btn.d{color:var(--red);border-color:#f0b4b4}
+.btn.s{padding:5px 10px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.sp{justify-content:space-between}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.stat small{color:var(--muted)}
+.stat b{display:block;font-size:26px;color:var(--navy);margin-top:4px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{padding:10px;border-bottom:1px solid #e6edf6;text-align:left;font-size:14px;vertical-align:top}
+th{background:#f3f7fd;color:#334155;font-size:13px}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover{background:#f5f9ff}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;background:#e8f0ff;color:#1d4ed8;font-size:12px}
+.tag.off{background:#fde8e8;color:#b91c1c}
+.muted{color:var(--muted)}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.view{display:none}
+.view.on{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.warn{background:#fff7e6;border:1px solid #f5d28a;color:#7a4b00;border-radius:10px;padding:12px 14px;margin-bottom:16px;line-height:1.7}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,.6);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px;z-index:20}
+.modal.on{display:flex}
+.box{background:#fff;border-radius:12px;padding:20px;width:100%;max-width:720px;margin:auto}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fgrid .full{grid-column:1/-1}
+.mcard{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px;background:#fbfdff}
+.mcard pre{white-space:pre-wrap;font:inherit;margin:8px 0 0}
+#printArea{display:none}
+.pdoc{font-family:Arial,"Noto Sans Bengali",sans-serif;color:#000}
+.pdoc h2{text-align:center;margin:0;color:#000;font-size:22px}
+.pdoc .sub{text-align:center;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:16px}
+.pdoc table{min-width:0}
+.pdoc th,.pdoc td{border:1px solid #777;font-size:14px}
+.pdoc .sign{display:flex;justify-content:space-between;margin-top:70px}
+@media(max-width:760px){main{padding:10px}.two,.fgrid{grid-template-columns:1fr}.hlinks a{margin:0 10px 0 0}}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block!important;padding:12mm;background:#fff}}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in">
+ <div class="brand"><div class="logo">AS</div><div><b>সংগঠন ম্যানেজার</b><small>ARVIN SMART DESIGN BD</small></div></div>
+ <div class="hlinks"><a href="index.html">← হোম</a><a href="management.html">ম্যানেজমেন্ট ডেস্ক</a><a href="studio.html">ডিজাইন স্টুডিও</a></div>
+</div></header>
+<nav class="tabs"><div class="in">
+ <button data-v="dash" class="on">ড্যাশবোর্ড</button>
+ <button data-v="mem">সদস্য</button>
+ <button data-v="pay">চাঁদা ও রসিদ</button>
+ <button data-v="meet">সভা ও নোটিশ</button>
+ <button data-v="com">কমিটি</button>
+ <button data-v="rep">রিপোর্ট</button>
+ <button data-v="tools">ব্যাকআপ ও সেটিং</button>
+</div></nav>
+
+<main>
+<!-- DASHBOARD -->
+<section class="view on" id="v-dash">
+ <h1 class="pt">ড্যাশবোর্ড</h1>
+ <div id="backupWarn"></div>
+ <div class="stats">
+  <div class="stat"><small>সক্রিয় সদস্য</small><b id="s1">০</b></div>
+  <div class="stat"><small>এই মাসের আদায়</small><b id="s2">৳০</b></div>
+  <div class="stat"><small>এই বছরের আদায়</small><b id="s3">৳০</b></div>
+  <div class="stat"><small>সভা / নোটিশ</small><b id="s4">০</b></div>
+ </div>
+ <div class="card"><div class="row"><button class="btn p" id="qNewMem">+ নতুন সদস্য</button><button class="btn p" id="qNewPay">+ চাঁদা গ্রহণ</button><button class="btn" id="qNewMeet">+ সভা / নোটিশ</button></div></div>
+ <div class="two">
+  <div class="card"><h2>সাম্প্রতিক চাঁদা</h2><div id="recentPay" class="tw"></div></div>
+  <div class="card"><h2>নতুন সদস্য</h2><div id="recentMem" class="tw"></div></div>
+ </div>
+</section>
+
+<!-- MEMBERS -->
+<section class="view" id="v-mem">
+ <h1 class="pt">সদস্য / খোঁজ</h1>
+ <div class="card">
+  <div class="filters">
+   <div class="wide"><label class="f">খুঁজুন: নাম, নম্বর, মোবাইল, ঠিকানা বা পদবি</label><input id="mq" class="big" placeholder="যেমন: রহিম / 01712..." autocomplete="off"></div>
+   <div><label class="f">পদবি</label><select id="mrole"></select></div>
+   <div><label class="f">সদস্যের ধরন</label><select id="mcat"></select></div>
+   <div><label class="f">রক্তের গ্রুপ</label><select id="mblood"></select></div>
+   <div><label class="f">অবস্থা</label><select id="mstatus"><option value="সক্রিয়">সক্রিয়</option><option value="নিষ্ক্রিয়">নিষ্ক্রিয়</option><option value="">সব</option></select></div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="mclear">ফিল্টার মুছুন</button><span style="flex:1"></span><button class="btn p" id="mnew">+ নতুন সদস্য</button></div>
+ </div>
+ <div class="card">
+  <div class="row sp" style="margin-bottom:10px"><span id="minfo" class="muted"></span><span class="row"><button class="btn s" id="mprev">← আগের</button><button class="btn s" id="mnext">পরের →</button></span></div>
+  <div class="tw"><table><thead><tr><th>নং</th><th>নাম</th><th>পদবি</th><th>ধরন</th><th>মোবাইল</th><th>ঠিকানা</th><th>রক্ত</th><th>মোট চাঁদা</th><th>অবস্থা</th></tr></thead><tbody id="mbody"></tbody></table></div>
+  <p class="muted" style="margin-bottom:0">সারিতে ক্লিক করলে সদস্যের তথ্য খুলবে ও বদলানো যাবে।</p>
+ </div>
+</section>
+
+<!-- PAYMENTS -->
+<section class="view" id="v-pay">
+ <h1 class="pt">চাঁদা ও রসিদ</h1>
+ <div class="card">
+  <h2>নতুন চাঁদা / অনুদান গ্রহণ</h2>
+  <div class="fgrid">
+   <div class="full"><label class="f">সদস্য (নাম বা নম্বর লিখে বেছে নিন)</label><input id="pmem" list="mlist" class="big" placeholder="সদস্য খুঁজুন..." autocomplete="off"><datalist id="mlist"></datalist></div>
+   <div><label class="f">তারিখ</label><input id="pdate" type="date"></div>
+   <div><label class="f">ধরন</label><select id="ptypeNew"></select></div>
+   <div><label class="f">টাকার পরিমাণ</label><input id="pamt" type="number" min="1" inputmode="numeric" placeholder="৳"></div>
+   <div><label class="f">রসিদ নম্বর</label><input id="prno"></div>
+   <div class="full"><label class="f">নোট (ঐচ্ছিক)</label><input id="pnote" placeholder="যেমন: জানুয়ারি ২০২৬ এর চাঁদা"></div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn p" id="psave">সংরক্ষণ করুন</button><button class="btn" id="psavePrint">সংরক্ষণ ও রসিদ প্রিন্ট</button></div>
+ </div>
+ <div class="card">
+  <h2>আদায়ের তালিকা</h2>
+  <div class="filters">
+   <div><label class="f">খুঁজুন (নাম / রসিদ নং)</label><input id="pq"></div>
+   <div><label class="f">ধরন</label><select id="pftype"></select></div>
+   <div><label class="f">মাস</label><input id="pmonth" type="month"></div>
+  </div>
+  <div class="row sp" style="margin:12px 0"><b id="ptotal"></b><button class="btn s" id="pcsv">CSV ডাউনলোড</button></div>
+  <div class="tw"><table><thead><tr><th>তারিখ</th><th>রসিদ</th><th>সদস্য</th><th>ধরন</th><th>নোট</th><th>টাকা</th><th></th></tr></thead><tbody id="pbody"></tbody></table></div>
+ </div>
+</section>
+
+<!-- MEETINGS -->
+<section class="view" id="v-meet">
+ <h1 class="pt">সভা ও নোটিশ</h1>
+ <div class="card">
+  <h2>নতুন যোগ করুন</h2>
+  <div class="fgrid">
+   <div><label class="f">ধরন</label><select id="kType"><option>সভার কার্যবিবরণী</option><option>নোটিশ</option></select></div>
+   <div><label class="f">তারিখ</label><input id="kDate" type="date"></div>
+   <div class="full"><label class="f">বিষয় / শিরোনাম</label><input id="kTitle"></div>
+   <div class="full"><label class="f">স্থান (ঐচ্ছিক)</label><input id="kVenue"></div>
+   <div class="full"><label class="f">বিস্তারিত (আলোচনা ও সিদ্ধান্ত / নোটিশের লেখা)</label><textarea id="kBody"></textarea></div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn p" id="ksave">সংরক্ষণ করুন</button></div>
+ </div>
+ <div id="klist"></div>
+</section>
+
+<!-- COMMITTEE -->
+<section class="view" id="v-com">
+ <h1 class="pt">কমিটি</h1>
+ <div class="card">
+  <div class="row"><div style="flex:1;min-width:220px"><label class="f">কমিটির নাম / মেয়াদ</label><input id="comName" placeholder="যেমন: ২০২৬–২০২৭ কার্যনির্বাহী কমিটি"></div><button class="btn p" id="comPrint" style="align-self:flex-end">তালিকা প্রিন্ট</button></div>
+  <p class="muted">"সাধারণ সদস্য" ছাড়া অন্য পদবির সক্রিয় সদস্যরা এখানে আসে। পদবি বদলাতে সদস্য ট্যাবে গিয়ে সদস্য খুলুন।</p>
+  <div class="tw"><table><thead><tr><th>ক্রম</th><th>নাম</th><th>পদবি</th><th>মোবাইল</th></tr></thead><tbody id="combody"></tbody></table></div>
+ </div>
+</section>
+
+<!-- REPORTS -->
+<section class="view" id="v-rep">
+ <h1 class="pt">রিপোর্ট</h1>
+ <div class="card"><div class="row"><div><label class="f">বছর</label><input id="ryear" type="number" min="2000" max="2100" style="width:130px"></div><button class="btn" onclick="window.print=window.print;document.getElementById('repPrint').click()" style="display:none"></button><button class="btn" id="repPrint" style="align-self:flex-end">রিপোর্ট প্রিন্ট</button></div></div>
+ <div id="repOut"></div>
+</section>
+
+<!-- TOOLS -->
+<section class="view" id="v-tools">
+ <h1 class="pt">ব্যাকআপ ও সেটিং</h1>
+ <div class="card"><h2>সংগঠনের নাম (রসিদ ও প্রিন্টে বসবে)</h2><div class="row"><input id="orgName" style="flex:1;min-width:220px" placeholder="সংগঠনের নাম"><button class="btn p" id="orgSave">সংরক্ষণ</button></div></div>
+ <div class="card">
+  <h2>সম্পূর্ণ ব্যাকআপ</h2>
+  <p class="muted">সব তথ্য এই ব্রাউজারে জমা থাকে। ব্রাউজারের ডেটা মুছলে বা অন্য কম্পিউটারে গেলে তথ্য থাকবে না, তাই নিয়মিত ব্যাকআপ নিন।</p>
+  <div class="row"><button class="btn p" id="bkExport">ব্যাকআপ ডাউনলোড (JSON)</button><label class="btn">ব্যাকআপ ফিরিয়ে আনুন<input id="bkImport" type="file" accept=".json,application/json" hidden></label></div>
+ </div>
+ <div class="card">
+  <h2>সদস্য তালিকা (CSV)</h2>
+  <p class="muted">Excel থেকে সদস্য আনতে প্রথম সারিতে এই শিরোনামগুলো রাখুন: <code>no,name,father,phone,role,cat,blood,join,status,address</code>। শুধু <code>name</code> বাধ্যতামূলক।</p>
+  <div class="row"><button class="btn" id="csvExport">সদস্য CSV ডাউনলোড</button><button class="btn" id="csvSample">নমুনা CSV</button><label class="btn">CSV থেকে সদস্য আনুন<input id="csvImport" type="file" accept=".csv,text/csv" hidden></label></div>
+ </div>
+ <div class="card"><h2>সব তথ্য মুছুন</h2><p class="muted">এই কাজ ফেরানো যায় না। আগে ব্যাকআপ নিন।</p><button class="btn d" id="wipe">সব তথ্য মুছে ফেলুন</button></div>
+</section>
+</main>
+
+<!-- MEMBER MODAL -->
+<div class="modal" id="mm"><div class="box">
+ <div class="row sp"><h2 id="mmTitle" style="margin:0">সদস্যের তথ্য</h2><button class="btn s" id="mmX">✕ বন্ধ</button></div>
+ <div class="fgrid" style="margin-top:14px">
+  <div><label class="f">সদস্য নম্বর</label><input id="f_no"></div>
+  <div><label class="f">নাম *</label><input id="f_name"></div>
+  <div><label class="f">পিতা / স্বামীর নাম</label><input id="f_father"></div>
+  <div><label class="f">মোবাইল</label><input id="f_phone" inputmode="tel"></div>
+  <div><label class="f">পদবি</label><select id="f_role"></select></div>
+  <div><label class="f">সদস্যের ধরন</label><select id="f_cat"></select></div>
+  <div><label class="f">রক্তের গ্রুপ</label><select id="f_blood"></select></div>
+  <div><label class="f">যোগদানের তারিখ</label><input id="f_join" type="date"></div>
+  <div><label class="f">অবস্থা</label><select id="f_status"><option>সক্রিয়</option><option>নিষ্ক্রিয়</option></select></div>
+  <div class="full"><label class="f">ঠিকানা / নোট</label><textarea id="f_address"></textarea></div>
+ </div>
+ <div id="mmHist" style="margin-top:12px"></div>
+ <div class="row" style="margin-top:14px"><button class="btn p" id="mmSave">সংরক্ষণ</button><button class="btn" id="mmPay">চাঁদা নিন</button><span style="flex:1"></span><button class="btn d" id="mmDel">মুছুন</button></div>
+</div></div>
+
+<div id="printArea"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var KEY='arvin_org_v2';
+var ROLES=['সভাপতি','সহ-সভাপতি','সাধারণ সম্পাদক','সহ-সাধারণ সম্পাদক','কোষাধ্যক্ষ','সাংগঠনিক সম্পাদক','প্রচার সম্পাদক','কার্যনির্বাহী সদস্য','উপদেষ্টা','সাধারণ সদস্য'];
+var CATS=['সাধারণ','আজীবন','সম্মানিত','উপদেষ্টা'];
+var BLOODS=['A+','A-','B+','B-','AB+','AB-','O+','O-'];
+var PTYPES=['মাসিক চাঁদা','বার্ষিক চাঁদা','ভর্তি ফি','অনুদান','অন্যান্য'];
+var MONTHS=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function money(n){return '৳'+Number(n||0).toLocaleString('bn-BD')}
+function num(n){return Number(n||0).toLocaleString('bn-BD')}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function fmtDate(s){var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s||'');return m?m[3]+'/'+m[2]+'/'+m[1]:(s||'')}
+function opt(list,first){return (first!==undefined?'<option value="">'+esc(first)+'</option>':'')+list.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')}
+
+/* ---------- data ---------- */
+var db=load();
+function load(){
+ try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.members)){d.payments=d.payments||[];d.meetings=d.meetings||[];d.settings=d.settings||{};return d}}catch(e){}
+ var n={members:[],payments:[],meetings:[],settings:{org:'',committee:'',lastBackup:''}};
+ try{
+  var old=JSON.parse(localStorage.getItem('arvin_org_members')||'[]');
+  old.slice().reverse().forEach(function(o){if(o&&o.name)n.members.push({id:uid(),no:o.memberId||'',name:o.name,father:'',phone:o.phone||'',role:o.role||'সাধারণ সদস্য',cat:'সাধারণ',blood:'',join:o.date||'',status:'সক্রিয়',address:o.note||''})});
+ }catch(e){}
+ return n;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('সংরক্ষণ করা যায়নি। ব্রাউজারের জায়গা শেষ অথবা প্রাইভেট মোড হতে পারে।')}}
+function orgName(){return db.settings.org||'ARVIN SMART DESIGN BD'}
+function memberById(id){for(var i=0;i<db.members.length;i++)if(db.members[i].id===id)return db.members[i];return null}
+function paidMap(){var m={};db.payments.forEach(function(p){m[p.mid]=(m[p.mid]||0)+Number(p.amount||0)});return m}
+function nextNo(prefix,list,field){var mx=0;list.forEach(function(x){var m=/(\d+)$/.exec(x[field]||'');if(m)mx=Math.max(mx,Number(m[1]))});return prefix+('00'+(mx+1)).slice(-3)}
+function roleList(){var s=ROLES.slice();db.members.forEach(function(m){if(m.role&&s.indexOf(m.role)<0)s.push(m.role)});return s}
+function download(name,content,type){var u=URL.createObjectURL(new Blob([content],{type:type}));var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},1500)}
+function csvCell(v){v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+function toCSV(rows){return '﻿'+rows.map(function(r){return r.map(csvCell).join(',')}).join('\r\n')}
+function parseCSV(t){
+ var rows=[],row=[],cur='',q=false;t=t.replace(/^﻿/,'');
+ for(var i=0;i<t.length;i++){var ch=t[i];
+  if(q){if(ch==='"'){if(t[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
+  else if(ch==='"')q=true;
+  else if(ch===','){row.push(cur);cur=''}
+  else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(cur);cur='';if(row.some(function(x){return x.trim()!==''}))rows.push(row);row=[]}
+  else cur+=ch}
+ row.push(cur);if(row.some(function(x){return x.trim()!==''}))rows.push(row);return rows;
+}
+function printHtml(html){$('printArea').innerHTML='<div class="pdoc">'+html+'</div>';window.print()}
+function pHead(title){return '<h2>'+esc(orgName())+'</h2><div class="sub"><b>'+esc(title)+'</b></div>'}
+
+/* ---------- navigation ---------- */
+function show(v){
+ var ok=false;document.querySelectorAll('.view').forEach(function(s){var on=s.id==='v-'+v;if(on)ok=true;s.classList.toggle('on',on)});
+ if(!ok){v='dash';$('v-dash').classList.add('on')}
+ document.querySelectorAll('nav.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
+ try{history.replaceState(null,'','#'+v)}catch(e){}
+ renderAll();window.scrollTo(0,0);
+}
+document.querySelectorAll('nav.tabs button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.v)})});
+
+/* ---------- dashboard ---------- */
+function renderDash(){
+ var t=today(),ym=t.slice(0,7),y=t.slice(0,4),mo=0,yr=0;
+ db.payments.forEach(function(p){var a=Number(p.amount||0);if((p.date||'').slice(0,7)===ym)mo+=a;if((p.date||'').slice(0,4)===y)yr+=a});
+ $('s1').textContent=num(db.members.filter(function(m){return m.status==='সক্রিয়'}).length);
+ $('s2').textContent=money(mo);$('s3').textContent=money(yr);$('s4').textContent=num(db.meetings.length);
+ var lb=db.settings.lastBackup,days=lb?Math.floor((Date.now()-new Date(lb).getTime())/864e5):null;
+ $('backupWarn').innerHTML=(db.members.length||db.payments.length)&&(days===null||days>7)?'<div class="warn"><b>ব্যাকআপ নিন।</b> '+(days===null?'এখনো কোনো ব্যাকআপ নেওয়া হয়নি।':'শেষ ব্যাকআপ '+num(days)+' দিন আগে।')+' তথ্য শুধু এই ব্রাউজারে আছে। <a href="#tools" id="goBk">ব্যাকআপ নিতে যান</a></div>':'';
+ var g=$('goBk');if(g)g.onclick=function(e){e.preventDefault();show('tools')};
+ var rp=db.payments.slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')||0}).slice(0,6);
+ $('recentPay').innerHTML=rp.length?'<table style="min-width:0"><tbody>'+rp.map(function(p){return '<tr><td>'+esc(fmtDate(p.date))+'</td><td>'+esc(pName(p))+'</td><td>'+esc(p.type)+'</td><td><b>'+money(p.amount)+'</b></td></tr>'}).join('')+'</tbody></table>':'<div class="empty">এখনো কোনো আদায় নেই।</div>';
+ var rm=db.members.slice(-6).reverse();
+ $('recentMem').innerHTML=rm.length?'<table style="min-width:0"><tbody>'+rm.map(function(m){return '<tr><td>'+esc(m.no)+'</td><td>'+esc(m.name)+'</td><td>'+esc(m.role)+'</td></tr>'}).join('')+'</tbody></table>':'<div class="empty">এখনো কোনো সদস্য নেই।</div>';
+}
+function pName(p){var m=memberById(p.mid);return m?m.name:(p.mname||'(মুছে ফেলা সদস্য)')}
+
+/* ---------- members ---------- */
+var page=0,PER=50;
+function fillFilters(){
+ var keep={r:$('mrole').value,c:$('mcat').value,b:$('mblood').value};
+ $('mrole').innerHTML=opt(roleList(),'সব পদবি');$('mcat').innerHTML=opt(CATS,'সব ধরন');$('mblood').innerHTML=opt(BLOODS,'সব গ্রুপ');
+ $('mrole').value=keep.r;$('mcat').value=keep.c;$('mblood').value=keep.b;
+ $('f_role').innerHTML=opt(roleList());$('f_cat').innerHTML=opt(CATS);$('f_blood').innerHTML=opt(BLOODS,'—');
+ $('ptypeNew').innerHTML=opt(PTYPES);
+ var kp=$('pftype').value;$('pftype').innerHTML=opt(PTYPES,'সব ধরন');$('pftype').value=kp;
+}
+function filtered(){
+ var q=$('mq').value.trim().toLowerCase(),r=$('mrole').value,c=$('mcat').value,s=$('mstatus').value,b=$('mblood').value;
+ return db.members.filter(function(m){
+  return (!q||[m.no,m.name,m.father,m.phone,m.address,m.role].join(' ').toLowerCase().indexOf(q)>=0)&&(!r||m.role===r)&&(!c||m.cat===c)&&(!s||m.status===s)&&(!b||m.blood===b);
+ });
+}
+function renderMembers(){
+ var list=filtered(),pm=paidMap(),total=list.length,maxPage=Math.max(0,Math.ceil(total/PER)-1);
+ if(page>maxPage)page=maxPage;
+ var part=list.slice(page*PER,page*PER+PER);
+ $('minfo').textContent=total?num(total)+' জন পাওয়া গেছে। দেখানো হচ্ছে '+num(page*PER+1)+' – '+num(page*PER+part.length)+'। সারিতে ক্লিক করলে খুলবে।':'কোনো সদস্য পাওয়া যায়নি।';
+ $('mprev').disabled=page<=0;$('mnext').disabled=page>=maxPage;
+ $('mbody').innerHTML=part.length?part.map(function(m){
+  return '<tr class="click" data-id="'+esc(m.id)+'"><td>'+esc(m.no)+'</td><td><b>'+esc(m.name)+'</b>'+(m.father?'<br><small class="muted">'+esc(m.father)+'</small>':'')+'</td><td>'+esc(m.role)+'</td><td>'+esc(m.cat)+'</td><td>'+esc(m.phone)+'</td><td>'+esc(m.address)+'</td><td>'+esc(m.blood)+'</td><td>'+money(pm[m.id])+'</td><td><span class="tag'+(m.status==='সক্রিয়'?'':' off')+'">'+esc(m.status)+'</span></td></tr>';
+ }).join(''):'<tr><td colspan="9" class="empty">'+(db.members.length?'এই ফিল্টারে কোনো সদস্য নেই।':'এখনো কোনো সদস্য যোগ করা হয়নি। "+ নতুন সদস্য" চাপুন।')+'</td></tr>';
+}
+['mq','mrole','mcat','mblood','mstatus'].forEach(function(id){$(id).addEventListener('input',function(){page=0;renderMembers()})});
+$('mclear').onclick=function(){$('mq').value='';$('mrole').value='';$('mcat').value='';$('mblood').value='';$('mstatus').value='সক্রিয়';page=0;renderMembers()};
+$('mprev').onclick=function(){page--;renderMembers()};
+$('mnext').onclick=function(){page++;renderMembers()};
+$('mbody').addEventListener('click',function(e){var tr=e.target.closest('tr[data-id]');if(tr)openMember(tr.dataset.id)});
+$('mnew').onclick=function(){openMember(null)};
+$('qNewMem').onclick=function(){openMember(null)};
+
+var editing=null;
+function openMember(id){
+ editing=id;var m=id?memberById(id):null;
+ $('mmTitle').textContent=m?'সদস্যের তথ্য':'নতুন সদস্য';
+ $('f_no').value=m?m.no:nextNo('S-',db.members,'no');
+ $('f_name').value=m?m.name:'';$('f_father').value=m?m.father:'';$('f_phone').value=m?m.phone:'';
+ $('f_role').value=m?m.role:'সাধারণ সদস্য';$('f_cat').value=m?m.cat:'সাধারণ';$('f_blood').value=m?m.blood:'';
+ $('f_join').value=m?m.join:today();$('f_status').value=m?m.status:'সক্রিয়';$('f_address').value=m?m.address:'';
+ $('mmDel').style.display=m?'':'none';$('mmPay').style.display=m?'':'none';
+ var h='';
+ if(m){var ps=db.payments.filter(function(p){return p.mid===m.id}).sort(function(a,b){return (b.date||'').localeCompare(a.date||'')});
+  h='<h2>চাঁদার ইতিহাস</h2>'+(ps.length?'<div class="tw"><table style="min-width:0"><tbody>'+ps.slice(0,10).map(function(p){return '<tr><td>'+esc(fmtDate(p.date))+'</td><td>'+esc(p.type)+'</td><td>'+money(p.amount)+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="muted">এখনো কোনো চাঁদা নেই।</p>')}
+ $('mmHist').innerHTML=h;
+ $('mm').classList.add('on');$('f_name').focus();
+}
+function closeMember(){$('mm').classList.remove('on');editing=null}
+$('mmX').onclick=closeMember;
+$('mm').addEventListener('click',function(e){if(e.target===$('mm'))closeMember()});
+$('mmSave').onclick=function(){
+ var name=$('f_name').value.trim();if(!name){alert('সদস্যের নাম লিখুন।');$('f_name').focus();return}
+ var no=$('f_no').value.trim(),dup=db.members.some(function(x){return x.no&&x.no===no&&x.id!==editing});
+ if(dup&&!confirm('এই সদস্য নম্বর আগে থেকেই আছে। তবুও সংরক্ষণ করবেন?'))return;
+ var rec={no:no,name:name,father:$('f_father').value.trim(),phone:$('f_phone').value.trim(),role:$('f_role').value,cat:$('f_cat').value,blood:$('f_blood').value,join:$('f_join').value,status:$('f_status').value,address:$('f_address').value.trim()};
+ if(editing){var m=memberById(editing);for(var k in rec)m[k]=rec[k]}else{rec.id=uid();db.members.push(rec)}
+ save();closeMember();fillFilters();renderAll();
+};
+$('mmDel').onclick=function(){
+ var m=memberById(editing);if(!m)return;
+ if(!confirm('"'+m.name+'" কে মুছে ফেলবেন? তাঁর চাঁদার রেকর্ড থেকে যাবে।'))return;
+ db.payments.forEach(function(p){if(p.mid===m.id)p.mname=m.name});
+ db.members=db.members.filter(function(x){return x.id!==m.id});save();closeMember();fillFilters();renderAll();
+};
+$('mmPay').onclick=function(){var m=memberById(editing);closeMember();if(m){show('pay');$('pmem').value=label(m);$('pamt').focus()}};
+
+/* ---------- payments ---------- */
+function label(m){return m.no+' — '+m.name}
+function renderPayForm(){
+ $('mlist').innerHTML=db.members.filter(function(m){return m.status==='সক্রিয়'}).map(function(m){return '<option value="'+esc(label(m))+'">'}).join('');
+ if(!$('pdate').value)$('pdate').value=today();
+ if(!$('prno').value)$('prno').value=nextNo('R-',db.payments,'rno');
+}
+function findMember(v){
+ v=v.trim();if(!v)return null;
+ var ex=db.members.filter(function(m){return label(m)===v||m.no===v});if(ex.length===1)return ex[0];
+ var lc=v.toLowerCase(),part=db.members.filter(function(m){return m.name.toLowerCase().indexOf(lc)>=0});
+ return part.length===1?part[0]:null;
+}
+function savePay(print){
+ var m=findMember($('pmem').value);
+ if(!m){alert('তালিকা থেকে একজন সদস্য বেছে নিন। সদস্য না থাকলে আগে সদস্য ট্যাবে যোগ করুন।');$('pmem').focus();return}
+ var amt=Number($('pamt').value);if(!(amt>0)){alert('টাকার পরিমাণ লিখুন।');$('pamt').focus();return}
+ var p={id:uid(),mid:m.id,mname:m.name,date:$('pdate').value||today(),type:$('ptypeNew').value,amount:amt,rno:$('prno').value.trim()||nextNo('R-',db.payments,'rno'),note:$('pnote').value.trim()};
+ db.payments.push(p);save();
+ $('pmem').value='';$('pamt').value='';$('pnote').value='';$('prno').value='';
+ renderAll();if(print)printReceipt(p.id);
+}
+$('psave').onclick=function(){savePay(false)};
+$('psavePrint').onclick=function(){savePay(true)};
+$('qNewPay').onclick=function(){show('pay');$('pmem').focus()};
+function filteredPay(){
+ var q=$('pq').value.trim().toLowerCase(),t=$('pftype').value,mo=$('pmonth').value;
+ return db.payments.filter(function(p){return (!q||(pName(p)+' '+(p.rno||'')).toLowerCase().indexOf(q)>=0)&&(!t||p.type===t)&&(!mo||(p.date||'').slice(0,7)===mo)})
+  .sort(function(a,b){return (b.date||'').localeCompare(a.date||'')});
+}
+function renderPay(){
+ renderPayForm();
+ var list=filteredPay(),sum=list.reduce(function(a,p){return a+Number(p.amount||0)},0);
+ $('ptotal').textContent=num(list.length)+'টি রেকর্ড • মোট '+money(sum);
+ $('pbody').innerHTML=list.length?list.slice(0,300).map(function(p){
+  return '<tr><td>'+esc(fmtDate(p.date))+'</td><td>'+esc(p.rno)+'</td><td>'+esc(pName(p))+'</td><td>'+esc(p.type)+'</td><td>'+esc(p.note)+'</td><td><b>'+money(p.amount)+'</b></td><td style="white-space:nowrap"><button class="btn s" data-act="print" data-id="'+esc(p.id)+'">রসিদ</button> <button class="btn s d" data-act="del" data-id="'+esc(p.id)+'">মুছুন</button></td></tr>';
+ }).join(''):'<tr><td colspan="7" class="empty">কোনো আদায়ের রেকর্ড নেই।</td></tr>';
+}
+['pq','pftype','pmonth'].forEach(function(id){$(id).addEventListener('input',renderPay)});
+$('pbody').addEventListener('click',function(e){
+ var b=e.target.closest('button[data-act]');if(!b)return;
+ if(b.dataset.act==='print')printReceipt(b.dataset.id);
+ else if(confirm('এই আদায়ের রেকর্ড মুছে ফেলবেন?')){db.payments=db.payments.filter(function(p){return p.id!==b.dataset.id});save();renderAll()}
+});
+function printReceipt(id){
+ var p=db.payments.filter(function(x){return x.id===id})[0];if(!p)return;var m=memberById(p.mid);
+ printHtml(pHead('টাকা গ্রহণের রসিদ')+'<p style="display:flex;justify-content:space-between"><span>রসিদ নং: <b>'+esc(p.rno)+'</b></span><span>তারিখ: <b>'+esc(fmtDate(p.date))+'</b></span></p>'
+  +'<table><tbody><tr><th style="width:32%">প্রদানকারীর নাম</th><td>'+esc(pName(p))+'</td></tr>'+(m?'<tr><th>সদস্য নম্বর</th><td>'+esc(m.no)+'</td></tr>':'')+'<tr><th>বাবদ</th><td>'+esc(p.type)+(p.note?' — '+esc(p.note):'')+'</td></tr><tr><th>টাকার পরিমাণ</th><td><b>৳ '+num(p.amount)+'</b></td></tr></tbody></table>'
+  +'<div class="sign"><span>গ্রহীতার স্বাক্ষর</span><span>কোষাধ্যক্ষ / কর্তৃপক্ষ</span></div>');
+}
+$('pcsv').onclick=function(){
+ var l=filteredPay();if(!l.length){alert('ডাউনলোড করার মতো তথ্য নেই।');return}
+ download('arvin-chada.csv',toCSV([['তারিখ','রসিদ','সদস্য','ধরন','নোট','টাকা']].concat(l.map(function(p){return [p.date,p.rno,pName(p),p.type,p.note,p.amount]}))),'text/csv;charset=utf-8');
+};
+
+/* ---------- meetings ---------- */
+function renderMeet(){
+ if(!$('kDate').value)$('kDate').value=today();
+ var l=db.meetings.slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')});
+ $('klist').innerHTML=l.length?l.map(function(k){
+  return '<div class="mcard"><div class="row sp"><span><span class="tag">'+esc(k.type)+'</span> &nbsp;<b>'+esc(k.title)+'</b></span><span class="muted">'+esc(fmtDate(k.date))+(k.venue?' • '+esc(k.venue):'')+'</span></div><pre>'+esc(k.body)+'</pre><div class="row" style="margin-top:10px"><button class="btn s" data-act="print" data-id="'+esc(k.id)+'">প্রিন্ট</button><button class="btn s d" data-act="del" data-id="'+esc(k.id)+'">মুছুন</button></div></div>';
+ }).join(''):'<div class="card empty">এখনো কোনো সভা বা নোটিশ নেই।</div>';
+}
+$('ksave').onclick=function(){
+ var t=$('kTitle').value.trim();if(!t){alert('বিষয় / শিরোনাম লিখুন।');$('kTitle').focus();return}
+ db.meetings.push({id:uid(),type:$('kType').value,date:$('kDate').value||today(),title:t,venue:$('kVenue').value.trim(),body:$('kBody').value});
+ save();$('kTitle').value='';$('kVenue').value='';$('kBody').value='';renderAll();
+};
+$('qNewMeet').onclick=function(){show('meet');$('kTitle').focus()};
+$('klist').addEventListener('click',function(e){
+ var b=e.target.closest('button[data-act]');if(!b)return;
+ var k=db.meetings.filter(function(x){return x.id===b.dataset.id})[0];if(!k)return;
+ if(b.dataset.act==='del'){if(confirm('মুছে ফেলবেন?')){db.meetings=db.meetings.filter(function(x){return x.id!==k.id});save();renderAll()}return}
+ printHtml(pHead(k.type==='নোটিশ'?'নোটিশ':'সভার কার্যবিবরণী')+'<p style="display:flex;justify-content:space-between"><span>তারিখ: <b>'+esc(fmtDate(k.date))+'</b></span><span>'+(k.venue?'স্থান: <b>'+esc(k.venue)+'</b>':'')+'</span></p><h3 style="text-align:center;text-decoration:underline">'+esc(k.title)+'</h3><div style="line-height:2;white-space:pre-wrap">'+esc(k.body)+'</div><div class="sign"><span>সাধারণ সম্পাদক</span><span>সভাপতি</span></div>');
+});
+
+/* ---------- committee ---------- */
+function committeeList(){
+ return db.members.filter(function(m){return m.status==='সক্রিয়'&&m.role&&m.role!=='সাধারণ সদস্য'}).sort(function(a,b){
+  var x=ROLES.indexOf(a.role),y=ROLES.indexOf(b.role);return (x<0?99:x)-(y<0?99:y)});
+}
+function renderCom(){
+ $('comName').value=db.settings.committee||'';
+ var l=committeeList();
+ $('combody').innerHTML=l.length?l.map(function(m,i){return '<tr><td>'+num(i+1)+'</td><td>'+esc(m.name)+'</td><td>'+esc(m.role)+'</td><td>'+esc(m.phone)+'</td></tr>'}).join(''):'<tr><td colspan="4" class="empty">কোনো কমিটির সদস্য নেই। সদস্যের পদবি বেছে দিন।</td></tr>';
+}
+$('comName').addEventListener('change',function(){db.settings.committee=$('comName').value.trim();save()});
+$('comPrint').onclick=function(){
+ var l=committeeList();if(!l.length){alert('কমিটির কোনো সদস্য নেই।');return}
+ db.settings.committee=$('comName').value.trim();save();
+ printHtml(pHead(db.settings.committee||'কার্যনির্বাহী কমিটির তালিকা')+'<table><thead><tr><th>ক্রম</th><th>নাম</th><th>পদবি</th><th>মোবাইল</th></tr></thead><tbody>'+l.map(function(m,i){return '<tr><td>'+num(i+1)+'</td><td>'+esc(m.name)+'</td><td>'+esc(m.role)+'</td><td>'+esc(m.phone)+'</td></tr>'}).join('')+'</tbody></table><div class="sign"><span>সাধারণ সম্পাদক</span><span>সভাপতি</span></div>');
+};
+
+/* ---------- reports ---------- */
+var repHtml='';
+function renderRep(){
+ if(!$('ryear').value)$('ryear').value=new Date().getFullYear();
+ var y=String($('ryear').value),py=db.payments.filter(function(p){return (p.date||'').slice(0,4)===y});
+ var byType={},byMonth={},total=0;
+ py.forEach(function(p){var a=Number(p.amount||0);total+=a;byType[p.type]=(byType[p.type]||0)+a;var mi=Number((p.date||'').slice(5,7))-1;byMonth[mi]=(byMonth[mi]||0)+a});
+ var paid={};py.forEach(function(p){if(p.type==='মাসিক চাঁদা'||p.type==='বার্ষিক চাঁদা')paid[p.mid]=1});
+ var due=db.members.filter(function(m){return m.status==='সক্রিয়'&&!paid[m.id]});
+ var t1=Object.keys(byType).map(function(k){return '<tr><td>'+esc(k)+'</td><td>'+money(byType[k])+'</td></tr>'}).join('')||'<tr><td colspan="2" class="empty">এই বছরে কোনো আদায় নেই।</td></tr>';
+ var t2=MONTHS.map(function(n,i){return byMonth[i]?'<tr><td>'+n+'</td><td>'+money(byMonth[i])+'</td></tr>':''}).join('');
+ var t3=due.length?due.slice(0,200).map(function(m){return '<tr><td>'+esc(m.no)+'</td><td>'+esc(m.name)+'</td><td>'+esc(m.phone)+'</td></tr>'}).join(''):'<tr><td colspan="3" class="empty">সবাই চাঁদা দিয়েছেন।</td></tr>';
+ repHtml='<div class="stats"><div class="stat"><small>'+num(y)+' সালের মোট আদায়</small><b>'+money(total)+'</b></div><div class="stat"><small>সক্রিয় সদস্য</small><b>'+num(db.members.filter(function(m){return m.status==='সক্রিয়'}).length)+'</b></div><div class="stat"><small>এ বছর চাঁদা দেননি</small><b>'+num(due.length)+'</b></div></div>'
+  +'<div class="two"><div class="card"><h2>ধরন অনুযায়ী</h2><table style="min-width:0"><tbody>'+t1+'</tbody></table></div><div class="card"><h2>মাস অনুযায়ী</h2><table style="min-width:0"><tbody>'+(t2||'<tr><td class="empty">তথ্য নেই।</td></tr>')+'</tbody></table></div></div>'
+  +'<div class="card"><h2>এ বছর মাসিক / বার্ষিক চাঁদা দেননি</h2><div class="tw"><table style="min-width:0"><thead><tr><th>নং</th><th>নাম</th><th>মোবাইল</th></tr></thead><tbody>'+t3+'</tbody></table></div></div>';
+ $('repOut').innerHTML=repHtml;
+}
+$('ryear').addEventListener('input',renderRep);
+$('repPrint').onclick=function(){printHtml(pHead('বার্ষিক রিপোর্ট '+$('ryear').value)+$('repOut').innerHTML)};
+
+/* ---------- tools ---------- */
+$('orgSave').onclick=function(){db.settings.org=$('orgName').value.trim();save();alert('সংরক্ষণ হয়েছে।')};
+$('bkExport').onclick=function(){
+ db.settings.lastBackup=new Date().toISOString();save();
+ download('arvin-sangathan-backup-'+today()+'.json',JSON.stringify({app:'ARVIN ORG',version:2,data:db},null,2),'application/json');renderAll();
+};
+$('bkImport').onchange=function(e){
+ var f=e.target.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){try{
+  var d=JSON.parse(r.result);if(!d||d.app!=='ARVIN ORG'||!d.data||!Array.isArray(d.data.members))throw new Error('x');
+  if(!confirm('ব্যাকআপে '+d.data.members.length+' জন সদস্য আছে। বর্তমান তথ্যের সঙ্গে যুক্ত করবেন? (একই আইডি থাকলে বাদ যাবে)'))return;
+  ['members','payments','meetings'].forEach(function(k){var have={};db[k].forEach(function(x){have[x.id]=1});(d.data[k]||[]).forEach(function(x){if(x&&x.id&&!have[x.id])db[k].push(x)})});
+  save();fillFilters();renderAll();alert('ব্যাকআপ ফিরিয়ে আনা হয়েছে।');
+ }catch(err){alert('ব্যাকআপ ফাইলটি সঠিক নয়।')}finally{e.target.value=''}};
+ r.readAsText(f);
+};
+var CSVH=['no','name','father','phone','role','cat','blood','join','status','address'];
+$('csvExport').onclick=function(){download('arvin-members.csv',toCSV([CSVH].concat(db.members.map(function(m){return CSVH.map(function(h){return m[h]})}))),'text/csv;charset=utf-8')};
+$('csvSample').onclick=function(){download('arvin-members-sample.csv',toCSV([CSVH,['S-001','রহিম উদ্দিন','করিম উদ্দিন','01700000000','সভাপতি','সাধারণ','O+','2026-01-15','সক্রিয়','চট্টগ্রাম']]),'text/csv;charset=utf-8')};
+$('csvImport').onchange=function(e){
+ var f=e.target.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){try{
+  var rows=parseCSV(r.result);if(rows.length<2)throw new Error('empty');
+  var head=rows[0].map(function(h){return h.trim().toLowerCase()}),ni=head.indexOf('name');if(ni<0)throw new Error('noname');
+  var add=[];rows.slice(1).forEach(function(row){var o={id:uid(),no:'',name:'',father:'',phone:'',role:'সাধারণ সদস্য',cat:'সাধারণ',blood:'',join:'',status:'সক্রিয়',address:''};
+   head.forEach(function(h,i){if(h in o&&h!=='id'&&row[i]!==undefined&&row[i].trim()!=='')o[h]=row[i].trim()});
+   if(o.name)add.push(o)});
+  if(!add.length)throw new Error('none');
+  if(!confirm(add.length+' জন সদস্য যোগ করবেন?'))return;
+  add.forEach(function(o){if(!o.no)o.no=nextNo('S-',db.members.concat(add),'no');db.members.push(o)});
+  save();fillFilters();renderAll();alert(add.length+' জন সদস্য যোগ হয়েছে।');
+ }catch(err){alert('CSV পড়া যায়নি। প্রথম সারিতে name শিরোনাম আছে কি না দেখুন।')}finally{e.target.value=''}};
+ r.readAsText(f);
+};
+$('wipe').onclick=function(){
+ if(!confirm('সব সদস্য, চাঁদা ও সভার তথ্য মুছে যাবে। নিশ্চিত?'))return;
+ if(prompt('নিশ্চিত করতে "মুছুন" লিখুন')!=='মুছুন')return;
+ db={members:[],payments:[],meetings:[],settings:{org:db.settings.org||'',committee:'',lastBackup:''}};save();fillFilters();renderAll();
+};
+
+/* ---------- init ---------- */
+function renderAll(){
+ var on=document.querySelector('.view.on'),id=on?on.id:'v-dash';
+ if(id==='v-dash')renderDash();
+ else if(id==='v-mem')renderMembers();
+ else if(id==='v-pay')renderPay();
+ else if(id==='v-meet')renderMeet();
+ else if(id==='v-com')renderCom();
+ else if(id==='v-rep')renderRep();
+ else if(id==='v-tools')$('orgName').value=db.settings.org||'';
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMember()});
+fillFilters();
+show((location.hash||'#dash').slice(1));
+})();
+</script>
+</body>
+</html>

@@ -45,3 +45,13 @@ GitHub Pages সক্রিয় থাকলে repository root-এর `index.ht
 
 ## Visual theme
 - Main dashboard and design studio use a clean premium white interface with blue-teal accents, readable dark text, soft borders and mobile-friendly layouts.
+
+## সংগঠন ম্যানেজার
+- `organization.html`: সদস্য (সার্চ, ফিল্টার, এডিট), চাঁদা ও রসিদ প্রিন্ট, সভা ও নোটিশ, কমিটি তালিকা, বার্ষিক রিপোর্ট, JSON ব্যাকআপ ও CSV ইমপোর্ট/এক্সপোর্ট।
+- তথ্য এই ব্রাউজারের Local Storage-এ থাকে; শেয়ার্ড ডেটাবেস বা লগইন এখনো নেই।
+
+## সাইটের কাঠামো (সংগঠনের ওয়েবসাইট)
+- `index.html`: সংগঠনের পাবলিক হোমপেজ। সব লেখা ফাইলের ওপরের `SITE` অংশ থেকে বদলানো যায়।
+- `organization.html`: সদস্য, চাঁদা, সভা, কমিটি ও রিপোর্টের প্যানেল।
+- `tools.html`: আগের সার্ভিস ড্যাশবোর্ড (প্রিন্ট, কাজের ফর্ম, ছবি এডিটর)।
+- `studio.html`, `pdf-tools.html`, `management.html`: আগের মতোই।
