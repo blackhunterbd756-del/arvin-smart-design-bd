@@ -9,8 +9,10 @@
 <meta property="og:title" content="কমল কলি স্পোর্টিং ক্লাব">
 <meta property="og:description" content="খেলাধুলা, টুর্নামেন্ট ও সমাজকল্যাণের মাধ্যমে তরুণদের একসঙ্গে এগিয়ে নেওয়া একটি ক্লাব।">
 <meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f5b83d'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='700' text-anchor='middle' fill='%233b2400' font-family='sans-serif'%3E%E0%A6%95%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsOrganization","name":"কমল কলি স্পোর্টিং ক্লাব"}</script>
 <script>document.documentElement.className='js'</script>
 <style>
 :root{--navy:#071a45;--navy2:#0b2a6f;--blue:#2563eb;--teal:#0ea5a4;--gold:#f5b83d;--ink:#142036;--muted:#5a6a82;--line:#e3eaf4;--soft:#f4f7fc;--r:18px}
@@ -67,6 +69,16 @@ nav.menu a.cta:hover{background:#ffc95c;color:#3b2400}
 @keyframes float{50%{transform:translateY(-10px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+nav.menu a.act:not(.cta){background:rgba(255,255,255,.16);color:#fff}
+.sc nav.menu a.act:not(.cta){background:var(--soft);color:var(--blue)}
+a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--navy);padding:8px 14px;border-radius:8px;z-index:50}
+.skip:focus{left:8px}
+#up{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 10px 26px rgba(10,30,80,.3);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;transform:translateY(10px);z-index:25}
+#up.show{opacity:1;pointer-events:auto;transform:none}
+.share{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px;color:#b9c7e6;font-size:15px}
+.share a{margin:0;background:rgba(255,255,255,.1);padding:7px 16px;border-radius:99px;color:#fff}
+.share a:hover{background:rgba(255,255,255,.2);text-decoration:none}
 /* stats */
 .stats{position:relative;margin-top:-52px;z-index:2}
 .stats-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;background:#fff;border-radius:var(--r);box-shadow:0 24px 60px rgba(10,30,80,.14);padding:22px 10px}
@@ -154,6 +166,8 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
 </style>
 </head>
 <body>
+<a class="skip" href="#about">মূল অংশে যান</a>
+<button id="up" aria-label="ওপরে যান">↑</button>
 <header class="nav" id="nav"><div class="wrap nav-in">
  <a class="brand" href="#home"><div class="logo" id="logo">ক</div><span id="brandName"></span></a>
  <button class="burger" id="burger" aria-label="মেনু">☰ মেনু</button>
@@ -177,8 +191,8 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
  <div class="art" aria-hidden="true">
   <div class="ring r1"></div><div class="ring r2"></div>
   <div class="core" id="core">ক</div>
-  <div class="chip c1"><svg class="i" viewBox="0 0 24 24" data-i="edu"></svg>শিক্ষা</div>
-  <div class="chip c2"><svg class="i" viewBox="0 0 24 24" data-i="sport"></svg>ক্রীড়া</div>
+  <div class="chip c1"><svg class="i" viewBox="0 0 24 24" data-i="sport"></svg>ক্রীড়া</div>
+  <div class="chip c2"><svg class="i" viewBox="0 0 24 24" data-i="users"></svg>গণতান্ত্রিক চর্চা</div>
   <div class="chip c3"><svg class="i" viewBox="0 0 24 24" data-i="care"></svg>সমাজসেবা</div>
  </div>
 </div></section>
@@ -230,6 +244,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
   <div class="fb"><div class="logo" id="flogo" style="width:36px;height:36px;font-size:15px">ক</div><span id="footName"></span></div>
   <div><a href="organization.html">সদস্য ও হিসাব প্যানেল</a><a href="tools.html">সার্ভিস ও প্রিন্ট টুলস</a><a href="studio.html">ডিজাইন স্টুডিও</a><a href="admin.html">সম্পাদনা প্যানেল</a></div>
  </div>
+ <div class="share"><span>শেয়ার করুন:</span><a id="shFb" href="#" target="_blank" rel="noopener">ফেসবুক</a><a id="shWa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
  <div class="cp" id="copy"></div>
 </div></footer>
 
@@ -238,7 +253,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
 var SITE={
  name:'কমল কলি স্পোর্টিং ক্লাব',
  short:'ক',
- eyebrow:'ক্রীড়া • সংস্কৃতি • সমাজসেবা',
+ eyebrow:'ক্রীড়া • গণতন্ত্র • সমাজসেবা',
  title:'খেলাধুলায় গড়ি <em>সুস্থ ও ঐক্যবদ্ধ</em> তারুণ্য',   /* <em>...</em> এর ভেতরের অংশ সোনালি রঙে আসবে */
  intro:'খেলাধুলা, টুর্নামেন্ট ও সমাজকল্যাণমূলক কাজের মাধ্যমে এলাকার তরুণদের একসঙ্গে এগিয়ে নেওয়াই কমল কলি স্পোর্টিং ক্লাবের লক্ষ্য।',
  about:[
@@ -257,10 +272,10 @@ var SITE={
   {i:'sport',t:'ক্রিকেট ও ফুটবল টুর্নামেন্ট',d:'এলাকাভিত্তিক টুর্নামেন্ট, ফিক্সচার ও পুরস্কার বিতরণের আয়োজন।'},
   {i:'users',t:'নিয়মিত অনুশীলন',d:'খেলোয়াড়দের নিয়মিত প্র্যাকটিস ও দল গঠন।'},
   {i:'star',t:'প্রীতি ম্যাচ',d:'অন্য ক্লাব ও দলের সঙ্গে সৌহার্দ্যপূর্ণ প্রতিযোগিতা।'},
+  {i:'edu',t:'আলোচনা ও সচেতনতা সভা',d:'গণতান্ত্রিক মূল্যবোধ ও সচেতন নাগরিকত্ব নিয়ে তরুণদের সঙ্গে আলোচনা।'},
   {i:'blood',t:'রক্তদান',d:'জরুরি রক্তের প্রয়োজনে স্বেচ্ছাসেবী রক্তদাতাদের সংযোগ।'},
-  {i:'care',t:'সমাজকল্যাণ',d:'দুস্থদের সহায়তা, ত্রাণ ও মানবিক কাজ।'},
-  {i:'leaf',t:'পরিবেশ ও সচেতনতা',d:'বৃক্ষরোপণ, পরিচ্ছন্নতা ও সচেতনতামূলক কার্যক্রম।'}
- ], committeeTitle:'কার্যনির্বাহী কমিটি',
+  {i:'care',t:'সমাজকল্যাণ',d:'দুস্থদের সহায়তা, ত্রাণ ও মানবিক কাজ।'}
+ ],committeeTitle:'কার্যনির্বাহী কমিটি',
  /* ছবি দিতে photo:'images/নাম.jpg' লিখুন (ছবি রিপোতে images ফোল্ডারে রাখুন)। নাম ফাঁকা রাখলে সারি বাদ যাবে। */
  committee:[
   {role:'সভাপতি',name:'সভাপতির নাম',photo:''},
@@ -351,7 +366,14 @@ reveal();
 /* মেনু, স্ক্রল ও রিভিল অ্যানিমেশন */
 $('burger').onclick=function(){$('menu').classList.toggle('open')};
 document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){$('menu').classList.remove('open')})});
-function onScroll(){$('nav').classList.toggle('sc',window.scrollY>30)}
+var secs=['about','activities','committee','notices','join','contact'];
+function onScroll(){
+ var y=window.scrollY;$('nav').classList.toggle('sc',y>30);$('up').classList.toggle('show',y>700);
+ var cur='';secs.forEach(function(id){var e=$(id);if(e&&e.getBoundingClientRect().top<=140&&!e.classList.contains('hidden'))cur=id});
+ document.querySelectorAll('#menu a').forEach(function(a){a.classList.toggle('act',a.getAttribute('href')==='#'+cur)});
+}
+$('up').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+(function(){var u=encodeURIComponent(location.href.split('#')[0]);$('shFb').href='https://www.facebook.com/sharer/sharer.php?u='+u;$('shWa').href='https://wa.me/?text='+encodeURIComponent(SITE.name+' ')+u})();
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 var io=null;
 function reveal(){
@@ -365,8 +387,8 @@ build();
 /* সম্পাদনা প্যানেল (admin.html) থেকে সংরক্ষিত তথ্য থাকলে তা দিয়ে লেখা বদলায় */
 try{fetch('site-data.json?v='+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(d){
  if(!d||typeof d!=='object')return;
- var arrays={about:1,aims:1,committee:1,notices:1};
- ['intro','about','aims','committeeTitle','committee','notices','contact'].forEach(function(k){
+ var arrays={about:1,aims:1,committee:1,notices:1,stats:1,gallery:1};
+ ['intro','about','aims','committeeTitle','committee','notices','contact','stats','gallery'].forEach(function(k){
   var v=d[k];if(v===undefined||v===null)return;
   if(arrays[k]?Array.isArray(v):(k==='contact'?typeof v==='object'&&!Array.isArray(v):typeof v==='string'))SITE[k]=v;
  });

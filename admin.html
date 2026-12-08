@@ -42,6 +42,8 @@ input[type=checkbox]{width:auto}
 ol{padding-left:20px}
 ol li{margin:7px 0}
 code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-break:break-all}
+.galgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-bottom:6px}
+.gitem{position:relative}.gitem img{width:100%;height:100px;object-fit:cover;border-radius:10px;display:block;background:#e9f1ff}.gitem button{position:absolute;top:4px;right:4px}
 .savebar{position:sticky;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:12px 18px;margin:0 -18px -18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .hidden{display:none!important}
 @media(max-width:640px){.grid2{grid-template-columns:1fr}.mrow{grid-template-columns:1fr}}
@@ -105,6 +107,21 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
  </div>
 
  <div class="card">
+  <h2>পরিসংখ্যান বার (ঐচ্ছিক)</h2>
+  <p class="muted">যেমন: "১২০+" সংখ্যা আর "সদস্য" লেখা। সব ফাঁকা রাখলে সাইটে বার আসবে না।</p>
+  <div id="statList"></div>
+  <button class="btn" id="statAdd">+ নতুন সংখ্যা</button>
+ </div>
+
+ <div class="card">
+  <h2>গ্যালারি</h2>
+  <p class="muted">খেলা ও অনুষ্ঠানের ছবি যোগ করুন। ছবি নিজে থেকে ছোট হয়ে সঙ্গে সঙ্গে আপলোড হয়।</p>
+  <div id="galList" class="galgrid"></div>
+  <label class="btn" style="display:inline-block;margin-top:8px">+ ছবি যোগ করুন<input type="file" id="galFile" accept="image/*" multiple hidden></label>
+  <span class="muted" id="galStat" style="margin-left:8px"></span>
+ </div>
+
+ <div class="card">
   <h2>যোগাযোগ</h2>
   <p class="muted">যেটা ফাঁকা রাখবেন সেটা সাইটে দেখাবে না। এখানে দেওয়া তথ্য সবাই দেখতে পাবে।</p>
   <div class="grid2">
@@ -127,7 +144,7 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
 'use strict';
 var OWNER='blackhunterbd756-del',REPO='arvin-smart-design-bd',BR='main',FILE='site-data.json';
 var BASE='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
-var token='',sha='',data={},committee=[],notices=[],dirty=false;
+var token='',sha='',data={},committee=[],notices=[],stats=[],gallery=[],dirty=false;
 function $(id){return document.getElementById(id)}
 function b64e(s){return btoa(unescape(encodeURIComponent(s)))}
 function b64d(s){return decodeURIComponent(escape(atob(String(s).replace(/\s/g,''))))}
@@ -178,7 +195,9 @@ function fill(){
  notices=(data.notices||[]).map(function(n){return {date:n.date||today(),title:n.title||'',body:n.body||''}});
  var c=data.contact||{};
  $('c_phone').value=c.phone||'';$('c_wa').value=c.whatsapp||'';$('c_mail').value=c.email||'';$('c_fb').value=c.facebook||'';$('c_addr').value=c.address||'';
- drawCom();drawNot();dirty=false;
+ stats=(data.stats||[]).map(function(x){return {n:x.n||'',l:x.l||''}});
+ gallery=(data.gallery||[]).map(function(p){return {path:p,preview:''}});
+ drawCom();drawNot();drawStats();drawGal();dirty=false;
 }
 
 /* ---- কমিটি ---- */
@@ -206,24 +225,67 @@ function drawCom(){
 $('comAdd').onclick=function(){committee.push({role:'',name:'',photo:'',preview:''});mark();drawCom()};
 $('comTitle').oninput=mark;
 
-function uploadPhoto(f,p,btn){
- if(!/^image\//.test(f.type)){alert('একটি ছবি বেছে নিন।');return}
- btn.disabled=true;btn.textContent='আপলোড হচ্ছে…';
- var url=URL.createObjectURL(f),img=new Image();
- img.onerror=function(){URL.revokeObjectURL(url);btn.disabled=false;btn.textContent='ছবি দিন';alert('ছবিটি খোলা যায়নি।')};
- img.onload=function(){
-  var S=480,c=document.createElement('canvas');c.width=S;c.height=S;var ctx=c.getContext('2d');
-  var w=img.naturalWidth,h=img.naturalHeight,m=Math.min(w,h);
-  ctx.fillStyle='#fff';ctx.fillRect(0,0,S,S);
-  ctx.drawImage(img,(w-m)/2,(h-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(url);
-  var dataUrl=c.toDataURL('image/jpeg',.85),path='images/committee-'+Date.now()+'.jpg';
-  gh(BASE+path,{method:'PUT',body:JSON.stringify({message:'Add committee photo',content:dataUrl.split(',')[1],branch:BR})}).then(function(r){
-   if(!r.ok)throw new Error('ছবি আপলোড হয়নি (কোড '+r.status+')।');
-   p.photo=path;p.preview=dataUrl;mark();drawCom();
-  }).catch(function(e){btn.disabled=false;btn.textContent='ছবি দিন';alert(e.message)});
- };
- img.src=url;
+function prepImage(f,max,square){
+ return new Promise(function(res,rej){
+  if(!/^image\//.test(f.type))return rej(new Error('একটি ছবি বেছে নিন।'));
+  var url=URL.createObjectURL(f),img=new Image();
+  img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('ছবিটি খোলা যায়নি।'))};
+  img.onload=function(){
+   var w=img.naturalWidth,h=img.naturalHeight,c=document.createElement('canvas'),ctx=c.getContext('2d');
+   ctx.fillStyle='#fff';
+   if(square){var m=Math.min(w,h);c.width=c.height=max;ctx.fillRect(0,0,max,max);ctx.drawImage(img,(w-m)/2,(h-m)/2,m,m,0,0,max,max)}
+   else{var k=Math.min(1,max/Math.max(w,h));c.width=Math.round(w*k);c.height=Math.round(h*k);ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height)}
+   URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',square?.85:.82));
+  };
+  img.src=url;
+ });
 }
+function putImage(path,dataUrl,msgText){
+ return gh(BASE+path,{method:'PUT',body:JSON.stringify({message:msgText,content:dataUrl.split(',')[1],branch:BR})}).then(function(r){
+  if(!r.ok)throw new Error('ছবি আপলোড হয়নি (কোড '+r.status+')।');
+ });
+}
+function uploadPhoto(f,p,btn){
+ btn.disabled=true;btn.textContent='আপলোড হচ্ছে…';
+ prepImage(f,480,true).then(function(du){
+  var path='images/committee-'+Date.now()+'.jpg';
+  return putImage(path,du,'Add committee photo').then(function(){p.photo=path;p.preview=du;mark();drawCom()});
+ }).catch(function(e){btn.disabled=false;btn.textContent='ছবি দিন';alert(e.message)});
+}
+
+/* ---- পরিসংখ্যান ---- */
+function drawStats(){
+ var host=$('statList');host.innerHTML='';
+ stats.forEach(function(x,i){
+  var n=el('input',{placeholder:'সংখ্যা (যেমন ১২০+)'});n.value=x.n;n.oninput=function(){x.n=n.value;mark()};
+  var l=el('input',{placeholder:'লেখা (যেমন সদস্য)'});l.value=x.l;l.oninput=function(){x.l=l.value;mark()};
+  var rm=el('button',{cls:'btn s d',type:'button',text:'মুছুন'});rm.onclick=function(){stats.splice(i,1);mark();drawStats()};
+  host.appendChild(el('div',{cls:'item'},[el('div',{cls:'grid2'},[n,l]),el('div',{cls:'row',style:'margin-top:8px'},[rm])]));
+ });
+}
+$('statAdd').onclick=function(){stats.push({n:'',l:''});mark();drawStats()};
+
+/* ---- গ্যালারি ---- */
+function drawGal(){
+ var host=$('galList');host.innerHTML='';
+ gallery.forEach(function(g,i){
+  var im=el('img',{alt:'গ্যালারির ছবি'});im.src=g.preview||g.path;
+  var rm=el('button',{cls:'btn s d',type:'button',text:'✕'});rm.onclick=function(){gallery.splice(i,1);mark();drawGal()};
+  host.appendChild(el('div',{cls:'gitem'},[im,rm]));
+ });
+}
+$('galFile').onchange=function(e){
+ var files=Array.prototype.slice.call(e.target.files),st=$('galStat'),done=0,fail=0;
+ if(!files.length)return;
+ (function next(i){
+  if(i>=files.length){st.textContent=fail?('আপলোড হয়েছে '+done+'টি, ব্যর্থ '+fail+'টি।'):(done+'টি ছবি যোগ হয়েছে। এখন সংরক্ষণ করুন।');e.target.value='';return}
+  st.textContent='আপলোড হচ্ছে… ('+(i+1)+'/'+files.length+')';
+  prepImage(files[i],1280,false).then(function(du){
+   var path='images/gallery-'+Date.now()+'-'+i+'.jpg';
+   return putImage(path,du,'Add gallery photo').then(function(){gallery.push({path:path,preview:du});done++;mark();drawGal()});
+  }).catch(function(){fail++}).then(function(){next(i+1)});
+ })(0);
+};
 
 /* ---- নোটিশ ---- */
 function drawNot(){
@@ -250,6 +312,8 @@ function collect(){
  out.committeeTitle=$('comTitle').value.trim();
  out.committee=committee.filter(function(p){return p.name.trim()}).map(function(p){return {role:p.role.trim(),name:p.name.trim(),photo:p.photo||''}});
  out.notices=notices.filter(function(n){return n.title.trim()}).map(function(n){return {date:n.date||today(),title:n.title.trim(),body:n.body.trim()}});
+ out.stats=stats.filter(function(x){return x.n.trim()||x.l.trim()}).map(function(x){return {n:x.n.trim(),l:x.l.trim()}});
+ out.gallery=gallery.map(function(g){return g.path});
  out.contact={address:$('c_addr').value.trim(),phone:$('c_phone').value.trim(),whatsapp:$('c_wa').value.trim(),email:$('c_mail').value.trim(),facebook:$('c_fb').value.trim()};
  return out;
 }
