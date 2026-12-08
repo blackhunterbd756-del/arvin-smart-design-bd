@@ -15,43 +15,48 @@
   "committee": [
     {
       "role": "সভাপতি",
-      "name": "সভাপতির নাম",
-      "photo": ""
+      "name": "মোহাম্মদ সাগর",
+      "photo": "images/committee-1796728458364.jpg"
     },
     {
       "role": "সাধারণ সম্পাদক",
-      "name": "সাধারণ সম্পাদকের নাম",
-      "photo": ""
+      "name": "রুপক নার্থ",
+      "photo": "images/committee-1796728491448.jpg"
     },
     {
-      "role": "ক্রীড়া সম্পাদক",
-      "name": "ক্রীড়া সম্পাদকের নাম",
-      "photo": ""
+      "role": "সিনিয়র সহ-সভাপতি",
+      "name": "মোহাম্মদ রিয়াদ",
+      "photo": "images/committee-1796728500570.jpg"
     },
     {
-      "role": "কোষাধ্যক্ষ",
-      "name": "কোষাধ্যক্ষের নাম",
-      "photo": ""
+      "role": "সহ-সভাপতি",
+      "name": "মোহাম্মদ সাকিব",
+      "photo": "images/committee-1796728584564.jpg"
     },
     {
       "role": "সাংগঠনিক সম্পাদক",
-      "name": "সাংগঠনিক সম্পাদকের নাম",
-      "photo": ""
+      "name": "মোহাম্মদ মিরাজ",
+      "photo": "images/committee-1796728599139.jpg"
+    },
+    {
+      "role": "অর্থ সম্পাদক",
+      "name": "মোহাম্মদ ফরহাদ",
+      "photo": "images/committee-1796728620392.jpg"
     }
   ],
   "notices": [
     {
       "date": "2026-12-08",
-      "title": "নতুন সদস্য ও খেলোয়াড় ভর্তি চলছে",
-      "body": "আগ্রহীরা যোগাযোগ করে ভর্তি ফরম পূরণ করুন।"
+      "title": "আমাদের কমিটির তালিকা",
+      "body": "আমাদের নতুন ওয়েবসাইট কমিটির কিছু তালিকা এড করলাম বাকি গুলো পরে করবো"
     }
   ],
   "contact": {
-    "address": "",
-    "phone": "",
-    "whatsapp": "",
-    "email": "",
-    "facebook": ""
+    "address": "পোর্ট কলোণি ৫ নং রোড, বন্দর চট্টগ্রাম",
+    "phone": "01887682696",
+    "whatsapp": "0188",
+    "email": "sksagorvaibd907@gmail.com",
+    "facebook": "https://www.facebook.com/share/19ozjRMiRL/"
   },
   "stats": [],
   "gallery": []
