@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>সদস্য ও খেলোয়াড় ভর্তি ফরম | কমল কলি স্পোর্টিং ক্লাব</title>
+<style>
+:root{--navy:#071a45;--blue:#2563eb;--gold:#f5b83d;--ink:#142036;--muted:#5a6a82;--line:#cfd8e6}
+*{box-sizing:border-box}
+body{margin:0;background:#eef3fb;color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,Arial,sans-serif;font-size:16px;line-height:1.7}
+.bar{background:linear-gradient(135deg,#071a45,#0b2a6f);color:#fff}
+.bar-in{max-width:860px;margin:auto;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bar a{color:#cfe0ff;text-decoration:none}
+.btn{border:0;background:var(--gold);color:#3b2400;font:inherit;font-weight:700;padding:11px 22px;border-radius:12px;cursor:pointer}
+.btn.o{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.tip{max-width:860px;margin:14px auto 0;padding:0 18px;color:var(--muted);font-size:14px}
+.sheet{max-width:860px;margin:14px auto 30px;background:#fff;padding:26px 30px 30px;border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 36px rgba(10,30,80,.08)}
+.head{display:flex;gap:16px;align-items:center;border-bottom:3px double var(--navy);padding-bottom:12px}
+.logo{width:62px;height:62px;border-radius:16px;background:linear-gradient(135deg,var(--gold),#ff9d3d);color:#3b2400;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;flex:0 0 auto}
+.head h1{margin:0;font-size:24px;color:var(--navy);line-height:1.3}
+.head p{margin:0;color:var(--muted);font-size:14px}
+.photo{margin-left:auto;width:96px;height:116px;border:1.5px dashed #8aa0c2;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--muted);flex:0 0 auto}
+h2{font-size:17px;color:var(--navy);margin:20px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.title{text-align:center;font-size:19px;font-weight:700;margin:16px 0 0;text-decoration:underline;text-underline-offset:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+.full{grid-column:1/-1}
+.f{display:flex;align-items:flex-end;gap:8px}
+.f span{white-space:nowrap;font-size:15px}
+.f input,.f select{flex:1;min-width:0;border:0;border-bottom:1px dotted #6b7c97;background:transparent;font:inherit;padding:3px 2px;color:var(--ink);border-radius:0;outline:none}
+.f input:focus{border-bottom-color:var(--blue);background:#f3f8ff}
+.chk{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:15px}
+.chk label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.decl{font-size:15px;text-align:justify;margin:6px 0}
+.sign{display:flex;justify-content:space-between;gap:20px;margin-top:54px;font-size:14px}
+.sign div{border-top:1px solid #555;padding-top:4px;min-width:150px;text-align:center}
+.office{margin-top:22px;border:1.5px solid var(--navy);border-radius:6px;padding:10px 14px}
+.office h3{margin:0 0 4px;font-size:15px;color:var(--navy)}
+@page{size:A4;margin:10mm}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.sheet{padding:18px 16px}.head h1{font-size:19px}.photo{width:76px;height:94px}}
+@media print{
+ body{background:#fff}.bar,.tip{display:none}
+ .sheet{margin:0;border:0;box-shadow:none;padding:0;max-width:none}
+ .f input,.f select{border-bottom:1px solid #444;-webkit-appearance:none;appearance:none}
+ h2{break-after:avoid}.office,.sign{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+ <a href="index.html">← হোমপেজ</a>
+ <div><button class="btn" id="printBtn">প্রিন্ট করুন</button></div>
+</div></div>
+<p class="tip">ফরমের ঘরগুলো এখানেই লিখে প্রিন্ট করতে পারেন, অথবা ফাঁকা প্রিন্ট নিয়ে কলমে পূরণ করতে পারেন। এখানে লেখা তথ্য কোথাও জমা হয় না।</p>
+
+<div class="sheet" id="sheet">
+ <div class="head">
+  <div class="logo" id="logo">ক</div>
+  <div><h1 id="club">কমল কলি স্পোর্টিং ক্লাব</h1><p id="addr"></p></div>
+  <div class="photo">পাসপোর্ট<br>সাইজ<br>ছবি</div>
+ </div>
+ <div class="title">সদস্য ও খেলোয়াড় ভর্তি ফরম</div>
+
+ <div class="grid" style="margin-top:12px">
+  <label class="f"><span>ক্রমিক নং:</span><input></label>
+  <label class="f"><span>তারিখ:</span><input type="date" id="today"></label>
+ </div>
+
+ <h2>ব্যক্তিগত তথ্য</h2>
+ <div class="grid">
+  <label class="f full"><span>নাম (বাংলায়):</span><input></label>
+  <label class="f"><span>পিতার নাম:</span><input></label>
+  <label class="f"><span>মাতার নাম:</span><input></label>
+  <label class="f"><span>জন্ম তারিখ:</span><input type="date"></label>
+  <label class="f"><span>রক্তের গ্রুপ:</span><input></label>
+  <label class="f"><span>মোবাইল নম্বর:</span><input inputmode="tel"></label>
+  <label class="f"><span>জাতীয় পরিচয়পত্র / জন্মনিবন্ধন নং:</span><input></label>
+  <label class="f"><span>পেশা / শিক্ষাগত অবস্থা:</span><input></label>
+  <label class="f"><span>অভিভাবকের মোবাইল:</span><input inputmode="tel"></label>
+  <label class="f full"><span>বর্তমান ঠিকানা:</span><input></label>
+  <label class="f full"><span>স্থায়ী ঠিকানা:</span><input></label>
+ </div>
+
+ <h2>ক্লাব সংক্রান্ত তথ্য</h2>
+ <div class="grid">
+  <div class="full chk"><span>সদস্যের ধরন:</span>
+   <label><input type="checkbox"> সাধারণ সদস্য</label>
+   <label><input type="checkbox"> খেলোয়াড়</label>
+   <label><input type="checkbox"> আজীবন সদস্য</label>
+   <label><input type="checkbox"> শুভানুধ্যায়ী</label>
+  </div>
+  <div class="full chk"><span>খেলার ধরন:</span>
+   <label><input type="checkbox"> ক্রিকেট</label>
+   <label><input type="checkbox"> ফুটবল</label>
+   <label><input type="checkbox"> অন্যান্য</label>
+  </div>
+  <label class="f"><span>খেলার পজিশন:</span><input placeholder="যেমন: ব্যাটসম্যান / গোলকিপার"></label>
+  <label class="f"><span>আগে খেলার অভিজ্ঞতা:</span><input></label>
+  <label class="f full"><span>সুপারিশকারী সদস্যের নাম:</span><input></label>
+ </div>
+
+ <h2>ঘোষণা</h2>
+ <p class="decl">আমি ঘোষণা করছি যে, উপরে প্রদত্ত তথ্য সম্পূর্ণ সত্য। আমি ক্লাবের গঠনতন্ত্র, নিয়মকানুন ও শৃঙ্খলা মেনে চলব এবং ক্লাবের সুনাম ক্ষুণ্ণ হয় এমন কোনো কাজ করব না।</p>
+
+ <div class="sign"><div>আবেদনকারীর স্বাক্ষর</div><div>অভিভাবকের স্বাক্ষর<br>(১৮ বছরের কম হলে)</div></div>
+
+ <div class="office">
+  <h3>কমিটির ব্যবহারের জন্য</h3>
+  <div class="grid">
+   <label class="f"><span>অনুমোদনের তারিখ:</span><input></label>
+   <label class="f"><span>সদস্য নং:</span><input></label>
+   <div class="chk full"><label><input type="checkbox"> অনুমোদিত</label><label><input type="checkbox"> অপেক্ষমাণ</label><label><input type="checkbox"> বাতিল</label></div>
+  </div>
+  <div class="sign" style="margin-top:36px"><div>সাধারণ সম্পাদক</div><div>সভাপতি</div></div>
+ </div>
+</div>
+
+<script>
+(function(){
+function ld(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+document.getElementById('today').value=ld();
+document.getElementById('printBtn').onclick=function(){window.print()};
+/* ক্লাবের নাম ও ঠিকানা site-data.json ও index.html-এর নাম থেকে আসে */
+try{
+ fetch('site-data.json?v='+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(d){
+  if(!d)return;var c=d.contact||{},bits=[];
+  if(c.address)bits.push(c.address);if(c.phone)bits.push('ফোন: '+c.phone);
+  document.getElementById('addr').textContent=bits.join(' | ');
+ }).catch(function(){});
+}catch(e){}
+})();
+</script>
+</body>
+</html>

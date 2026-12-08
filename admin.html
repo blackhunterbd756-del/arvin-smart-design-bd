@@ -107,6 +107,13 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
  </div>
 
  <div class="card">
+  <h2>ম্যাচ ও ফলাফল</h2>
+  <p class="muted">ম্যাচের আগে শুধু তারিখ, প্রতিপক্ষ ও স্থান দিন। খেলা শেষে "ফলাফল" ঘরে লিখুন (যেমন: ২–১ গোলে জয়), তখন সেটা "ফলাফল" হিসেবে দেখাবে।</p>
+  <div id="matchList"></div>
+  <button class="btn" id="matchAdd">+ নতুন ম্যাচ</button>
+ </div>
+
+ <div class="card">
   <h2>পরিসংখ্যান বার (ঐচ্ছিক)</h2>
   <p class="muted">যেমন: "১২০+" সংখ্যা আর "সদস্য" লেখা। সব ফাঁকা রাখলে সাইটে বার আসবে না।</p>
   <div id="statList"></div>
@@ -144,7 +151,7 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
 'use strict';
 var OWNER='blackhunterbd756-del',REPO='arvin-smart-design-bd',BR='main',FILE='site-data.json';
 var BASE='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
-var token='',sha='',data={},committee=[],notices=[],stats=[],gallery=[],dirty=false;
+var token='',sha='',data={},committee=[],notices=[],stats=[],gallery=[],matches=[],dirty=false;
 function $(id){return document.getElementById(id)}
 function b64e(s){return btoa(unescape(encodeURIComponent(s)))}
 function b64d(s){return decodeURIComponent(escape(atob(String(s).replace(/\s/g,''))))}
@@ -197,7 +204,8 @@ function fill(){
  $('c_phone').value=c.phone||'';$('c_wa').value=c.whatsapp||'';$('c_mail').value=c.email||'';$('c_fb').value=c.facebook||'';$('c_addr').value=c.address||'';
  stats=(data.stats||[]).map(function(x){return {n:x.n||'',l:x.l||''}});
  gallery=(data.gallery||[]).map(function(p){return {path:p,preview:''}});
- drawCom();drawNot();drawStats();drawGal();dirty=false;
+ drawCom();drawNot();matches=(data.matches||[]).map(function(m){return {date:m.date||today(),opponent:m.opponent||'',title:m.title||'',venue:m.venue||'',result:m.result||''}});
+ drawMatches();drawStats();drawGal();dirty=false;
 }
 
 /* ---- কমিটি ---- */
@@ -252,6 +260,22 @@ function uploadPhoto(f,p,btn){
   return putImage(path,du,'Add committee photo').then(function(){p.photo=path;p.preview=du;mark();drawCom()});
  }).catch(function(e){btn.disabled=false;btn.textContent='ছবি দিন';alert(e.message)});
 }
+
+/* ---- ম্যাচ ---- */
+function drawMatches(){
+ var host=$('matchList');host.innerHTML='';
+ if(!matches.length)host.appendChild(el('p',{cls:'muted',text:'এখনো কোনো ম্যাচ নেই।'}));
+ matches.forEach(function(m,i){
+  function inp(ph,key,type){var x=el('input',{placeholder:ph});if(type)x.type=type;x.value=m[key];x.oninput=function(){m[key]=x.value;mark()};return x}
+  var rm=el('button',{cls:'btn s d',type:'button',text:'মুছুন'});rm.onclick=function(){if(confirm('এই ম্যাচ মুছবেন?')){matches.splice(i,1);mark();drawMatches()}};
+  host.appendChild(el('div',{cls:'item'},[
+   el('div',{cls:'grid2'},[el('div',{},[el('label',{cls:'f',text:'তারিখ'}),inp('','date','date')]),el('div',{},[el('label',{cls:'f',text:'প্রতিপক্ষ দল'}),inp('যেমন: নতুন তারা ক্লাব','opponent')])]),
+   el('div',{cls:'grid2'},[el('div',{},[el('label',{cls:'f',text:'টুর্নামেন্ট / ম্যাচের নাম (ঐচ্ছিক)'}),inp('যেমন: প্রীতি ম্যাচ','title')]),el('div',{},[el('label',{cls:'f',text:'স্থান'}),inp('যেমন: কলোনি মাঠ','venue')])]),
+   el('label',{cls:'f',text:'ফলাফল (খেলা শেষে লিখুন)'}),inp('যেমন: ২–১ গোলে জয়','result'),
+   el('div',{cls:'row',style:'margin-top:10px'},[rm])]));
+ });
+}
+$('matchAdd').onclick=function(){matches.unshift({date:today(),opponent:'',title:'',venue:'',result:''});mark();drawMatches()};
 
 /* ---- পরিসংখ্যান ---- */
 function drawStats(){
@@ -312,6 +336,7 @@ function collect(){
  out.committeeTitle=$('comTitle').value.trim();
  out.committee=committee.filter(function(p){return p.name.trim()}).map(function(p){return {role:p.role.trim(),name:p.name.trim(),photo:p.photo||''}});
  out.notices=notices.filter(function(n){return n.title.trim()}).map(function(n){return {date:n.date||today(),title:n.title.trim(),body:n.body.trim()}});
+ out.matches=matches.filter(function(m){return m.opponent.trim()}).map(function(m){return {date:m.date||today(),opponent:m.opponent.trim(),title:m.title.trim(),venue:m.venue.trim(),result:m.result.trim()}});
  out.stats=stats.filter(function(x){return x.n.trim()||x.l.trim()}).map(function(x){return {n:x.n.trim(),l:x.l.trim()}});
  out.gallery=gallery.map(function(g){return g.path});
  out.contact={address:$('c_addr').value.trim(),phone:$('c_phone').value.trim(),whatsapp:$('c_wa').value.trim(),email:$('c_mail').value.trim(),facebook:$('c_fb').value.trim()};

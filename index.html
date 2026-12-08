@@ -79,6 +79,15 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
 .share{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px;color:#b9c7e6;font-size:15px}
 .share a{margin:0;background:rgba(255,255,255,.1);padding:7px 16px;border-radius:99px;color:#fff}
 .share a:hover{background:rgba(255,255,255,.2);text-decoration:none}
+.match{display:flex;flex-direction:column;gap:8px}
+.mtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge{display:inline-block;padding:2px 12px;border-radius:99px;font-size:13px;font-weight:700}
+.badge.up{background:#e7f7f6;color:#0b7f7e}.badge.done{background:#eef2f8;color:#475569}
+.mdate{color:var(--muted);font-size:14px}
+.mvs{font-size:19px;font-weight:700;color:var(--navy);line-height:1.4}
+.mvs small{display:block;color:var(--muted);font-weight:500;font-size:14px}
+.mmeta{color:var(--muted);font-size:15px;display:flex;align-items:center;gap:6px}
+.mres{margin-top:4px;background:linear-gradient(135deg,var(--navy2),var(--blue));color:#fff;border-radius:12px;padding:8px 14px;font-weight:700;text-align:center}
 /* stats */
 .stats{position:relative;margin-top:-52px;z-index:2}
 .stats-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;background:#fff;border-radius:var(--r);box-shadow:0 24px 60px rgba(10,30,80,.14);padding:22px 10px}
@@ -175,6 +184,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
  <nav class="menu" id="menu">
   <a href="#about">আমাদের সম্পর্কে</a>
   <a href="#activities">কার্যক্রম</a>
+  <a href="#matches" id="navMatches" class="hidden">ম্যাচ</a>
   <a href="#committee">কমিটি</a>
   <a href="#notices">নোটিশ</a>
   <a href="#contact">যোগাযোগ</a>
@@ -211,6 +221,11 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
  <div class="grid" id="actGrid"></div>
 </div></section>
 
+<section class="s hidden" id="matches"><div class="wrap">
+ <div class="rv"><div class="eyebrow">ম্যাচ ও ফলাফল</div><h2 class="t">আসন্ন ম্যাচ ও সাম্প্রতিক ফলাফল</h2></div>
+ <div class="grid" id="matchGrid"></div>
+</div></section>
+
 <section class="s" id="committee"><div class="wrap">
  <div class="rv"><div class="eyebrow">নেতৃত্ব</div><h2 class="t" id="comTitle">কার্যনির্বাহী কমিটি</h2>
  <p class="lead">সংগঠন পরিচালনার দায়িত্বে যাঁরা আছেন।</p></div>
@@ -232,7 +247,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
  <h2>আমাদের সঙ্গে যুক্ত হোন</h2>
  <p style="max-width:640px;margin:0;opacity:.92;font-size:18px">সংগঠনের কাজে অংশ নিতে চাইলে নিচের ধাপগুলো অনুসরণ করুন।</p>
  <div class="steps" id="steps"></div>
- <div class="btns"><a class="btn white" href="studio.html?kind=member" id="formBtn">সদস্য ভর্তি ফরম তৈরি / প্রিন্ট</a><a class="btn ghost hidden" id="callBtn" href="#">ফোন করুন</a><a class="btn ghost hidden" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+ <div class="btns"><a class="btn white" href="membership.html" id="formBtn">সদস্য ভর্তি ফরম (প্রিন্ট)</a><a class="btn ghost hidden" id="callBtn" href="#">ফোন করুন</a><a class="btn ghost hidden" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
 </div></div></section>
 
 <section class="s alt" id="contact"><div class="wrap">
@@ -243,7 +258,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
 <footer><div class="wrap">
  <div class="row">
   <div class="fb"><div class="logo" id="flogo" style="width:36px;height:36px;font-size:15px">ক</div><span id="footName"></span></div>
-  <div><a href="organization.html">সদস্য ও হিসাব প্যানেল</a><a href="tools.html">সার্ভিস ও প্রিন্ট টুলস</a><a href="studio.html">ডিজাইন স্টুডিও</a><a href="admin.html">সম্পাদনা প্যানেল</a></div>
+  <div><a href="membership.html">সদস্য ভর্তি ফরম</a><a href="organization.html">সদস্য ও হিসাব প্যানেল</a><a href="admin.html">সম্পাদনা প্যানেল</a></div>
  </div>
  <div class="share"><span>শেয়ার করুন:</span><a id="shFb" href="#" target="_blank" rel="noopener">ফেসবুক</a><a id="shWa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
  <div class="cp" id="copy"></div>
@@ -291,7 +306,7 @@ var SITE={
  /* গ্যালারির ছবি: ['images/1.jpg','images/2.jpg']। ফাঁকা রাখলে গ্যালারি আসবে না। */
  gallery:[],
  joinSteps:[
-  'সদস্য ভর্তি ফরম তৈরি করে প্রিন্ট নিন',
+  'সদস্য ভর্তি ফরম পূরণ করে প্রিন্ট নিন',
   'ফরম পূরণ করে ছবিসহ জমা দিন',
   'কমিটির অনুমোদন পেলে সদস্য নম্বর পাবেন'
  ],
@@ -327,7 +342,7 @@ function bn(n){return Number(n).toLocaleString('bn-BD',{useGrouping:false})}
 function digits(s){return String(s||'').replace(/[^\d]/g,'')}
 function build(){
 var C=SITE.contact||{};
-['statsWrap','gallery','callBtn','waBtn'].forEach(function(id){$(id).classList.add('hidden')});
+['statsWrap','gallery','callBtn','waBtn','matches','navMatches'].forEach(function(id){$(id).classList.add('hidden')});
 
 document.querySelectorAll('svg[data-i]').forEach(function(s){s.innerHTML=ICONS[s.dataset.i]||''});
 $('logo').textContent=SITE.short;$('flogo').textContent=SITE.short;$('core').textContent=SITE.short;$('brandName').textContent=SITE.name;
@@ -350,6 +365,20 @@ $('noticeList').innerHTML=ns.length?ns.map(function(n){
  var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(n.date||''),d=m?'<div class="date">'+bn(Number(m[3]))+'<small>'+M[Number(m[2])-1]+' '+bn(m[1])+'</small></div>':'';
  return '<div class="notice rv">'+d+'<div><h3>'+esc(n.title)+'</h3><p>'+esc(n.body)+'</p></div></div>';
 }).join(''):'<p class="lead">এখন কোনো নোটিশ নেই।</p>';
+var ms=(SITE.matches||[]).filter(function(m){return m&&m.opponent});
+if(ms.length){
+ var td=new Date(),ti=td.getFullYear()+'-'+('0'+(td.getMonth()+1)).slice(-2)+'-'+('0'+td.getDate()).slice(-2);
+ var up=ms.filter(function(m){return !m.result}).sort(function(a,b){return String(a.date).localeCompare(String(b.date))});
+ var dn=ms.filter(function(m){return m.result}).sort(function(a,b){return String(b.date).localeCompare(String(a.date))});
+ $('matchGrid').innerHTML=up.concat(dn).slice(0,9).map(function(m){
+  var mm=/^(\d{4})-(\d\d)-(\d\d)/.exec(m.date||''),ds=mm?bn(Number(mm[3]))+' '+M[Number(mm[2])-1]+' '+bn(mm[1]):'';
+  return '<div class="card match rv"><div class="mtop"><span class="badge '+(m.result?'done':'up')+'">'+(m.result?'ফলাফল':'আসন্ন')+'</span><span class="mdate">'+esc(ds)+'</span></div>'
+   +'<div class="mvs">'+esc(SITE.short||'')+' বনাম '+esc(m.opponent)+(m.title?'<small>'+esc(m.title)+'</small>':'')+'</div>'
+   +(m.venue?'<div class="mmeta">'+ico('pin')+esc(m.venue)+'</div>':'')
+   +(m.result?'<div class="mres">'+esc(m.result)+'</div>':'')+'</div>';
+ }).join('');
+ $('matches').classList.remove('hidden');$('navMatches').classList.remove('hidden');
+}
 var gl=(SITE.gallery||[]).map(safeUrl).filter(Boolean);
 if(gl.length){$('gallery').classList.remove('hidden');$('galGrid').innerHTML=gl.map(function(u){return '<a href="'+esc(u)+'" target="_blank" rel="noopener"><img src="'+esc(u)+'" alt="গ্যালারির ছবি" loading="lazy"></a>'}).join('')}
 $('steps').innerHTML=SITE.joinSteps.map(function(s,i){return '<div class="step"><b>'+bn(i+1)+'</b><div>'+esc(s)+'</div></div>'}).join('');
@@ -368,7 +397,7 @@ reveal();
 /* মেনু, স্ক্রল ও রিভিল অ্যানিমেশন */
 $('burger').onclick=function(){$('menu').classList.toggle('open')};
 document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){$('menu').classList.remove('open')})});
-var secs=['about','activities','committee','notices','join','contact'];
+var secs=['about','activities','matches','committee','notices','join','contact'];
 function onScroll(){
  var y=window.scrollY;$('nav').classList.toggle('sc',y>30);$('up').classList.toggle('show',y>700);
  var cur='';secs.forEach(function(id){var e=$(id);if(e&&e.getBoundingClientRect().top<=140&&!e.classList.contains('hidden'))cur=id});
@@ -389,8 +418,8 @@ build();
 /* সম্পাদনা প্যানেল (admin.html) থেকে সংরক্ষিত তথ্য থাকলে তা দিয়ে লেখা বদলায় */
 try{fetch('site-data.json?v='+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(d){
  if(!d||typeof d!=='object')return;
- var arrays={about:1,aims:1,committee:1,notices:1,stats:1,gallery:1};
- ['intro','about','aims','committeeTitle','committee','notices','contact','stats','gallery'].forEach(function(k){
+ var arrays={about:1,aims:1,committee:1,notices:1,stats:1,gallery:1,matches:1};
+ ['intro','about','aims','committeeTitle','committee','notices','contact','stats','gallery','matches'].forEach(function(k){
   var v=d[k];if(v===undefined||v===null)return;
   if(arrays[k]?Array.isArray(v):(k==='contact'?typeof v==='object'&&!Array.isArray(v):typeof v==='string'))SITE[k]=v;
  });
