@@ -228,7 +228,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
 <footer><div class="wrap">
  <div class="row">
   <div class="fb"><div class="logo" id="flogo" style="width:36px;height:36px;font-size:15px">ক</div><span id="footName"></span></div>
-  <div><a href="organization.html">সদস্য ও হিসাব প্যানেল</a><a href="tools.html">সার্ভিস ও প্রিন্ট টুলস</a><a href="studio.html">ডিজাইন স্টুডিও</a></div>
+  <div><a href="organization.html">সদস্য ও হিসাব প্যানেল</a><a href="tools.html">সার্ভিস ও প্রিন্ট টুলস</a><a href="studio.html">ডিজাইন স্টুডিও</a><a href="admin.html">সম্পাদনা প্যানেল</a></div>
  </div>
  <div class="cp" id="copy"></div>
 </div></footer>
@@ -309,7 +309,9 @@ function $(id){return document.getElementById(id)}
 var M=['জানু','ফেব্রু','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টে','অক্টো','নভে','ডিসে'];
 function bn(n){return Number(n).toLocaleString('bn-BD',{useGrouping:false})}
 function digits(s){return String(s||'').replace(/[^\d]/g,'')}
+function build(){
 var C=SITE.contact||{};
+['statsWrap','gallery','callBtn','waBtn'].forEach(function(id){$(id).classList.add('hidden')});
 
 document.querySelectorAll('svg[data-i]').forEach(function(s){s.innerHTML=ICONS[s.dataset.i]||''});
 $('logo').textContent=SITE.short;$('flogo').textContent=SITE.short;$('core').textContent=SITE.short;$('brandName').textContent=SITE.name;
@@ -323,9 +325,9 @@ $('aimsList').innerHTML=SITE.aims.map(function(a){return '<li><span class="tick"
 if(SITE.stats&&SITE.stats.length){$('statsWrap').classList.remove('hidden');$('statsIn').innerHTML=SITE.stats.map(function(s){return '<div class="stat"><b>'+esc(s.n)+'</b><span>'+esc(s.l)+'</span></div>'}).join('')}
 $('actGrid').innerHTML=SITE.activities.map(function(a,k){return '<div class="card rv"><div class="tile t'+(k%6)+'">'+ico(a.i)+'</div><h3>'+esc(a.t)+'</h3><p>'+esc(a.d)+'</p></div>'}).join('');
 $('comTitle').textContent=SITE.committeeTitle||'কার্যনির্বাহী কমিটি';
-$('comGrid').innerHTML=SITE.committee.filter(function(p){return p.name}).map(function(p){
- var ph=safeUrl(p.photo),inner=ph?'<img src="'+esc(ph)+'" alt="'+esc(p.name)+'" loading="lazy">':esc(p.name.trim().charAt(0));
- return '<div class="card person rv"><div class="avatar"><div>'+inner+'</div></div><b>'+esc(p.name)+'</b><span>'+esc(p.role)+'</span></div>';
+$('comGrid').innerHTML=SITE.committee.filter(function(p){return p&&p.name}).map(function(p){
+ var ph=safeUrl(p.photo),inner=ph?'<img src="'+esc(ph)+'" alt="'+esc(p.name)+'" loading="lazy">':esc(String(p.name).trim().charAt(0));
+ return '<div class="card person rv"><div class="avatar"><div>'+inner+'</div></div><b>'+esc(p.name)+'</b><span>'+esc(p.role||'')+'</span></div>';
 }).join('');
 var ns=SITE.notices.slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))});
 $('noticeList').innerHTML=ns.length?ns.map(function(n){
@@ -344,16 +346,32 @@ if(C.email&&/^[^\s@<>"']+@[^\s@<>"']+$/.test(C.email))cc('mail','ইমেইল
 if(/^https:\/\//.test(C.facebook||''))cc('globe','ফেসবুক','<a href="'+esc(C.facebook)+'" target="_blank" rel="noopener">পেজ দেখুন</a>');
 $('contactGrid').innerHTML=cards.length?cards.join(''):'<div class="card rv"><p>যোগাযোগের তথ্য এখনো যোগ করা হয়নি।</p></div>';
 
+reveal();
+}
 /* মেনু, স্ক্রল ও রিভিল অ্যানিমেশন */
 $('burger').onclick=function(){$('menu').classList.toggle('open')};
 document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){$('menu').classList.remove('open')})});
 function onScroll(){$('nav').classList.toggle('sc',window.scrollY>30)}
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-var rv=document.querySelectorAll('.rv');
-if('IntersectionObserver' in window){
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
- rv.forEach(function(el,i){el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
-}else{rv.forEach(function(el){el.classList.add('in')})}
+var io=null;
+function reveal(){
+ var rv=document.querySelectorAll('.rv');
+ if('IntersectionObserver' in window){
+  if(!io)io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  rv.forEach(function(el,i){if(el.classList.contains('in'))return;el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+ }else{rv.forEach(function(el){el.classList.add('in')})}
+}
+build();
+/* সম্পাদনা প্যানেল (admin.html) থেকে সংরক্ষিত তথ্য থাকলে তা দিয়ে লেখা বদলায় */
+try{fetch('site-data.json?v='+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(d){
+ if(!d||typeof d!=='object')return;
+ var arrays={about:1,aims:1,committee:1,notices:1};
+ ['intro','about','aims','committeeTitle','committee','notices','contact'].forEach(function(k){
+  var v=d[k];if(v===undefined||v===null)return;
+  if(arrays[k]?Array.isArray(v):(k==='contact'?typeof v==='object'&&!Array.isArray(v):typeof v==='string'))SITE[k]=v;
+ });
+ build();
+}).catch(function(){})}catch(e){}
 </script>
 </body>
 </html>

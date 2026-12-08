@@ -55,3 +55,8 @@ GitHub Pages সক্রিয় থাকলে repository root-এর `index.ht
 - `organization.html`: সদস্য, চাঁদা, সভা, কমিটি ও রিপোর্টের প্যানেল।
 - `tools.html`: আগের সার্ভিস ড্যাশবোর্ড (প্রিন্ট, কাজের ফর্ম, ছবি এডিটর)।
 - `studio.html`, `pdf-tools.html`, `management.html`: আগের মতোই।
+
+## সম্পাদনা প্যানেল
+- `admin.html` থেকে কমিটি (ছবিসহ), নোটিশ, যোগাযোগ ও ক্লাবের পরিচিতি বদলানো যায়। সংরক্ষণ করলে `site-data.json` আপডেট হয় এবং সাইট নিজে থেকে বদলে যায়।
+- প্রবেশের জন্য GitHub Fine-grained টোকেন লাগে (শুধু এই রিপো, Contents: Read and write)। টোকেন কারও সঙ্গে শেয়ার করবেন না।
+- `index.html` হলো ডিফল্ট লেখা; `site-data.json` থাকলে তার তথ্য ডিফল্টের ওপর বসে।

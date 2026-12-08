@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>সম্পাদনা প্যানেল | কমল কলি স্পোর্টিং ক্লাব</title>
+<style>
+:root{--navy:#071a45;--blue:#2563eb;--teal:#0ea5a4;--gold:#f5b83d;--ink:#142036;--muted:#5a6a82;--line:#dfe7f3;--bg:#f2f6fc;--red:#c62828}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,Arial,sans-serif;font-size:16px;line-height:1.7}
+.top{background:linear-gradient(135deg,#071a45,#0b2a6f);color:#fff}
+.top-in{max-width:900px;margin:auto;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top b{font-size:19px}
+.top a{color:#cfe0ff;font-size:14px;margin-left:14px}
+main{max-width:900px;margin:auto;padding:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 8px 26px rgba(10,30,80,.05)}
+h1{font-size:22px;margin:0 0 6px;color:var(--navy)}
+h2{font-size:18px;margin:0 0 12px;color:var(--navy)}
+.muted{color:var(--muted);font-size:14px}
+label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid #c6d2e4;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+input[type=checkbox]{width:auto}
+.btn{border:1px solid #c6d2e4;background:#fff;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer;color:var(--ink)}
+.btn:hover{background:#f2f6fc}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.btn.p:hover{background:#1d4ed8}
+.btn.d{color:var(--red);border-color:#f0b4b4}
+.btn.s{padding:5px 10px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:#fbfdff}
+.mrow{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:start}
+.thumb{width:76px;height:76px;border-radius:50%;background:#e9f1ff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px;overflow:hidden;border:3px solid #cfe0ff}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.msg{padding:12px 14px;border-radius:12px;margin:12px 0;line-height:1.6}
+.msg.ok{background:#e8f8ee;border:1px solid #a8dfbb;color:#14532d}
+.msg.err{background:#fdecec;border:1px solid #f1b4b4;color:#7f1d1d}
+.msg.info{background:#eef4ff;border:1px solid #c5d8fb;color:#1e3a8a}
+ol{padding-left:20px}
+ol li{margin:7px 0}
+code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-break:break-all}
+.savebar{position:sticky;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:12px 18px;margin:0 -18px -18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hidden{display:none!important}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.mrow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in"><b>সম্পাদনা প্যানেল</b><span><a href="index.html">← সাইট দেখুন</a><a href="#" id="logout" class="hidden">লগআউট</a></span></div></div>
+<main>
+
+<!-- লগইন -->
+<section id="login">
+ <div class="card">
+  <h1>প্রবেশ করুন</h1>
+  <p class="muted">এই প্যানেল দিয়ে সাইটের কমিটি, নোটিশ, যোগাযোগ ও পরিচিতি বদলাতে পারবেন। প্রবেশ করতে GitHub-এর একটি <b>টোকেন</b> (গোপন চাবি) লাগে। এটা শুধু একবার বানাতে হয়।</p>
+  <label class="f">GitHub টোকেন</label>
+  <input id="tok" type="password" autocomplete="off" placeholder="github_pat_...">
+  <label class="row" style="margin-top:10px;gap:8px"><input type="checkbox" id="remember"> <span>এই ডিভাইসে মনে রাখুন (শুধু নিজের ফোন/কম্পিউটারে)</span></label>
+  <div class="row" style="margin-top:14px"><button class="btn p" id="loginBtn">প্রবেশ</button></div>
+  <div id="loginMsg"></div>
+ </div>
+ <div class="card">
+  <h2>টোকেন কীভাবে বানাবেন</h2>
+  <ol>
+   <li>এই লিংকে যান (GitHub-এ লগইন থাকতে হবে): <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+   <li><b>Token name</b>-এ লিখুন: <code>club-site</code>। <b>Expiration</b>-এ সবচেয়ে বেশি মেয়াদ বেছে নিন।</li>
+   <li><b>Repository access</b> থেকে <b>Only select repositories</b> বেছে <code>arvin-smart-design-bd</code> দিন।</li>
+   <li><b>Permissions → Repository permissions</b>-এ গিয়ে <b>Contents</b> খুঁজে <b>Read and write</b> করুন।</li>
+   <li>নিচে <b>Generate token</b> চাপুন। যে টোকেন দেখাবে (<code>github_pat_</code> দিয়ে শুরু) সেটা কপি করে ওপরের ঘরে দিন।</li>
+  </ol>
+  <p class="muted"><b>সতর্কতা:</b> টোকেন যার কাছে থাকবে সে সাইট বদলাতে পারবে। তাই কাউকে দেবেন না, আর অন্যের কম্পিউটারে "মনে রাখুন" চাপবেন না।</p>
+ </div>
+</section>
+
+<!-- এডিটর -->
+<section id="editor" class="hidden">
+ <div class="card"><h1>সাইটের তথ্য সম্পাদনা</h1><p class="muted" id="who"></p><div id="topMsg"></div></div>
+
+ <div class="card">
+  <h2>ক্লাবের পরিচিতি</h2>
+  <label class="f">হোমপেজের ছোট পরিচিতি (শিরোনামের নিচের লেখা)</label>
+  <textarea id="intro"></textarea>
+  <label class="f">"আমরা কারা" অংশ (প্রতি লাইনে একটি অনুচ্ছেদ)</label>
+  <textarea id="about" style="min-height:130px"></textarea>
+  <label class="f">লক্ষ্য ও উদ্দেশ্য (প্রতি লাইনে একটি)</label>
+  <textarea id="aims" style="min-height:120px"></textarea>
+ </div>
+
+ <div class="card">
+  <h2>কমিটি</h2>
+  <label class="f">কমিটির নাম / মেয়াদ</label>
+  <input id="comTitle" placeholder="যেমন: কার্যনির্বাহী কমিটি ২০২৬–২৭">
+  <div id="comList" style="margin-top:14px"></div>
+  <button class="btn" id="comAdd">+ নতুন সদস্য যোগ করুন</button>
+  <p class="muted">নাম ফাঁকা রাখলে ওই সারি সাইটে দেখাবে না। ছবি বাছাই করলে সঙ্গে সঙ্গে আপলোড হয়ে যায়।</p>
+ </div>
+
+ <div class="card">
+  <h2>নোটিশ ও খবর</h2>
+  <div id="notList"></div>
+  <button class="btn" id="notAdd">+ নতুন নোটিশ</button>
+ </div>
+
+ <div class="card">
+  <h2>যোগাযোগ</h2>
+  <p class="muted">যেটা ফাঁকা রাখবেন সেটা সাইটে দেখাবে না। এখানে দেওয়া তথ্য সবাই দেখতে পাবে।</p>
+  <div class="grid2">
+   <div><label class="f">ফোন</label><input id="c_phone" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+   <div><label class="f">WhatsApp (দেশ কোডসহ)</label><input id="c_wa" inputmode="tel" placeholder="8801XXXXXXXXX"></div>
+   <div><label class="f">ইমেইল</label><input id="c_mail" type="email"></div>
+   <div><label class="f">ফেসবুক পেজের লিংক</label><input id="c_fb" placeholder="https://facebook.com/..."></div>
+  </div>
+  <label class="f">ঠিকানা</label><input id="c_addr">
+ </div>
+
+ <div class="card" style="padding-bottom:0">
+  <div class="savebar"><button class="btn p" id="saveBtn">সংরক্ষণ করুন</button><span class="muted" id="saveHint">সংরক্ষণের পর সাইটে আসতে এক-দুই মিনিট লাগে।</span></div>
+ </div>
+</section>
+</main>
+
+<script>
+(function(){
+'use strict';
+var OWNER='blackhunterbd756-del',REPO='arvin-smart-design-bd',BR='main',FILE='site-data.json';
+var BASE='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
+var token='',sha='',data={},committee=[],notices=[],dirty=false;
+function $(id){return document.getElementById(id)}
+function b64e(s){return btoa(unescape(encodeURIComponent(s)))}
+function b64d(s){return decodeURIComponent(escape(atob(String(s).replace(/\s/g,''))))}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function lines(t){return String(t||'').split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean)}
+function msg(el,cls,text){el.innerHTML='';if(!text)return;var d=document.createElement('div');d.className='msg '+cls;d.textContent=text;el.appendChild(d)}
+function el(tag,attrs,kids){var e=document.createElement(tag);Object.keys(attrs||{}).forEach(function(k){if(k==='text')e.textContent=attrs[k];else if(k==='cls')e.className=attrs[k];else e.setAttribute(k,attrs[k])});(kids||[]).forEach(function(c){e.appendChild(c)});return e}
+function gh(url,opt){opt=opt||{};opt.cache='no-store';opt.headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','Content-Type':'application/json'};return fetch(url,opt)}
+function mark(){dirty=true;$('saveHint').textContent='সংরক্ষণ করা হয়নি। নিচের বোতাম চাপুন।'}
+window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
+
+/* ---- লগইন ---- */
+function showEditor(){$('login').classList.add('hidden');$('editor').classList.remove('hidden');$('logout').classList.remove('hidden')}
+function doLogin(){
+ token=$('tok').value.trim();var m=$('loginMsg');
+ if(!token){msg(m,'err','টোকেন লিখুন।');return}
+ $('loginBtn').disabled=true;msg(m,'info','যাচাই করা হচ্ছে…');
+ gh('https://api.github.com/repos/'+OWNER+'/'+REPO).then(function(r){
+  if(r.status===401)throw new Error('টোকেনটি ভুল বা মেয়াদ শেষ। নতুন করে বানিয়ে দিন।');
+  if(r.status===404)throw new Error('এই টোকেন দিয়ে রিপো পাওয়া যায়নি। টোকেন বানানোর সময় arvin-smart-design-bd রিপো বেছেছেন কি না দেখুন।');
+  if(!r.ok)throw new Error('GitHub-এর সঙ্গে সংযোগ হয়নি (কোড '+r.status+')।');
+  return r.json();
+ }).then(function(j){
+  if(!j.permissions||!j.permissions.push)throw new Error('টোকেনে লেখার অনুমতি নেই। Contents → Read and write দিয়ে নতুন টোকেন বানান।');
+  try{if($('remember').checked)localStorage.setItem('kk_token',token);else localStorage.removeItem('kk_token')}catch(e){}
+  return loadFile();
+ }).then(function(){showEditor();msg($('loginMsg'),'','')}).catch(function(e){token='';msg(m,'err',e.message||'সমস্যা হয়েছে।')}).then(function(){$('loginBtn').disabled=false});
+}
+$('loginBtn').onclick=doLogin;
+$('tok').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin()});
+$('logout').onclick=function(e){e.preventDefault();if(dirty&&!confirm('সংরক্ষণ না করা বদল হারাবে। বের হবেন?'))return;try{localStorage.removeItem('kk_token')}catch(x){}dirty=false;location.reload()};
+
+/* ---- লোড ---- */
+function loadFile(){
+ return gh(BASE+FILE+'?ref='+BR+'&t='+Date.now()).then(function(r){
+  if(r.status===404){sha='';data={};return}
+  if(!r.ok)throw new Error('তথ্য আনা যায়নি (কোড '+r.status+')।');
+  return r.json().then(function(j){sha=j.sha;data=JSON.parse(b64d(j.content))});
+ }).then(fill);
+}
+function fill(){
+ $('who').textContent='GitHub রিপো: '+OWNER+'/'+REPO;
+ $('intro').value=data.intro||'';
+ $('about').value=(data.about||[]).join('\n');
+ $('aims').value=(data.aims||[]).join('\n');
+ $('comTitle').value=data.committeeTitle||'';
+ committee=(data.committee||[]).map(function(p){return {role:p.role||'',name:p.name||'',photo:p.photo||'',preview:''}});
+ notices=(data.notices||[]).map(function(n){return {date:n.date||today(),title:n.title||'',body:n.body||''}});
+ var c=data.contact||{};
+ $('c_phone').value=c.phone||'';$('c_wa').value=c.whatsapp||'';$('c_mail').value=c.email||'';$('c_fb').value=c.facebook||'';$('c_addr').value=c.address||'';
+ drawCom();drawNot();dirty=false;
+}
+
+/* ---- কমিটি ---- */
+function drawCom(){
+ var host=$('comList');host.innerHTML='';
+ if(!committee.length)host.appendChild(el('p',{cls:'muted',text:'এখনো কোনো সদস্য নেই।'}));
+ committee.forEach(function(p,i){
+  var thumb=el('div',{cls:'thumb'});
+  var src=p.preview||p.photo;
+  if(src){var im=el('img',{alt:p.name||''});im.src=src;thumb.appendChild(im)}else thumb.textContent=(p.name||'?').trim().charAt(0)||'?';
+  var name=el('input',{placeholder:'নাম',value:p.name});name.value=p.name;name.oninput=function(){p.name=name.value;mark()};
+  var role=el('input',{placeholder:'পদবি (যেমন: সভাপতি)'});role.value=p.role;role.oninput=function(){p.role=role.value;mark()};
+  var file=el('input',{type:'file',accept:'image/*',cls:'hidden'});
+  var up=el('button',{cls:'btn s',type:'button',text:p.photo?'ছবি বদলান':'ছবি দিন'});up.onclick=function(){file.click()};
+  file.onchange=function(){if(file.files[0])uploadPhoto(file.files[0],p,up)};
+  var delPhoto=el('button',{cls:'btn s',type:'button',text:'ছবি সরান'});delPhoto.onclick=function(){p.photo='';p.preview='';mark();drawCom()};
+  var upBtn=el('button',{cls:'btn s',type:'button',text:'↑'});upBtn.onclick=function(){if(i>0){committee.splice(i-1,0,committee.splice(i,1)[0]);mark();drawCom()}};
+  var dnBtn=el('button',{cls:'btn s',type:'button',text:'↓'});dnBtn.onclick=function(){if(i<committee.length-1){committee.splice(i+1,0,committee.splice(i,1)[0]);mark();drawCom()}};
+  var rm=el('button',{cls:'btn s d',type:'button',text:'মুছুন'});rm.onclick=function(){if(confirm('এই সদস্যকে সরাবেন?')){committee.splice(i,1);mark();drawCom()}};
+  var acts=el('div',{cls:'row',style:'margin-top:10px'},[up].concat(p.photo?[delPhoto]:[]).concat([upBtn,dnBtn,rm,file]));
+  var right=el('div',{},[el('label',{cls:'f',text:'নাম'}),name,el('label',{cls:'f',text:'পদবি'}),role,acts]);
+  host.appendChild(el('div',{cls:'item'},[el('div',{cls:'mrow'},[thumb,right])]));
+ });
+}
+$('comAdd').onclick=function(){committee.push({role:'',name:'',photo:'',preview:''});mark();drawCom()};
+$('comTitle').oninput=mark;
+
+function uploadPhoto(f,p,btn){
+ if(!/^image\//.test(f.type)){alert('একটি ছবি বেছে নিন।');return}
+ btn.disabled=true;btn.textContent='আপলোড হচ্ছে…';
+ var url=URL.createObjectURL(f),img=new Image();
+ img.onerror=function(){URL.revokeObjectURL(url);btn.disabled=false;btn.textContent='ছবি দিন';alert('ছবিটি খোলা যায়নি।')};
+ img.onload=function(){
+  var S=480,c=document.createElement('canvas');c.width=S;c.height=S;var ctx=c.getContext('2d');
+  var w=img.naturalWidth,h=img.naturalHeight,m=Math.min(w,h);
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,S,S);
+  ctx.drawImage(img,(w-m)/2,(h-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(url);
+  var dataUrl=c.toDataURL('image/jpeg',.85),path='images/committee-'+Date.now()+'.jpg';
+  gh(BASE+path,{method:'PUT',body:JSON.stringify({message:'Add committee photo',content:dataUrl.split(',')[1],branch:BR})}).then(function(r){
+   if(!r.ok)throw new Error('ছবি আপলোড হয়নি (কোড '+r.status+')।');
+   p.photo=path;p.preview=dataUrl;mark();drawCom();
+  }).catch(function(e){btn.disabled=false;btn.textContent='ছবি দিন';alert(e.message)});
+ };
+ img.src=url;
+}
+
+/* ---- নোটিশ ---- */
+function drawNot(){
+ var host=$('notList');host.innerHTML='';
+ if(!notices.length)host.appendChild(el('p',{cls:'muted',text:'এখনো কোনো নোটিশ নেই।'}));
+ notices.forEach(function(n,i){
+  var d=el('input',{type:'date'});d.value=n.date;d.oninput=function(){n.date=d.value;mark()};
+  var t=el('input',{placeholder:'শিরোনাম'});t.value=n.title;t.oninput=function(){n.title=t.value;mark()};
+  var b=el('textarea',{placeholder:'বিস্তারিত'});b.value=n.body;b.oninput=function(){n.body=b.value;mark()};
+  var rm=el('button',{cls:'btn s d',type:'button',text:'মুছুন'});rm.onclick=function(){if(confirm('এই নোটিশ মুছবেন?')){notices.splice(i,1);mark();drawNot()}};
+  host.appendChild(el('div',{cls:'item'},[el('label',{cls:'f',text:'তারিখ'}),d,el('label',{cls:'f',text:'শিরোনাম'}),t,el('label',{cls:'f',text:'বিস্তারিত'}),b,el('div',{cls:'row',style:'margin-top:10px'},[rm])]));
+ });
+}
+$('notAdd').onclick=function(){notices.unshift({date:today(),title:'',body:''});mark();drawNot()};
+
+['intro','about','aims','c_phone','c_wa','c_mail','c_fb','c_addr'].forEach(function(id){$(id).addEventListener('input',mark)});
+
+/* ---- সংরক্ষণ ---- */
+function collect(){
+ var out={};for(var k in data)out[k]=data[k];
+ out.intro=$('intro').value.trim();
+ out.about=lines($('about').value);
+ out.aims=lines($('aims').value);
+ out.committeeTitle=$('comTitle').value.trim();
+ out.committee=committee.filter(function(p){return p.name.trim()}).map(function(p){return {role:p.role.trim(),name:p.name.trim(),photo:p.photo||''}});
+ out.notices=notices.filter(function(n){return n.title.trim()}).map(function(n){return {date:n.date||today(),title:n.title.trim(),body:n.body.trim()}});
+ out.contact={address:$('c_addr').value.trim(),phone:$('c_phone').value.trim(),whatsapp:$('c_wa').value.trim(),email:$('c_mail').value.trim(),facebook:$('c_fb').value.trim()};
+ return out;
+}
+$('saveBtn').onclick=function(){
+ var d=collect(),m=$('topMsg');
+ if(d.contact.facebook&&!/^https:\/\//.test(d.contact.facebook)){msg(m,'err','ফেসবুক লিংক https:// দিয়ে শুরু হতে হবে।');window.scrollTo(0,0);return}
+ if(d.contact.email&&!/^[^\s@<>"']+@[^\s@<>"']+$/.test(d.contact.email)){msg(m,'err','ইমেইল ঠিকানাটি সঠিক নয়।');window.scrollTo(0,0);return}
+ var btn=$('saveBtn');btn.disabled=true;btn.textContent='সংরক্ষণ হচ্ছে…';
+ var body={message:'Update site content from the admin panel',content:b64e(JSON.stringify(d,null,2)+'\n'),branch:BR};if(sha)body.sha=sha;
+ gh(BASE+FILE,{method:'PUT',body:JSON.stringify(body)}).then(function(r){
+  if(r.status===409||r.status===422)throw new Error('অন্য কোথাও থেকে একই সময়ে বদল হয়েছে। পেজটি রিলোড করে আবার চেষ্টা করুন।');
+  if(r.status===401||r.status===403)throw new Error('সংরক্ষণের অনুমতি নেই। টোকেনের Contents → Read and write অনুমতি দেখুন।');
+  if(!r.ok)throw new Error('সংরক্ষণ হয়নি (কোড '+r.status+')।');
+  return r.json();
+ }).then(function(j){
+  sha=j.content.sha;data=d;dirty=false;
+  $('saveHint').textContent='সংরক্ষিত হয়েছে।';
+  msg(m,'ok','সংরক্ষণ হয়েছে। সাইটে আসতে এক-দুই মিনিট লাগবে; তারপর সাইট রিফ্রেশ করে দেখুন।');window.scrollTo(0,0);
+ }).catch(function(e){msg(m,'err',e.message||'সমস্যা হয়েছে।');window.scrollTo(0,0)}).then(function(){btn.disabled=false;btn.textContent='সংরক্ষণ করুন'});
+};
+
+/* সংরক্ষিত টোকেন থাকলে স্বয়ংক্রিয় প্রবেশ */
+try{var st=localStorage.getItem('kk_token');if(st){$('tok').value=st;$('remember').checked=true;doLogin()}}catch(e){}
+})();
+</script>
+</body>
+</html>
