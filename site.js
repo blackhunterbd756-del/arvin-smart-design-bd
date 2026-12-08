@@ -1,0 +1,30 @@
+/* লোগো, ফেভিকন ও পেজ বদলের অ্যানিমেশন (সব পেজে একই) */
+(function(){
+var css='.logo,.core{background:url(logo.svg) center/contain no-repeat !important;color:transparent !important;font-size:0 !important;box-shadow:0 6px 16px rgba(7,26,69,.35) !important;border-radius:50% !important}'
++'#pt{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 40%,#0b2a6f,#050f2e);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s}'
++'#pt.out{opacity:0;visibility:hidden;pointer-events:none}'
++'#pt img{width:104px;height:104px;animation:ptSpin 1.1s cubic-bezier(.2,.8,.2,1) both}'
++'#pt b{color:#fff;font-family:inherit;font-size:20px;letter-spacing:.5px;animation:ptUp .7s .15s both}'
++'#pt i{display:block;width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}'
++'#pt i:after{content:"";display:block;height:100%;width:40%;background:#f5b83d;animation:ptBar 1s ease-in-out infinite}'
++'@keyframes ptSpin{from{transform:scale(.4) rotate(-120deg);opacity:0}to{transform:none;opacity:1}}'
++'@keyframes ptUp{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}'
++'@keyframes ptBar{0%{margin-left:-40%}100%{margin-left:100%}}'
++'@media(prefers-reduced-motion:reduce){#pt,#pt *{animation:none !important;transition:none !important}}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+if(!document.querySelector('link[rel=icon]')){var l=document.createElement('link');l.rel='icon';l.href='logo.svg';document.head.appendChild(l)}
+var o=document.createElement('div');o.id='pt';o.innerHTML='<img src="logo.svg" alt=""><b>কমল কলি স্পোর্টিং ক্লাব</b><i></i>';
+document.documentElement.appendChild(o);
+var shown=Date.now();
+function hide(){var w=Math.max(0,700-(Date.now()-shown));setTimeout(function(){o.className='out'},w)}
+if(document.readyState==='complete')hide();else window.addEventListener('load',hide);
+setTimeout(hide,3000);
+window.addEventListener('pageshow',function(e){if(e.persisted)o.className='out'});
+document.addEventListener('click',function(e){
+ var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+ var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||a.target==='_blank'||a.hasAttribute('download')||/^(mailto:|tel:|javascript:|https?:|\/\/)/i.test(h))return;
+ if(!/\.html?($|[?#])/i.test(h))return;
+ e.preventDefault();o.className='';
+ setTimeout(function(){location.href=h},520);
+});
+})();

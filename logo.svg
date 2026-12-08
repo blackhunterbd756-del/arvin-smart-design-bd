@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a6f"/><stop offset="1" stop-color="#071a45"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd86b"/><stop offset="1" stop-color="#f08c1f"/></linearGradient></defs>
+<circle cx="64" cy="64" r="60" fill="url(#b)" stroke="#f5b83d" stroke-width="5"/>
+<circle cx="64" cy="64" r="50" fill="none" stroke="#2f56b8" stroke-width="1.5" stroke-dasharray="3 4"/>
+<path d="M64 24C48 44 48 70 64 88C80 70 80 44 64 24Z" fill="url(#g)"/>
+<path d="M60 40C40 46 30 64 36 82C50 82 62 72 64 60C62 54 60 48 60 40Z" fill="#fff" opacity=".92" transform="translate(-2 4)"/>
+<path d="M68 40C88 46 98 64 92 82C78 82 66 72 64 60C66 54 68 48 68 40Z" fill="#fff" opacity=".92" transform="translate(2 4)"/>
+<path d="M64 36C56 52 56 68 64 80C72 68 72 52 64 36Z" fill="#ffe9a8"/>
+<path d="M30 92Q64 108 98 92Q64 118 30 92Z" fill="#22c07a"/>
+<circle cx="64" cy="100" r="7" fill="#fff" stroke="#071a45" stroke-width="2"/>
+<path d="M64 96l3 2-1 4h-4l-1-4z" fill="#071a45"/>
+</svg>
