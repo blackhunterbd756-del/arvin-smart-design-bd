@@ -114,6 +114,13 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
  </div>
 
  <div class="card">
+  <h2>বিএনপির ইতিহাস</h2>
+  <p class="muted">হোমপেজের "বিএনপির ইতিহাস" সেকশন। ফাঁকা রাখলে সেকশনটি দেখাবে না।</p>
+  <div id="bnpEd"></div>
+  <button class="btn" id="bnpAdd">+ নতুন ধাপ</button>
+ </div>
+
+ <div class="card">
   <h2>ম্যাচ ও ফলাফল</h2>
   <p class="muted">ম্যাচের আগে শুধু তারিখ, প্রতিপক্ষ ও স্থান দিন। খেলা শেষে "ফলাফল" ঘরে লিখুন (যেমন: ২–১ গোলে জয়), তখন সেটা "ফলাফল" হিসেবে দেখাবে।</p>
   <div id="matchList"></div>
@@ -158,7 +165,7 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
 'use strict';
 var OWNER='blackhunterbd756-del',REPO='arvin-smart-design-bd',BR='main',FILE='site-data.json';
 var BASE='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
-var token='',sha='',data={},committee=[],notices=[],stats=[],gallery=[],matches=[],hist=[],dirty=false;
+var token='',sha='',data={},committee=[],notices=[],stats=[],gallery=[],matches=[],hist=[],bnp=[],dirty=false;
 function $(id){return document.getElementById(id)}
 function b64e(s){return btoa(unescape(encodeURIComponent(s)))}
 function b64d(s){return decodeURIComponent(escape(atob(String(s).replace(/\s/g,''))))}
@@ -212,7 +219,7 @@ function fill(){
  stats=(data.stats||[]).map(function(x){return {n:x.n||'',l:x.l||''}});
  gallery=(data.gallery||[]).map(function(p){return {path:p,preview:''}});
  drawCom();drawNot();matches=(data.matches||[]).map(function(m){return {date:m.date||today(),opponent:m.opponent||'',title:m.title||'',venue:m.venue||'',result:m.result||''}});
- hist=(data.history||[]).map(function(h){return {when:h.when||'',title:h.title||'',text:h.text||''}});drawHist();drawMatches();drawStats();drawGal();dirty=false;
+ hist=(data.history||[]).map(function(h){return {when:h.when||'',title:h.title||'',text:h.text||''}});bnp=(data.bnp||[]).map(function(h){return {when:h.when||'',title:h.title||'',text:h.text||''}});drawHist();drawBnp();drawMatches();drawStats();drawGal();dirty=false;
 }
 
 /* ---- কমিটি ---- */
@@ -277,6 +284,15 @@ function drawHist(){
   host.appendChild(el('div',{cls:'item'},[el('label',{cls:'f',text:'সময়'}),inp('যেমন: ১১ অক্টোবর ২০২৪','when'),el('label',{cls:'f',text:'শিরোনাম'}),inp('','title'),el('label',{cls:'f',text:'বিবরণ'}),inp('','text',1),el('div',{cls:'row',style:'margin-top:10px'},[rm])]));
  });
 }
+function drawBnp(){
+ var host=$('bnpEd');host.innerHTML='';
+ bnp.forEach(function(h,i){
+  function inp(ph,key,ta){var x=el(ta?'textarea':'input',{placeholder:ph});if(ta)x.rows=3;x.value=h[key];x.oninput=function(){h[key]=x.value;mark()};return x}
+  var rm=el('button',{cls:'btn s d',type:'button',text:'মুছুন'});rm.onclick=function(){if(confirm('এই ধাপ মুছবেন?')){bnp.splice(i,1);mark();drawBnp()}};
+  host.appendChild(el('div',{cls:'item'},[el('label',{cls:'f',text:'সময়'}),inp('যেমন: ১ সেপ্টেম্বর ১৯৭৮','when'),el('label',{cls:'f',text:'শিরোনাম'}),inp('','title'),el('label',{cls:'f',text:'বিবরণ'}),inp('','text',1),el('div',{cls:'row',style:'margin-top:10px'},[rm])]));
+ });
+}
+$('bnpAdd').onclick=function(){bnp.push({when:'',title:'',text:''});mark();drawBnp()};
 $('histAdd').onclick=function(){hist.push({when:'',title:'',text:''});mark();drawHist()};
 
 /* ---- ম্যাচ ---- */
@@ -355,6 +371,7 @@ function collect(){
  out.committee=committee.filter(function(p){return p.name.trim()}).map(function(p){return {role:p.role.trim(),name:p.name.trim(),photo:p.photo||''}});
  out.notices=notices.filter(function(n){return n.title.trim()}).map(function(n){return {date:n.date||today(),title:n.title.trim(),body:n.body.trim()}});
  out.history=hist.filter(function(h){return h.title.trim()}).map(function(h){return {when:h.when.trim(),title:h.title.trim(),text:h.text.trim()}});
+ out.bnp=bnp.filter(function(h){return h.title.trim()}).map(function(h){return {when:h.when.trim(),title:h.title.trim(),text:h.text.trim()}});
  out.matches=matches.filter(function(m){return m.opponent.trim()}).map(function(m){return {date:m.date||today(),opponent:m.opponent.trim(),title:m.title.trim(),venue:m.venue.trim(),result:m.result.trim()}});
  out.stats=stats.filter(function(x){return x.n.trim()||x.l.trim()}).map(function(x){return {n:x.n.trim(),l:x.l.trim()}});
  out.gallery=gallery.map(function(g){return g.path});

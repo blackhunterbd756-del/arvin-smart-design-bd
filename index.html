@@ -190,6 +190,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
  <nav class="menu" id="menu">
   <a href="#about">আমাদের সম্পর্কে</a>
   <a href="#history" id="navHist" class="hidden">ইতিহাস</a>
+  <a href="#bnp" id="navBnp" class="hidden">বিএনপি</a>
   <a href="#activities">কার্যক্রম</a>
   <a href="#matches" id="navMatches" class="hidden">ম্যাচ</a>
   <a href="#committee">কমিটি</a>
@@ -225,6 +226,11 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
 <section class="s hidden" id="history"><div class="wrap">
  <div class="rv" style="text-align:center"><div class="eyebrow" style="justify-content:center">ইতিহাস</div><h2 class="t">আমাদের যাত্রা</h2></div>
  <div class="hist" id="histList"></div>
+</div></section>
+
+<section class="s alt hidden" id="bnp"><div class="wrap">
+ <div class="rv" style="text-align:center"><div class="eyebrow" style="justify-content:center">আদর্শ</div><h2 class="t">বিএনপির ইতিহাস</h2><p class="lead" style="margin-left:auto;margin-right:auto">বাংলাদেশ জাতীয়তাবাদী দলের যাত্রা এক নজরে।</p></div>
+ <div class="hist" id="bnpList"></div>
 </div></section>
 
 <section class="s alt" id="activities"><div class="wrap">
@@ -354,7 +360,7 @@ function bn(n){return Number(n).toLocaleString('bn-BD',{useGrouping:false})}
 function digits(s){return String(s||'').replace(/[^\d]/g,'')}
 function build(){
 var C=SITE.contact||{};
-['statsWrap','gallery','callBtn','waBtn','matches','navMatches','history','navHist'].forEach(function(id){$(id).classList.add('hidden')});
+['statsWrap','gallery','callBtn','waBtn','matches','navMatches','history','navHist','bnp','navBnp'].forEach(function(id){$(id).classList.add('hidden')});
 
 document.querySelectorAll('svg[data-i]').forEach(function(s){s.innerHTML=ICONS[s.dataset.i]||''});
 $('logo').textContent=SITE.short;$('flogo').textContent=SITE.short;$('core').textContent=SITE.short;$('brandName').textContent=SITE.name;
@@ -379,6 +385,8 @@ $('noticeList').innerHTML=ns.length?ns.map(function(n){
 }).join(''):'<p class="lead">এখন কোনো নোটিশ নেই।</p>';
 var hs=(SITE.history||[]).filter(function(h){return h&&h.title});
 if(hs.length){$('histList').innerHTML=hs.map(function(h){return '<div class="hi rv">'+(h.when?'<b>'+esc(h.when)+'</b>':'')+'<h3>'+esc(h.title)+'</h3>'+(h.text?'<p>'+esc(h.text)+'</p>':'')+'</div>'}).join('');$('history').classList.remove('hidden');$('navHist').classList.remove('hidden')}
+var bs=(SITE.bnp||[]).filter(function(h){return h&&h.title});
+if(bs.length){$('bnpList').innerHTML=bs.map(function(h){return '<div class="hi rv">'+(h.when?'<b>'+esc(h.when)+'</b>':'')+'<h3>'+esc(h.title)+'</h3>'+(h.text?'<p>'+esc(h.text)+'</p>':'')+'</div>'}).join('');$('bnp').classList.remove('hidden');$('navBnp').classList.remove('hidden')}
 var ms=(SITE.matches||[]).filter(function(m){return m&&m.opponent});
 if(ms.length){
  var td=new Date(),ti=td.getFullYear()+'-'+('0'+(td.getMonth()+1)).slice(-2)+'-'+('0'+td.getDate()).slice(-2);
@@ -411,7 +419,7 @@ reveal();
 /* মেনু, স্ক্রল ও রিভিল অ্যানিমেশন */
 $('burger').onclick=function(){$('menu').classList.toggle('open')};
 document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){$('menu').classList.remove('open')})});
-var secs=['about','history','activities','matches','committee','notices','join','contact'];
+var secs=['about','history','bnp','activities','matches','committee','notices','join','contact'];
 function onScroll(){
  var y=window.scrollY;$('nav').classList.toggle('sc',y>30);$('up').classList.toggle('show',y>700);
  var cur='';secs.forEach(function(id){var e=$(id);if(e&&e.getBoundingClientRect().top<=140&&!e.classList.contains('hidden'))cur=id});
@@ -432,8 +440,8 @@ build();
 /* সম্পাদনা প্যানেল (admin.html) থেকে সংরক্ষিত তথ্য থাকলে তা দিয়ে লেখা বদলায় */
 try{fetch('site-data.json?v='+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(d){
  if(!d||typeof d!=='object')return;
- var arrays={about:1,aims:1,committee:1,notices:1,stats:1,gallery:1,matches:1,history:1};
- ['intro','about','aims','committeeTitle','committee','notices','contact','stats','gallery','matches','history'].forEach(function(k){
+ var arrays={about:1,aims:1,committee:1,notices:1,stats:1,gallery:1,matches:1,history:1,bnp:1};
+ ['intro','about','aims','committeeTitle','committee','notices','contact','stats','gallery','matches','history','bnp'].forEach(function(k){
   var v=d[k];if(v===undefined||v===null)return;
   if(arrays[k]?Array.isArray(v):(k==='contact'?typeof v==='object'&&!Array.isArray(v):typeof v==='string'))SITE[k]=v;
  });
