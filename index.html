@@ -116,10 +116,10 @@ h2.t{font-size:clamp(28px,4vw,42px);color:var(--navy);margin:8px 0 14px;line-hei
 .person span{display:inline-block;margin-top:6px;background:#e7f7f6;color:#0b7f7e;font-weight:600;font-size:14px;padding:2px 14px;border-radius:99px}
 .timeline{max-width:840px;position:relative;padding-left:26px}
 .timeline:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--blue),var(--teal));opacity:.35}
-.notice{position:relative;display:flex;gap:18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px;transition:box-shadow .25s}
+.notice{position:relative;display:flex;align-items:flex-start;gap:18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px;transition:box-shadow .25s}
 .notice:hover{box-shadow:0 16px 36px rgba(10,30,80,.1)}
 .notice:before{content:"";position:absolute;left:-26px;top:28px;width:14px;height:14px;border-radius:50%;background:#fff;border:4px solid var(--blue)}
-.date{flex:0 0 auto;text-align:center;background:linear-gradient(160deg,var(--navy2),var(--blue));border-radius:14px;padding:8px 14px;min-width:78px;color:#fff;font-weight:700;font-size:26px;line-height:1.2}
+.date{flex:0 0 auto;align-self:flex-start;text-align:center;background:linear-gradient(160deg,var(--navy2),var(--blue));border-radius:14px;padding:8px 14px;min-width:78px;color:#fff;font-weight:700;font-size:26px;line-height:1.2}
 .date small{display:block;font-weight:500;font-size:13px;opacity:.85}
 .notice h3{margin:2px 0 4px;font-size:19px;color:var(--navy)}
 .notice p{margin:0;color:var(--muted);white-space:pre-wrap}
@@ -149,6 +149,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
 .hidden{display:none!important}
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .js .rv.in{opacity:1;transform:none}
+@media(max-width:560px){.notice{flex-direction:column;gap:12px}.date{display:flex;align-items:baseline;gap:8px;padding:6px 14px;font-size:22px;min-width:0}.date small{display:inline;font-size:14px}.timeline{padding-left:20px}.notice:before{left:-20px}}
 @media(max-width:900px){
  .hero-in,.two{grid-template-columns:1fr}
  .art{display:none}
