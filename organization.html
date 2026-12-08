@@ -75,7 +75,7 @@ tbody tr.click:hover{background:#f5f9ff}
 </head>
 <body>
 <header class="hdr"><div class="hdr-in">
- <div class="brand"><div class="logo">AS</div><div><b>সংগঠন ম্যানেজার</b><small>ARVIN SMART DESIGN BD</small></div></div>
+ <div class="brand"><div class="logo">ক</div><div><b>সংগঠন ম্যানেজার</b><small>কমল কলি স্পোর্টিং ক্লাব</small></div></div>
  <div class="hlinks"><a href="index.html">← হোম</a><a href="management.html">ম্যানেজমেন্ট ডেস্ক</a><a href="studio.html">ডিজাইন স্টুডিও</a></div>
 </div></header>
 <nav class="tabs"><div class="in">
@@ -257,7 +257,7 @@ function load(){
  return n;
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('সংরক্ষণ করা যায়নি। ব্রাউজারের জায়গা শেষ অথবা প্রাইভেট মোড হতে পারে।')}}
-function orgName(){return db.settings.org||'ARVIN SMART DESIGN BD'}
+function orgName(){return db.settings.org||'কমল কলি স্পোর্টিং ক্লাব'}
 function memberById(id){for(var i=0;i<db.members.length;i++)if(db.members[i].id===id)return db.members[i];return null}
 function paidMap(){var m={};db.payments.forEach(function(p){m[p.mid]=(m[p.mid]||0)+Number(p.amount||0)});return m}
 function nextNo(prefix,list,field){var mx=0;list.forEach(function(x){var m=/(\d+)$/.exec(x[field]||'');if(m)mx=Math.max(mx,Number(m[1]))});return prefix+('00'+(mx+1)).slice(-3)}
