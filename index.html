@@ -356,7 +356,8 @@ var cards=[];
 function cc(ic,t,body){cards.push('<div class="card rv"><div class="tile t'+(cards.length%6)+'">'+ico(ic)+'</div><div><h3>'+t+'</h3><p>'+body+'</p></div></div>')}
 if(C.address)cc('pin','ঠিকানা',esc(C.address));
 if(digits(C.phone)){$('callBtn').href='tel:'+digits(C.phone);$('callBtn').classList.remove('hidden');cc('phone','ফোন','<a href="tel:'+digits(C.phone)+'">'+esc(C.phone)+'</a>')}
-if(digits(C.whatsapp)){$('waBtn').href='https://wa.me/'+digits(C.whatsapp);$('waBtn').classList.remove('hidden')}
+var wa=digits(C.whatsapp);if(/^01\d{9}$/.test(wa))wa='88'+wa;
+if(wa.length>=11&&wa.length<=15){$('waBtn').href='https://wa.me/'+wa;$('waBtn').classList.remove('hidden')}
 if(C.email&&/^[^\s@<>"']+@[^\s@<>"']+$/.test(C.email))cc('mail','ইমেইল','<a href="mailto:'+esc(C.email)+'">'+esc(C.email)+'</a>');
 if(/^https:\/\//.test(C.facebook||''))cc('globe','ফেসবুক','<a href="'+esc(C.facebook)+'" target="_blank" rel="noopener">পেজ দেখুন</a>');
 $('contactGrid').innerHTML=cards.length?cards.join(''):'<div class="card rv"><p>যোগাযোগের তথ্য এখনো যোগ করা হয়নি।</p></div>';
