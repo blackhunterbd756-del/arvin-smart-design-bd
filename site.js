@@ -1,6 +1,6 @@
 /* লোগো, ফেভিকন ও পেজ বদলের অ্যানিমেশন (সব পেজে একই) */
 (function(){
-var css='.logo,.core{background:url(logo.svg) center/contain no-repeat !important;color:transparent !important;font-size:0 !important;box-shadow:0 6px 16px rgba(7,26,69,.35) !important;border-radius:50% !important}'
+var css='.logo,.core{background:url(logo.svg) center/contain no-repeat !important;color:transparent !important;font-size:0 !important;box-shadow:0 6px 16px rgba(7,26,69,.35) !important;border-radius:50% !important;box-shadow:0 6px 16px rgba(7,26,69,.35) !important}'
 +'#pt{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 40%,#0b2a6f,#050f2e);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s}'
 +'#pt.out{opacity:0;visibility:hidden;pointer-events:none}'
 +'#pt img{width:104px;height:104px;animation:ptSpin 1.1s cubic-bezier(.2,.8,.2,1) both}'
