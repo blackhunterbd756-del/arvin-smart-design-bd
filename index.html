@@ -109,6 +109,26 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
  #mbar a.p{background:var(--gold);color:#3b2400;flex:1.25}
  body{padding-bottom:86px}
 }
+.hub{position:relative;max-width:860px;height:560px;margin:34px auto 0}
+.hub-c{position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-125px 0 0 -125px;background:#5b6370;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.hub-c .logo{width:92px;height:92px}
+.hub-c b{font-size:15px;padding:0 30px;line-height:1.35}
+.hn{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--navy);width:290px;margin:-45px 0 0 -145px;left:calc(50% + var(--x));top:calc(50% + var(--y))}
+.hn.r{flex-direction:row}.hn.l{flex-direction:row-reverse;text-align:right}
+.hb{flex:0 0 90px;height:90px;border-radius:50% 50% 50% 0;display:flex;align-items:center;justify-content:center;color:#fff;transform:rotate(var(--r));box-shadow:0 14px 30px rgba(10,30,80,.2);transition:transform .3s}
+.hb svg{width:38px;height:38px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform:rotate(calc(var(--r) * -1))}
+.hn:hover .hb{transform:rotate(var(--r)) scale(1.12)}
+.hn strong{display:block;font-size:21px;line-height:1.25;color:var(--c)}
+.hn span{display:block;font-size:15px;color:var(--muted);line-height:1.45;margin-top:2px}
+@media(max-width:820px){
+ .hub{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:18px 12px}
+ .hub-c{position:static;margin:0 auto 6px;grid-column:1/-1;width:170px;height:170px}
+ .hub-c .logo{width:64px;height:64px}.hub-c b{font-size:13px;padding:0 22px}
+ .hn,.hn.l,.hn.r{position:static;margin:0;width:auto;flex-direction:column;text-align:center;gap:8px}
+ .hb{flex:0 0 78px;width:78px;height:78px;--r:-45deg !important;margin-bottom:16px}
+ .hb svg{width:34px;height:34px}
+ .hn strong{font-size:18px}.hn span{font-size:14px}
+}
 .match{display:flex;flex-direction:column;gap:8px}
 .mtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .badge{display:inline-block;padding:2px 12px;border-radius:99px;font-size:13px;font-weight:700}
@@ -241,6 +261,11 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
 </div></section>
 
 <div class="wrap stats hidden" id="statsWrap"><div class="stats-in" id="statsIn"></div></div>
+
+<section class="s alt" id="hubsec"><div class="wrap">
+ <div class="rv" style="text-align:center"><div class="eyebrow" style="justify-content:center">মেনু</div><h2 class="t">আমাদের ক্লাব এক নজরে</h2></div>
+ <div class="hub" id="hub"></div>
+</div></section>
 
 <section class="s" id="about"><div class="wrap two">
  <div class="about rv"><div class="eyebrow">আমাদের সম্পর্কে</div><h2 class="t">আমরা কারা</h2><div id="aboutText"></div></div>
@@ -389,6 +414,16 @@ var ICONS={
  check:'<path d="m5 12 5 5 9-10"/>'
 };
 function ico(n){return '<svg class="i" viewBox="0 0 24 24">'+(ICONS[n]||ICONS.star)+'</svg>'}
+(function(){
+var H=[['about','users','আমাদের সম্পর্কে','ক্লাবের পরিচয় ও লক্ষ্য','#7c5ce6',-120],['activities','sport','কার্যক্রম','খেলাধুলা ও সামাজিক কাজ','#2fb67a',-60],
+['committee','star','কমিটি','নেতৃত্বে যাঁরা আছেন','#e0852d',180],['notices','mail','নোটিশ','সর্বশেষ ঘোষণা ও খবর','#e0539f',0],
+['contact','phone','যোগাযোগ','ফোন, ঠিকানা ও ম্যাপ','#1ba3d9',120],['join','care','সদস্য হোন','ভর্তি ফরম ও নিয়ম','#8dba2e',60]];
+var R=290,RY=200,out='';
+H.forEach(function(h){var a=h[5]*Math.PI/180,x=Math.abs(Math.cos(a))>.9?Math.round(R*Math.cos(a)):Math.round(205*Math.sign(Math.cos(a))),y=Math.round(RY*Math.sin(a)),side=Math.cos(a)<0?'l':'r';
+ var rot=h[5]+45;
+ out+='<a class="hn rv '+side+'" href="#'+h[0]+'" style="--x:'+x+'px;--y:'+y+'px;--r:'+rot+'deg;--c:'+h[4]+'"><div class="hb" style="background:'+h[4]+'">'+ico(h[1])+'</div><div><strong>'+h[2]+'</strong><span>'+h[3]+'</span></div></a>'});
+document.getElementById('hub').innerHTML='<div class="hub-c"><div class="logo"></div><b>কমল কলি<br>স্পোর্টিং ক্লাব</b></div>'+out;
+})();
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function safeUrl(u){u=String(u||'');return /^(https?:\/\/|images\/|\.\/images\/)/.test(u)&&!/["'<>\s]/.test(u)?u:''}
 function $(id){return document.getElementById(id)}
