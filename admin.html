@@ -121,9 +121,9 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
   <button class="btn" id="bnpAdd">+ নতুন ধাপ</button>
  </div>
 
- <div class="card">
+ <div class="card" id="tourCard">
   <h2>টুর্নামেন্ট (ফিক্সচার ও পয়েন্ট টেবিল)</h2>
-  <p class="muted">দলের নাম লিখুন, তারপর ম্যাচ যোগ করুন। খেলা শেষে দুই দলের স্কোর (গোল বা রান) লিখলেই পয়েন্ট টেবিল নিজে থেকে হিসাব হয়ে ওয়েবসাইটে দেখাবে। স্কোর ফাঁকা থাকলে ম্যাচটি "আসন্ন" থাকে।</p>
+  <p class="muted"><b>৩ ধাপে কাজ:</b><br>১) টুর্নামেন্টের নাম ও দলের নাম লিখুন।<br>২) "সব ম্যাচ নিজে তৈরি করুন" বাটনে চাপুন, সবাই সবার সঙ্গে খেলার ম্যাচ তৈরি হয়ে যাবে। তারিখ ও মাঠ বসান।<br>৩) খেলা শেষে দুই দলের স্কোর (গোল বা রান) লিখে সংরক্ষণ করুন। পয়েন্ট টেবিল নিজে হিসাব হবে। স্কোর ফাঁকা থাকলে ম্যাচটি "আসন্ন" থাকে।</p>
   <div class="grid2">
    <div><label class="f">টুর্নামেন্টের নাম</label><input id="t_name" placeholder="যেমন: কমল কলি কাপ ২০২৬"></div>
    <div><label class="f">খেলা</label><select id="t_game"><option>ফুটবল</option><option>ক্রিকেট</option><option>অন্যান্য</option></select></div>
@@ -132,6 +132,10 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
   </div>
   <label class="f">অংশগ্রহণকারী দল (প্রতি লাইনে একটি নাম)</label>
   <textarea id="t_teams" rows="5" placeholder="দল ক&#10;দল খ&#10;দল গ"></textarea>
+  <div class="row" style="margin-top:12px;align-items:center;gap:12px;flex-wrap:wrap">
+   <button class="btn p" id="tmGen" type="button">সব ম্যাচ নিজে তৈরি করুন</button>
+   <label style="display:flex;gap:6px;align-items:center;font-size:15px"><input type="checkbox" id="tmTwice" style="width:auto"> দুইবার করে (হোম ও অ্যাওয়ে)</label>
+  </div>
   <label class="f" style="margin-top:14px">ম্যাচের তালিকা</label>
   <div id="tmList"></div>
   <button class="btn" id="tmAdd">+ নতুন ম্যাচ</button>
@@ -339,6 +343,16 @@ function drawTm(){
    el('div',{cls:'row',style:'margin-top:10px'},[rm])]));
  });
 }
+$('tmGen').onclick=function(){
+ var T=teamList();if(T.length<2){alert('আগে কমপক্ষে দুটি দলের নাম লিখুন।');return}
+ var tw=$('tmTwice').checked,add=[];
+ function has(x,y){return tm.some(function(m){return m.a===x&&m.b===y||(!tw&&m.a===y&&m.b===x)})}
+ for(var i=0;i<T.length;i++)for(var j=i+1;j<T.length;j++){
+  if(!has(T[i],T[j]))add.push({round:'লিগ',date:'',time:'',venue:'',a:T[i],b:T[j],sa:'',sb:'',ko:false,note:''});
+  if(tw&&!has(T[j],T[i]))add.push({round:'লিগ',date:'',time:'',venue:'',a:T[j],b:T[i],sa:'',sb:'',ko:false,note:''})}
+ if(!add.length){alert('সব ম্যাচ আগেই তৈরি করা আছে।');return}
+ if(!confirm(add.length+'টি নতুন ম্যাচ যোগ হবে। এগিয়ে যাবেন?'))return;
+ tm=tm.concat(add);mark();drawTm()};
 $('tmAdd').onclick=function(){tm.push({round:'',date:today(),time:'',venue:'',a:'',b:'',sa:'',sb:'',ko:false,note:''});mark();drawTm()};
 $('t_teams').addEventListener('input',mark);$('t_teams').addEventListener('change',drawTm);
 ['t_name','t_game','t_win','t_draw'].forEach(function(id){$(id).addEventListener('input',mark);$(id).addEventListener('change',mark)});

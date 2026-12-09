@@ -90,6 +90,7 @@ function render(){
  h+='<div class="card"><h2>আসন্ন ম্যাচ</h2>'+(up.length?up.map(mrow).join(''):'<div class="empty">কোনো আসন্ন ম্যাচ নেই।</div>')+'</div>';
  h+='<div class="card"><h2>ফলাফল</h2>'+(dn.length?dn.map(mrow).join(''):'<div class="empty">এখনো কোনো ম্যাচ শেষ হয়নি।</div>')+'</div>';
  h+='<div class="card"><div class="tools"><button type="button" id="pr">প্রিন্ট / PDF</button><button type="button" id="sh">লিংক কপি করুন</button></div></div>';
+ h+='<p style="text-align:center;font-size:14px;margin:0 0 14px"><a href="admin.html#tournament" style="color:var(--muted)">কমিটির জন্য: ম্যাচ ও স্কোর দিন</a></p>';
  h+='<a class="btn" href="activity.html?t=match">আমাদের সঙ্গে ম্যাচের প্রস্তাব পাঠান</a>';
  $('main').innerHTML=h;
  $('ts').onchange=function(){team=this.value;render()};
@@ -98,7 +99,7 @@ function render(){
 }
 fetch('site-data.json?v='+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(d){
  T=d&&d.tournament&&typeof d.tournament==='object'?d.tournament:null;
- if(!T||!((T.teams&&T.teams.length)||(T.matches&&T.matches.length))){$('main').innerHTML='<div class="card empty">টুর্নামেন্টের তথ্য এখনো যোগ করা হয়নি।<br>কমিটি সম্পাদনা প্যানেল থেকে দল ও ম্যাচ যোগ করলে এখানে দেখা যাবে।</div>';return}
+ if(!T||!((T.teams&&T.teams.length)||(T.matches&&T.matches.length))){$('main').innerHTML='<div class="card empty">টুর্নামেন্টের তথ্য এখনো যোগ করা হয়নি।<br>কমিটি সম্পাদনা প্যানেল থেকে দল ও ম্যাচ যোগ করলে এখানে দেখা যাবে।<br><br><a class="btn" href="admin.html#tournament">টুর্নামেন্ট শুরু করুন (কমিটি)</a></div>';return}
  T.teams=Array.isArray(T.teams)?T.teams.filter(function(x){return typeof x==='string'}):[];
  T.matches=(Array.isArray(T.matches)?T.matches:[]).filter(function(m){return m&&typeof m.a==='string'&&typeof m.b==='string'}).map(function(m){if(typeof m.sa!=='number'||typeof m.sb!=='number'){m.sa=null;m.sb=null}return m});
  if(T.name){$('tn').textContent=T.name;document.title=T.name+' | কমল কলি স্পোর্টিং ক্লাব'}
