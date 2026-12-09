@@ -130,6 +130,14 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
   <b>সতর্কতা:</b> টোকেন একজনের ব্যক্তিগত চাবি। এটা অন্য কাউকে দেবেন না, চ্যাটে পাঠাবেন না। সদস্য সরলে Settings → Collaborators থেকে তাঁকে সরিয়ে দিন, তাহলে তাঁর আর প্রবেশাধিকার থাকবে না। প্রতিটি সংরক্ষণে GitHub-এ লেখা থাকে কে বদলিয়েছে।
  </div></details>
 
+ <div class="card" id="impCard">
+  <h2>কমিটির বার্তা থেকে যোগ করুন</h2>
+  <p class="muted">কমিটির সদস্য "কমিটির আপডেট পাঠান" পাতা থেকে WhatsApp-এ বার্তা পাঠালে, পুরো বার্তাটি (নিচের "কোড" লাইনসহ) এখানে পেস্ট করে "যোগ করুন" চাপুন। নোটিশ, টুর্নামেন্টের স্কোর বা ম্যাচের ফলাফল নিজে থেকে বসে যাবে। তারপর "সংরক্ষণ করুন" চাপলে সাইটে আসবে।</p>
+  <textarea id="impTx" rows="5" placeholder="এখানে WhatsApp-এর বার্তাটি পেস্ট করুন"></textarea>
+  <button class="btn p" id="impBtn" type="button" style="margin-top:10px">যোগ করুন</button>
+  <div class="muted" id="impMsg" style="margin-top:8px"></div>
+ </div>
+
  <div class="card" id="tourCard">
   <h2>টুর্নামেন্ট (ফিক্সচার ও পয়েন্ট টেবিল)</h2>
   <p class="muted"><b>৩ ধাপে কাজ:</b><br>১) টুর্নামেন্টের নাম ও দলের নাম লিখুন।<br>২) "সব ম্যাচ নিজে তৈরি করুন" বাটনে চাপুন, সবাই সবার সঙ্গে খেলার ম্যাচ তৈরি হয়ে যাবে। তারিখ ও মাঠ বসান।<br>৩) খেলা শেষে দুই দলের স্কোর (গোল বা রান) লিখে সংরক্ষণ করুন। পয়েন্ট টেবিল নিজে হিসাব হবে। স্কোর ফাঁকা থাকলে ম্যাচটি "আসন্ন" থাকে।</p>
@@ -325,6 +333,27 @@ function uploadPhoto(f,p,btn){
   return putImage(path,du,'Add committee photo').then(function(){p.photo=path;p.preview=du;mark();drawCom()});
  }).catch(function(e){btn.disabled=false;btn.textContent='ছবি দিন';alert(e.message)});
 }
+
+/* ---- কমিটির বার্তা আমদানি ---- */
+$('impBtn').onclick=function(){
+ var m=/KK1:([A-Za-z0-9+\/=]+)/.exec($('impTx').value||''),out=$('impMsg');
+ if(!m){out.textContent='বার্তায় "কোড" লাইন পাওয়া যায়নি। পুরো বার্তাটি পেস্ট করুন।';return}
+ var p;try{p=JSON.parse(decodeURIComponent(escape(atob(m[1]))))}catch(e){out.textContent='কোডটি পড়া যায়নি। বার্তাটি আবার কপি করুন।';return}
+ if(!p||typeof p!=='object'){out.textContent='কোডটি ঠিক নেই।';return}
+ function s(x,n){return String(x==null?'':x).slice(0,n||500)}
+ var done='';
+ if(p.t==='notice'&&p.title){if(!confirm('নোটিশ যোগ হবে: '+s(p.title,80)+'\n(পাঠিয়েছেন: '+s(p.by,60)+')'))return;
+  notices.unshift({date:/^\d{4}-\d{2}-\d{2}$/.test(p.date)?p.date:today(),title:s(p.title,150),body:s(p.body,2000)});drawNot();done='নোটিশ যোগ হয়েছে।'}
+ else if(p.t==='score'&&p.a&&p.b){var sa=Math.max(0,parseInt(p.sa,10)||0),sb=Math.max(0,parseInt(p.sb,10)||0);
+  if(!confirm('স্কোর বসবে: '+s(p.a,60)+' '+sa+' – '+sb+' '+s(p.b,60)+'\n(পাঠিয়েছেন: '+s(p.by,60)+')'))return;
+  var f=null;tm.forEach(function(x){if(!f&&x.a===p.a&&x.b===p.b&&(!p.date||!x.date||x.date===p.date))f=x});
+  if(f){f.sa=String(sa);f.sb=String(sb);if(p.note)f.note=s(p.note,100)}else{tm.push({round:'',date:/^\d{4}-\d{2}-\d{2}$/.test(p.date)?p.date:'',time:'',venue:'',a:s(p.a,60),b:s(p.b,60),sa:String(sa),sb:String(sb),ko:false,note:s(p.note,100)})}
+  drawTm();done='স্কোর বসেছে।'}
+ else if(p.t==='result'&&p.opponent){if(!confirm('ফলাফল যোগ হবে: বনাম '+s(p.opponent,60)+' - '+s(p.result,80)+'\n(পাঠিয়েছেন: '+s(p.by,60)+')'))return;
+  matches.unshift({date:/^\d{4}-\d{2}-\d{2}$/.test(p.date)?p.date:today(),opponent:s(p.opponent,80),title:s(p.title,80),venue:s(p.venue,80),result:s(p.result,100)});drawMatches();done='ম্যাচের ফলাফল যোগ হয়েছে।'}
+ else{out.textContent='কোডের ধরন চেনা যায়নি।';return}
+ mark();$('impTx').value='';out.textContent=done+' এবার নিচে "সংরক্ষণ করুন" চাপুন।';
+};
 
 /* ---- টুর্নামেন্ট ---- */
 function loadTour(){var t=data.tournament||{};

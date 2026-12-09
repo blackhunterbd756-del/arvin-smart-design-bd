@@ -90,7 +90,7 @@ function render(){
  h+='<div class="card"><h2>আসন্ন ম্যাচ</h2>'+(up.length?up.map(mrow).join(''):'<div class="empty">কোনো আসন্ন ম্যাচ নেই।</div>')+'</div>';
  h+='<div class="card"><h2>ফলাফল</h2>'+(dn.length?dn.map(mrow).join(''):'<div class="empty">এখনো কোনো ম্যাচ শেষ হয়নি।</div>')+'</div>';
  h+='<div class="card"><div class="tools"><button type="button" id="pr">প্রিন্ট / PDF</button><button type="button" id="sh">লিংক কপি করুন</button></div></div>';
- h+='<p style="text-align:center;font-size:14px;margin:0 0 14px"><a href="admin.html#tournament" style="color:var(--muted)">কমিটির জন্য: ম্যাচ ও স্কোর দিন</a></p>';
+ h+='<p style="text-align:center;font-size:14px;margin:0 0 14px"><a href="committee.html" style="color:var(--muted)">কমিটির জন্য: স্কোর বা ফলাফল পাঠান</a></p>';
  h+='<a class="btn" href="activity.html?t=match">আমাদের সঙ্গে ম্যাচের প্রস্তাব পাঠান</a>';
  $('main').innerHTML=h;
  $('ts').onchange=function(){team=this.value;render()};

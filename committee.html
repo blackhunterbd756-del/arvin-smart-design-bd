@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<script src="site.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>কমিটির আপডেট পাঠান | কমল কলি স্পোর্টিং ক্লাব</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071a45;--blue:#2563eb;--gold:#f5b83d;--ink:#142036;--muted:#5a6a82;--line:#dbe4f2}
+*{box-sizing:border-box}
+body{margin:0;background:#eef3fb;color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,Arial,sans-serif;font-size:17px;line-height:1.7}
+.top{background:linear-gradient(135deg,#071a45,#0b2a6f);color:#fff}
+.top-in{max-width:720px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.top a{color:#cfe0ff;text-decoration:none}.top b{flex:1}.top .logo{width:40px;height:40px;flex:0 0 auto}
+.hero{max-width:720px;margin:14px auto 0;padding:20px 18px 12px;background:rgba(255,255,255,.85);border-radius:22px}
+.hero h1{margin:0 0 6px;font-size:26px;color:var(--navy);line-height:1.3}.hero p{margin:0;color:var(--muted)}
+.tabs{max-width:720px;margin:14px auto 0;padding:0 18px;display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{flex:1;min-width:130px;font:inherit;font-weight:700;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:11px;cursor:pointer;color:var(--navy)}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card{max-width:720px;margin:14px auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(10,30,80,.06)}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:16px}
+input,select,textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #c8d4e8;border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:block;width:100%;margin-top:16px;text-align:center;font:inherit;font-weight:700;padding:15px;border-radius:14px;border:0;cursor:pointer;background:#22b455;color:#fff;font-size:18px}
+.err{color:#c0262d;font-weight:600;min-height:1.2em;margin-top:10px}
+.note{color:var(--muted);font-size:15px;margin:10px 0 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in"><a href="index.html#committee">← ফিরে যান</a><b></b><div class="logo"></div></div></div>
+<div class="hero"><h1>কমিটির আপডেট পাঠান</h1><p>কমিটির সদস্য হলে এখান থেকে নোটিশ বা ফলাফল পাঠান। কোনো অ্যাকাউন্ট লাগবে না। বার্তাটি ক্লাবের WhatsApp-এ যাবে, সেখান থেকে ওয়েবসাইটে যুক্ত হবে।</p></div>
+<div class="tabs" id="tabs"><button data-t="notice" class="on" type="button">নোটিশ দিন</button><button data-t="score" type="button">টুর্নামেন্টের স্কোর</button><button data-t="result" type="button">প্রীতি ম্যাচের ফলাফল</button></div>
+
+<div class="card">
+ <label>আপনার নাম *</label><select id="who"></select>
+ <div id="pane"></div>
+ <div class="err" id="err"></div>
+ <button class="btn" id="send" type="button">WhatsApp-এ পাঠান</button>
+ <p class="note">বাটনে চাপলে WhatsApp খুলবে, সেখানে শুধু "পাঠান" চাপুন। ছবি যোগ করতে চাইলে একই চ্যাটে ছবি পাঠিয়ে দিন। বার্তার নিচের "কোড" লাইনটি মুছবেন না।</p>
+</div>
+
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function dg(x){return String(x||'').replace(/[^\d]/g,'')}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var D=null,phone='',tab='notice';
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function pane(){
+ var h='';
+ if(tab==='notice')h='<label>শিরোনাম *</label><input id="n_t"><label>বিবরণ *</label><textarea id="n_b" rows="5"></textarea><label>তারিখ</label><input id="n_d" type="date" value="'+today()+'">';
+ else if(tab==='score'){
+  var T=(D&&D.tournament)||{},ms=(T.matches||[]);
+  if(!ms.length)h='<p class="note">টুর্নামেন্টের ম্যাচ এখনো যোগ করা হয়নি।</p>';
+  else h='<label>কোন ম্যাচ *</label><select id="s_m"><option value="">বাছুন</option>'+ms.map(function(m,i){return '<option value="'+i+'">'+esc(m.a)+' বনাম '+esc(m.b)+(m.date?' ('+esc(m.date)+')':'')+'</option>'}).join('')+'</select><div class="g2"><div><label id="s_la">দল ১ এর স্কোর *</label><input id="s_a" type="number" min="0" inputmode="numeric"></div><div><label id="s_lb">দল ২ এর স্কোর *</label><input id="s_b" type="number" min="0" inputmode="numeric"></div></div><label>নোট (ঐচ্ছিক)</label><input id="s_n" placeholder="যেমন: টাইব্রেকারে জয়">';
+ }else h='<label>প্রতিপক্ষ দল *</label><input id="r_o"><label>ম্যাচের নাম</label><input id="r_t" placeholder="যেমন: প্রীতি ম্যাচ"><div class="g2"><div><label>তারিখ</label><input id="r_d" type="date" value="'+today()+'"></div><div><label>মাঠ</label><input id="r_v"></div></div><label>ফলাফল *</label><input id="r_r" placeholder="যেমন: ২–১ গোলে জয়">';
+ $('pane').innerHTML=h;
+ var sm=$('s_m');if(sm)sm.onchange=function(){var m=(D.tournament.matches||[])[+sm.value];$('s_la').textContent=(m?m.a:'দল ১')+' এর স্কোর *';$('s_lb').textContent=(m?m.b:'দল ২')+' এর স্কোর *'};
+}
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){tab=b.getAttribute('data-t');document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x===b)});$('err').textContent='';pane()}});
+fetch('site-data.json?v='+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(d){
+ D=d||{};var c=D.contact||{},w=dg(c.whatsapp);if(!/^01\d{9}$/.test(w)&&!/^8801\d{9}$/.test(w))w=dg(c.phone);phone=w;
+ var names=(D.committee||[]).map(function(p){return p.name+(p.role?' ('+p.role+')':'')});
+ $('who').innerHTML='<option value="">বাছুন</option>'+names.map(function(n){return '<option>'+esc(n)+'</option>'}).join('')+'<option>অন্য</option>';pane()}).catch(function(){D={};pane()});
+pane();
+function req(id,label){var v=($(id)||{}).value;v=(v||'').trim();if(!v){$('err').textContent='"'+label+'" ঘরটি পূরণ করুন।';return null}return v}
+$('send').onclick=function(){
+ $('err').textContent='';var who=req('who','আপনার নাম');if(!who)return;var lines=['কমল কলি স্পোর্টিং ক্লাব - কমিটির আপডেট'],p={};
+ if(tab==='notice'){var t=req('n_t','শিরোনাম'),b=t&&req('n_b','বিবরণ');if(!t||!b)return;var d=$('n_d').value||today();
+  p={t:'notice',title:t,body:b,date:d};lines.push('ধরন: নোটিশ','শিরোনাম: '+t,'বিবরণ: '+b,'তারিখ: '+d)}
+ else if(tab==='score'){var i=req('s_m','ম্যাচ');if(i===null)return;var a=req('s_a','দল ১ এর স্কোর'),b2=a!==null&&req('s_b','দল ২ এর স্কোর');if(a===null||b2===null)return;
+  var m=D.tournament.matches[+i];p={t:'score',a:m.a,b:m.b,sa:Math.max(0,parseInt(a,10)||0),sb:Math.max(0,parseInt(b2,10)||0),date:m.date||'',note:($('s_n').value||'').trim()};
+  lines.push('ধরন: টুর্নামেন্টের স্কোর','ম্যাচ: '+m.a+' বনাম '+m.b,'স্কোর: '+p.sa+' – '+p.sb);if(p.note)lines.push('নোট: '+p.note)}
+ else{var o=req('r_o','প্রতিপক্ষ দল'),r=o&&req('r_r','ফলাফল');if(!o||!r)return;
+  p={t:'result',opponent:o,title:($('r_t').value||'').trim(),date:$('r_d').value||today(),venue:($('r_v').value||'').trim(),result:r};
+  lines.push('ধরন: প্রীতি ম্যাচের ফলাফল','প্রতিপক্ষ: '+o,'ফলাফল: '+r,'তারিখ: '+p.date)}
+ p.by=who;lines.splice(1,0,'পাঠিয়েছেন: '+who);
+ var code='KK1:'+btoa(unescape(encodeURIComponent(JSON.stringify(p))));lines.push('','কোড: '+code);
+ var n=phone;if(/^01\d{9}$/.test(n))n='88'+n;if(!n){$('err').textContent='ক্লাবের নম্বর এখনো যোগ করা হয়নি।';return}
+ location.href='https://wa.me/'+n+'?text='+encodeURIComponent(lines.join('\n'))};
+})();
+</script>
+</body>
+</html>
