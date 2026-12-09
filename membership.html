@@ -36,6 +36,12 @@ h2{font-size:17px;color:var(--navy);margin:20px 0 6px;padding-bottom:4px;border-
 .sign div{border-top:1px solid #555;padding-top:4px;min-width:150px;text-align:center}
 .office{margin-top:22px;border:1.5px solid var(--navy);border-radius:6px;padding:10px 14px}
 .office h3{margin:0 0 4px;font-size:15px;color:var(--navy)}
+.sendbar{max-width:860px;margin:0 auto 40px;padding:0 18px}
+.sendbar .btn{width:100%;margin-bottom:10px;padding:15px;font-size:18px;border-radius:14px;text-align:center}
+.btn.wa{background:#22b455;color:#fff}.btn.so{background:#eef3ff;color:var(--navy)}
+.sendbar .err{color:#c0262d;font-weight:600;min-height:1.2em;margin-bottom:6px}
+.sendbar .hint{color:var(--muted);font-size:14px;margin:6px 0 0}
+@media print{.sendbar{display:none}}
 @page{size:A4;margin:10mm}
 @media(max-width:640px){.grid{grid-template-columns:1fr}.sheet{padding:18px 16px}.head h1{font-size:19px}.photo{width:76px;height:94px}}
 @media print{
@@ -51,7 +57,7 @@ h2{font-size:17px;color:var(--navy);margin:20px 0 6px;padding-bottom:4px;border-
  <a href="index.html">← হোমপেজ</a>
  <div><button class="btn" id="printBtn">প্রিন্ট করুন</button></div>
 </div></div>
-<p class="tip">ছোট ফরম: প্রিন্ট করে কলমে পূরণ করুন। প্রিন্ট ছাড়া পাঠাতে চাইলে <a href="activity.html?t=join" style="color:#2563eb;font-weight:700">অনলাইনে WhatsApp-এ আবেদন করুন</a>।</p>
+<p class="tip">ঘরগুলো পূরণ করে নিচের সবুজ বাটনে চাপুন, আবেদন সরাসরি ক্লাবের WhatsApp-এ চলে যাবে। চাইলে প্রিন্ট করেও জমা দিতে পারেন।</p>
 
 <div class="sheet" id="sheet">
  <div class="head">
@@ -86,10 +92,37 @@ h2{font-size:17px;color:var(--navy);margin:20px 0 6px;padding-bottom:4px;border-
  <div class="sign" style="margin-top:44px"><div>আবেদনকারীর স্বাক্ষর</div><div>সাধারণ সম্পাদক</div><div>সভাপতি</div></div>
 </div>
 
+
+<div class="sendbar" id="sendbar">
+ <button class="btn wa" id="bWa" type="button">WhatsApp-এ জমা দিন</button>
+ <button class="btn so" id="bSms" type="button">SMS-এ পাঠান</button>
+ <div class="err" id="err"></div>
+ <p class="hint">উপরের ঘরগুলো এখানেই পূরণ করুন, তারপর বাটনে চাপলে আপনার তথ্য দিয়ে বার্তা তৈরি হয়ে ক্লাবের WhatsApp-এ খুলবে, শুধু "পাঠান" চাপুন। ছবি ও স্বাক্ষর লাগলে ফরমটি প্রিন্ট করে জমা দিন।</p>
+</div>
 <script>
 (function(){
 function ld(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 document.getElementById('today').value=ld();
+
+var phone='';function dg(x){return String(x||'').replace(/[^\d]/g,'')}
+fetch('site-data.json?v='+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(d){
+ if(!d||!d.contact)return;var w=dg(d.contact.whatsapp);if(!/^01\d{9}$/.test(w)&&!/^8801\d{9}$/.test(w))w=dg(d.contact.phone);phone=w}).catch(function(){});
+function val(l){var i=l.querySelector('input,select');return i?(i.value||'').trim():''}
+function build(){
+ var err=document.getElementById('err');err.textContent='';
+ var out=[],name='',mob='';
+ document.querySelectorAll('#sheet label.f').forEach(function(l){var t=(l.querySelector('span')||{}).textContent||'',v=val(l);t=t.replace(':','').trim();
+  if(!v)return;if(t==='তারিখ'||t==='সদস্য নং')return;if(t==='নাম')name=v;if(t==='মোবাইল')mob=v;
+  out.push(t+': '+v)});
+ if(!name){err.textContent='"নাম" ঘরটি পূরণ করুন।';return null}
+ if(!/^(\+?88)?01\d{9}$/.test(mob.replace(/[\s-]/g,''))){err.textContent='মোবাইল নম্বর ১১ ডিজিটের হতে হবে (যেমন 01XXXXXXXXX)।';return null}
+ var kinds=[];document.querySelectorAll('#sheet .chk').forEach(function(g){g.querySelectorAll('label').forEach(function(l){var c=l.querySelector('input');if(c&&c.checked)kinds.push(l.textContent.trim())})});
+ if(kinds.length)out.push('ধরন/খেলা: '+kinds.join(', '));
+ return 'কমল কলি স্পোর্টিং ক্লাব - সদস্য ভর্তি আবেদন\n'+out.join('\n')}
+function num(){var p=phone;if(/^01\d{9}$/.test(p))p='88'+p;return p}
+document.getElementById('bWa').onclick=function(){var m=build();if(!m)return;var p=num();if(!p){document.getElementById('err').textContent='ক্লাবের নম্বর এখনো যোগ করা হয়নি।';return}location.href='https://wa.me/'+p+'?text='+encodeURIComponent(m)};
+document.getElementById('bSms').onclick=function(){var m=build();if(!m)return;if(!phone){document.getElementById('err').textContent='ক্লাবের নম্বর এখনো যোগ করা হয়নি।';return}location.href='sms:'+phone+'?body='+encodeURIComponent(m)};
+
 document.getElementById('printBtn').onclick=function(){window.print()};
 /* ক্লাবের নাম ও ঠিকানা site-data.json ও index.html-এর নাম থেকে আসে */
 try{
