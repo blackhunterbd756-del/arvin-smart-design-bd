@@ -17,6 +17,19 @@ var o=document.createElement('div');o.id='pt';o.innerHTML='<img src="logo.svg" a
 document.documentElement.appendChild(o);
 window.ptGo=function(fn){var im=o.querySelector('img');o.style.transition='opacity .22s ease,visibility .22s';im.style.animation='none';void im.offsetWidth;im.style.animation='';o.className='';
  setTimeout(function(){try{fn()}catch(e){}setTimeout(function(){o.className='out';setTimeout(function(){o.style.transition=''},400)},420)},260)};
+
+/* সব পেজে ক্লাবের ছবি ব্যাকগ্রাউন্ডে (অ্যাডমিন ও হিসাব প্যানেল বাদে) */
+if(!/(admin|organization)\.html/.test(location.pathname)){
+ var bs=document.createElement('style');
+ bs.textContent='#bgp{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(244,247,252,.55),rgba(244,247,252,.35)),url(images/bg-club.jpg) center/cover no-repeat;background-color:#dfe8f5}'
+ +'section.s{background:rgba(255,255,255,.74) !important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}'
+ +'section.s.alt{background:rgba(238,244,252,.72) !important}'
+ +'@media print{#bgp{display:none}}';
+ document.head.appendChild(bs);
+ var bg=document.createElement('div');bg.id='bgp';
+ function addBg(){document.body.insertBefore(bg,document.body.firstChild)}
+ if(document.body)addBg();else document.addEventListener('DOMContentLoaded',addBg);
+}
 var shown=Date.now();
 function hide(){var w=Math.max(0,700-(Date.now()-shown));setTimeout(function(){o.className='out'},w)}
 if(document.readyState==='complete')hide();else window.addEventListener('load',hide);
