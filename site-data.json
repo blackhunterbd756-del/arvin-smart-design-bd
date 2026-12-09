@@ -16,71 +16,85 @@
     {
       "role": "সভাপতি",
       "name": "মোহাম্মদ সাগর",
+      "phone": "01887682696",
       "photo": "images/committee-1796728458364.jpg"
     },
     {
       "role": "সাধারণ সম্পাদক",
       "name": "রুপক নার্থ",
+      "phone": "",
       "photo": "images/committee-1796728491448.jpg"
     },
     {
       "role": "সিনিয়র সহ-সভাপতি",
       "name": "মোহাম্মদ রিয়াদ",
+      "phone": "",
       "photo": "images/committee-1796728500570.jpg"
     },
     {
       "role": "সহ-সভাপতি",
       "name": "মোহাম্মদ সাকিব",
+      "phone": "",
       "photo": "images/committee-1796728584564.jpg"
     },
     {
       "role": "সাংগঠনিক সম্পাদক",
       "name": "মোহাম্মদ মিরাজ",
+      "phone": "",
       "photo": "images/committee-1796728599139.jpg"
     },
     {
       "role": "অর্থ সম্পাদক",
       "name": "মোহাম্মদ ফরহাদ",
+      "phone": "",
       "photo": "images/committee-1796728620392.jpg"
     },
     {
       "role": "যুগ্ন সাধারণ সম্পাদক",
       "name": "মোঃ সাজ্জাদ",
+      "phone": "",
       "photo": "images/committee-1796794777951.jpg"
     },
     {
       "role": "সহ- সংগঠনিক সম্পাদক",
       "name": "মোঃ রিদয়",
+      "phone": "",
       "photo": "images/committee-1796796253115.jpg"
     },
     {
       "role": "দপ্তর সম্পাদক",
       "name": "মোঃ সাকিবুল ইসলাম",
+      "phone": "",
       "photo": "images/committee-1796798601108.jpg"
     },
     {
       "role": "সহ- দপ্তর সম্পাদক",
       "name": "মোঃ রাসেল",
+      "phone": "",
       "photo": ""
     },
     {
       "role": "প্রচার সম্পাদক",
       "name": "মোঃ রাকিব",
+      "phone": "",
       "photo": "images/committee-1796798335932.jpg"
     },
     {
       "role": "ক্রীড়া সম্পাদক",
       "name": "মোঃ রিয়ান",
+      "phone": "",
       "photo": "images/committee-1796796264229.jpg"
     },
     {
       "role": "সাহিত্য সংস্কৃতি বিষয়ক সম্পাদক",
       "name": "মোঃ রিদয়",
+      "phone": "",
       "photo": "images/committee-1796796269809.jpg"
     },
     {
       "role": "সমাজকল‍্যাণ সম্পাদক",
       "name": "মোঃ নাছির",
+      "phone": "",
       "photo": ""
     }
   ],
