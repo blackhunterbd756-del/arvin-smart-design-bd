@@ -152,6 +152,13 @@ body.np #backrow{display:block}
 @keyframes pgIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 body.np section.pgfirst{padding-top:140px}
 @media(max-width:700px){body.np section.pgfirst{padding-top:128px}}
+.vis{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:30px}
+.vis figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.vis figure:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(10,30,80,.12)}
+.vis img{display:block;width:100%;height:auto;aspect-ratio:400/260;object-fit:cover}
+.vis figcaption{padding:12px 16px 16px}
+.vis b{display:block;color:var(--navy);font-size:18px}
+.vis span{color:var(--muted);font-size:15px}
 .match{display:flex;flex-direction:column;gap:8px}
 .mtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .badge{display:inline-block;padding:2px 12px;border-radius:99px;font-size:13px;font-weight:700}
@@ -291,6 +298,16 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
 <section class="s alt" id="hubsec"><div class="wrap">
  <div class="rv" style="text-align:center"><div class="eyebrow" style="justify-content:center">মেনু</div><h2 class="t">আমাদের ক্লাব এক নজরে</h2></div>
  <div class="hub" id="hub"></div>
+</div></section>
+
+<section class="s" id="visual"><div class="wrap">
+ <div class="rv" style="text-align:center"><div class="eyebrow" style="justify-content:center">ছবিতে</div><h2 class="t">আমাদের পথচলা ছবিতে</h2></div>
+ <div class="vis">
+  <figure class="rv"><img src="images/art-football.svg" alt="ফুটবল" loading="lazy"><figcaption><b>ফুটবল</b><span>মাঠে দলগত লড়াই ও শৃঙ্খলা</span></figcaption></figure>
+  <figure class="rv"><img src="images/art-cricket.svg" alt="ক্রিকেট" loading="lazy"><figcaption><b>ক্রিকেট</b><span>নিয়মিত অনুশীলন ও টুর্নামেন্ট</span></figcaption></figure>
+  <figure class="rv"><img src="images/art-democracy.svg" alt="গণতন্ত্র" loading="lazy"><figcaption><b>গণতন্ত্র ও ভোটাধিকার</b><span>গণতান্ত্রিক মূল্যবোধ ও সচেতন নাগরিকত্ব</span></figcaption></figure>
+  <figure class="rv"><img src="images/art-youth.svg" alt="তারুণ্য" loading="lazy"><figcaption><b>তারুণ্য ও সমাজসেবা</b><span>ঐক্যবদ্ধ তরুণরা মানুষের পাশে</span></figcaption></figure>
+ </div>
 </div></section>
 
 <section class="s" id="about"><div class="wrap two">
@@ -562,7 +579,7 @@ function reveal(){
 build();
 /* ---- পেজ সিস্টেম: নিচে স্ক্রল না করে প্রতিটি অংশ আলাদা পেজে খোলে ---- */
 (function(){
-var PAGES={home:['home','statsWrap','hubsec'],about:['about','rules'],history:['history','bnp'],activities:['activities','matches'],committee:['committee'],notices:['notices','gallery'],join:['join','faq'],contact:['contact','donate']};
+var PAGES={home:['home','statsWrap','hubsec','visual'],about:['about','rules'],history:['history','bnp'],activities:['activities','matches'],committee:['committee'],notices:['notices','gallery'],join:['join','faq'],contact:['contact','donate']};
 var OF={};Object.keys(PAGES).forEach(function(p){PAGES[p].forEach(function(id){OF[id]=p})});
 OF.hubsec='home';
 var cur='home',anchor='';

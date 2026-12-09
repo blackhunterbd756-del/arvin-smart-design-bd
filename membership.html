@@ -51,68 +51,39 @@ h2{font-size:17px;color:var(--navy);margin:20px 0 6px;padding-bottom:4px;border-
  <a href="index.html">← হোমপেজ</a>
  <div><button class="btn" id="printBtn">প্রিন্ট করুন</button></div>
 </div></div>
-<p class="tip">ফরমের ঘরগুলো এখানেই লিখে প্রিন্ট করতে পারেন, অথবা ফাঁকা প্রিন্ট নিয়ে কলমে পূরণ করতে পারেন। এখানে লেখা তথ্য কোথাও জমা হয় না।</p>
+<p class="tip">ছোট ফরম: প্রিন্ট করে কলমে পূরণ করুন। প্রিন্ট ছাড়া পাঠাতে চাইলে <a href="activity.html?t=join" style="color:#2563eb;font-weight:700">অনলাইনে WhatsApp-এ আবেদন করুন</a>।</p>
 
 <div class="sheet" id="sheet">
  <div class="head">
   <div class="logo" id="logo">ক</div>
   <div><h1 id="club">কমল কলি স্পোর্টিং ক্লাব</h1><p id="addr"></p></div>
-  <div class="photo">পাসপোর্ট<br>সাইজ<br>ছবি</div>
+  <div class="photo" style="width:84px;height:100px">পাসপোর্ট<br>সাইজ<br>ছবি</div>
  </div>
- <div class="title">সদস্য ও খেলোয়াড় ভর্তি ফরম</div>
+ <div class="title">সদস্য ভর্তি ফরম</div>
 
- <div class="grid" style="margin-top:12px">
-  <label class="f"><span>ক্রমিক নং:</span><input></label>
+ <div class="grid" style="margin-top:14px">
   <label class="f"><span>তারিখ:</span><input type="date" id="today"></label>
- </div>
-
- <h2>ব্যক্তিগত তথ্য</h2>
- <div class="grid">
-  <label class="f full"><span>নাম (বাংলায়):</span><input></label>
-  <label class="f"><span>পিতার নাম:</span><input></label>
-  <label class="f"><span>মাতার নাম:</span><input></label>
-  <label class="f"><span>জন্ম তারিখ:</span><input type="date"></label>
+  <label class="f"><span>সদস্য নং:</span><input></label>
+  <label class="f full"><span>নাম:</span><input></label>
+  <label class="f full"><span>পিতার নাম:</span><input></label>
+  <label class="f"><span>মোবাইল:</span><input inputmode="tel"></label>
   <label class="f"><span>রক্তের গ্রুপ:</span><input></label>
-  <label class="f"><span>মোবাইল নম্বর:</span><input inputmode="tel"></label>
-  <label class="f"><span>জাতীয় পরিচয়পত্র / জন্মনিবন্ধন নং:</span><input></label>
-  <label class="f"><span>পেশা / শিক্ষাগত অবস্থা:</span><input></label>
-  <label class="f"><span>অভিভাবকের মোবাইল:</span><input inputmode="tel"></label>
-  <label class="f full"><span>বর্তমান ঠিকানা:</span><input></label>
-  <label class="f full"><span>স্থায়ী ঠিকানা:</span><input></label>
- </div>
-
- <h2>ক্লাব সংক্রান্ত তথ্য</h2>
- <div class="grid">
-  <div class="full chk"><span>সদস্যের ধরন:</span>
-   <label><input type="checkbox"> সাধারণ সদস্য</label>
+  <label class="f"><span>বয়স:</span><input inputmode="numeric"></label>
+  <label class="f"><span>পেশা:</span><input></label>
+  <label class="f full"><span>ঠিকানা:</span><input></label>
+  <div class="full chk"><span>ধরন:</span>
+   <label><input type="checkbox"> সদস্য</label>
    <label><input type="checkbox"> খেলোয়াড়</label>
-   <label><input type="checkbox"> আজীবন সদস্য</label>
    <label><input type="checkbox"> শুভানুধ্যায়ী</label>
-  </div>
-  <div class="full chk"><span>খেলার ধরন:</span>
+   <span style="margin-left:10px">খেলা:</span>
    <label><input type="checkbox"> ক্রিকেট</label>
    <label><input type="checkbox"> ফুটবল</label>
-   <label><input type="checkbox"> অন্যান্য</label>
   </div>
-  <label class="f"><span>খেলার পজিশন:</span><input placeholder="যেমন: ব্যাটসম্যান / গোলকিপার"></label>
-  <label class="f"><span>আগে খেলার অভিজ্ঞতা:</span><input></label>
-  <label class="f full"><span>সুপারিশকারী সদস্যের নাম:</span><input></label>
  </div>
 
- <h2>ঘোষণা</h2>
- <p class="decl">আমি ঘোষণা করছি যে, উপরে প্রদত্ত তথ্য সম্পূর্ণ সত্য। আমি ক্লাবের গঠনতন্ত্র, নিয়মকানুন ও শৃঙ্খলা মেনে চলব এবং ক্লাবের সুনাম ক্ষুণ্ণ হয় এমন কোনো কাজ করব না।</p>
+ <p class="decl" style="margin-top:16px">আমি ক্লাবের নিয়মকানুন মেনে চলব এবং ক্লাবের সুনাম ক্ষুণ্ণ হয় এমন কাজ করব না। উপরের তথ্য সত্য।</p>
 
- <div class="sign"><div>আবেদনকারীর স্বাক্ষর</div><div>অভিভাবকের স্বাক্ষর<br>(১৮ বছরের কম হলে)</div></div>
-
- <div class="office">
-  <h3>কমিটির ব্যবহারের জন্য</h3>
-  <div class="grid">
-   <label class="f"><span>অনুমোদনের তারিখ:</span><input></label>
-   <label class="f"><span>সদস্য নং:</span><input></label>
-   <div class="chk full"><label><input type="checkbox"> অনুমোদিত</label><label><input type="checkbox"> অপেক্ষমাণ</label><label><input type="checkbox"> বাতিল</label></div>
-  </div>
-  <div class="sign" style="margin-top:36px"><div>সাধারণ সম্পাদক</div><div>সভাপতি</div></div>
- </div>
+ <div class="sign" style="margin-top:44px"><div>আবেদনকারীর স্বাক্ষর</div><div>সাধারণ সম্পাদক</div><div>সভাপতি</div></div>
 </div>
 
 <script>

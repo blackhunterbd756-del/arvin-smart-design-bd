@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd8a8"/><stop offset="1" stop-color="#fff1dc"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb56a"/><stop offset="1" stop-color="#1c8a47"/></linearGradient></defs>
+<rect width="400" height="260" fill="url(#s)"/><circle cx="70" cy="55" r="28" fill="#ffb84d"/>
+<path d="M0 140Q120 115 240 135T400 125V260H0Z" fill="url(#g)"/>
+<path d="M130 260L170 150h60l40 110z" fill="#e9cf9a"/>
+<g stroke="#f5e9c8" stroke-width="7" stroke-linecap="round"><path d="M185 118v52M200 118v52M215 118v52"/></g><path d="M180 116h40" stroke="#c9a227" stroke-width="4" stroke-linecap="round"/>
+<g transform="rotate(28 120 190)"><rect x="112" y="110" width="26" height="110" rx="10" fill="#e0a85a" stroke="#8a5a1c" stroke-width="3"/><rect x="120" y="82" width="10" height="34" rx="4" fill="#4a2f12"/></g>
+<circle cx="300" cy="105" r="16" fill="#d92b3a"/><path d="M287 98q13 7 26 0M287 112q13-7 26 0" stroke="#fff" stroke-width="2" fill="none"/></svg>
