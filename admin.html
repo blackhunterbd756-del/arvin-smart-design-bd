@@ -167,8 +167,28 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
    <div><label class="f">WhatsApp (দেশ কোডসহ)</label><input id="c_wa" inputmode="tel" placeholder="8801XXXXXXXXX"></div>
    <div><label class="f">ইমেইল</label><input id="c_mail" type="email"></div>
    <div><label class="f">ফেসবুক পেজের লিংক</label><input id="c_fb" placeholder="https://facebook.com/..."></div>
+   <div><label class="f">ইউটিউব চ্যানেলের লিংক (ঐচ্ছিক)</label><input id="c_yt" placeholder="https://youtube.com/..."></div>
+   <div><label class="f">ইনস্টাগ্রামের লিংক (ঐচ্ছিক)</label><input id="c_ig" placeholder="https://instagram.com/..."></div>
   </div>
   <label class="f">ঠিকানা</label><input id="c_addr">
+ </div>
+
+ <div class="card">
+  <h2>নিয়মাবলি ও আচরণবিধি</h2>
+  <p class="muted">প্রতি লাইনে একটি নিয়ম লিখুন। সবকিছু মুছে ফেললে সেকশনটি ওয়েবসাইট থেকে সরে যাবে।</p>
+  <textarea id="rulesTx" rows="7"></textarea>
+ </div>
+
+ <div class="card">
+  <h2>দান ও সহযোগিতা</h2>
+  <p class="muted">বিকাশ, নগদ বা ব্যাংকের তথ্য দিলে ওয়েবসাইটে "ক্লাবকে সহযোগিতা করুন" সেকশন আসবে, আর নম্বর কপি করার বাটন থাকবে। সব ফাঁকা রাখলে সেকশনটি দেখাবে না।</p>
+  <label class="f">অনুরোধের লেখা</label><input id="d_note" placeholder="যেমন: ক্লাবের খেলাধুলা ও সমাজসেবায় আপনার সহযোগিতা চাই">
+  <div class="grid2">
+   <div><label class="f">বিকাশ নম্বর</label><input id="d_bkash" inputmode="tel"></div>
+   <div><label class="f">নগদ নম্বর</label><input id="d_nagad" inputmode="tel"></div>
+   <div><label class="f">রকেট নম্বর</label><input id="d_rocket" inputmode="tel"></div>
+   <div><label class="f">ব্যাংক হিসাব (নাম ও নম্বর)</label><input id="d_bank"></div>
+  </div>
  </div>
 
  <div class="card" style="padding-bottom:0">
@@ -232,7 +252,7 @@ function fill(){
  committee=(data.committee||[]).map(function(p){return {role:p.role||'',name:p.name||'',photo:p.photo||'',preview:''}});
  notices=(data.notices||[]).map(function(n){return {date:n.date||today(),title:n.title||'',body:n.body||''}});
  var c=data.contact||{};
- $('c_phone').value=c.phone||'';$('c_wa').value=c.whatsapp||'';$('c_mail').value=c.email||'';$('c_fb').value=c.facebook||'';$('c_addr').value=c.address||'';
+ $('c_phone').value=c.phone||'';$('c_wa').value=c.whatsapp||'';$('c_mail').value=c.email||'';$('c_fb').value=c.facebook||'';$('c_yt').value=c.youtube||'';$('c_ig').value=c.instagram||'';$('c_addr').value=c.address||'';
  stats=(data.stats||[]).map(function(x){return {n:x.n||'',l:x.l||''}});
  gallery=(data.gallery||[]).map(function(p){return {path:p,preview:''}});
  drawCom();drawNot();matches=(data.matches||[]).map(function(m){return {date:m.date||today(),opponent:m.opponent||'',title:m.title||'',venue:m.venue||'',result:m.result||''}});
@@ -407,7 +427,7 @@ function drawNot(){
 }
 $('notAdd').onclick=function(){notices.unshift({date:today(),title:'',body:''});mark();drawNot()};
 
-['intro','about','aims','c_phone','c_wa','c_mail','c_fb','c_addr'].forEach(function(id){$(id).addEventListener('input',mark)});
+['intro','about','aims','c_phone','c_wa','c_mail','c_fb','c_yt','c_ig','rulesTx','d_note','d_bkash','d_nagad','d_rocket','d_bank','c_addr'].forEach(function(id){$(id).addEventListener('input',mark)});
 
 /* ---- সংরক্ষণ ---- */
 function collect(){
@@ -427,11 +447,15 @@ function collect(){
    if(m.sa!==''&&m.sb!==''){o.sa=Math.max(0,parseInt(m.sa,10)||0);o.sb=Math.max(0,parseInt(m.sb,10)||0)}return o})}}else{delete out.tournament}
  out.stats=stats.filter(function(x){return x.n.trim()||x.l.trim()}).map(function(x){return {n:x.n.trim(),l:x.l.trim()}});
  out.gallery=gallery.map(function(g){return g.path});
- out.contact={address:$('c_addr').value.trim(),phone:$('c_phone').value.trim(),whatsapp:$('c_wa').value.trim(),email:$('c_mail').value.trim(),facebook:$('c_fb').value.trim()};
+ out.contact={address:$('c_addr').value.trim(),phone:$('c_phone').value.trim(),whatsapp:$('c_wa').value.trim(),email:$('c_mail').value.trim(),facebook:$('c_fb').value.trim(),youtube:$('c_yt').value.trim(),instagram:$('c_ig').value.trim()};
+ out.rules=lines($('rulesTx').value);
+ out.donate={note:$('d_note').value.trim(),bkash:$('d_bkash').value.trim(),nagad:$('d_nagad').value.trim(),rocket:$('d_rocket').value.trim(),bank:$('d_bank').value.trim()};
  return out;
 }
 $('saveBtn').onclick=function(){
  var d=collect(),m=$('topMsg');
+ ['youtube','instagram'].forEach(function(k){if(d.contact[k]&&!/^https:\/\//.test(d.contact[k])){d.__bad=k}});
+ if(d.__bad){msg(m,'err','ইউটিউব/ইনস্টাগ্রাম লিংক https:// দিয়ে শুরু হতে হবে।');window.scrollTo(0,0);return}
  if(d.contact.facebook&&!/^https:\/\//.test(d.contact.facebook)){msg(m,'err','ফেসবুক লিংক https:// দিয়ে শুরু হতে হবে।');window.scrollTo(0,0);return}
  if(d.contact.email&&!/^[^\s@<>"']+@[^\s@<>"']+$/.test(d.contact.email)){msg(m,'err','ইমেইল ঠিকানাটি সঠিক নয়।');window.scrollTo(0,0);return}
  var btn=$('saveBtn');btn.disabled=true;btn.textContent='সংরক্ষণ হচ্ছে…';

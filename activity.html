@@ -72,6 +72,9 @@ var T={
  discuss:{c:'#ef4444',e:'🎓',h:'আলোচনা ও সচেতনতা সভা',d:'সভায় অংশ নিন বা কোনো বিষয়ে আলোচনার অনুরোধ জানান।',fh:'অংশগ্রহণ / মতামত',
   f:[['name','আপনার নাম','text',1],['phone','মোবাইল নম্বর','tel',1],['topic','আলোচনার বিষয় / মতামত','textarea',1]],
   m:'আলোচনা সভা'},
+ suggest:{c:'#0ea5a4',e:'💬',h:'মতামত ও অভিযোগ',d:'ক্লাব সম্পর্কে আপনার পরামর্শ বা অভিযোগ কমিটিকে জানান।',fh:'আপনার মতামত',
+  f:[['name','আপনার নাম (ঐচ্ছিক)','text',0],['phone','মোবাইল নম্বর (ঐচ্ছিক)','tel',0],['kind','ধরন','select:পরামর্শ,অভিযোগ,প্রশংসা,অন্যান্য',1],['text','আপনার কথা','textarea',1]],
+  m:'মতামত ও অভিযোগ'},
  care:{c:'#7c3aed',e:'🤝',h:'সমাজকল্যাণ',d:'সহায়তা চান বা কোনো অসহায় মানুষের কথা জানান, অথবা সাহায্য করতে এগিয়ে আসুন।',fh:'সহায়তার আবেদন / প্রস্তাব',
   f:[['name','আপনার নাম','text',1],['phone','মোবাইল নম্বর','tel',1],['kind','ধরন','select:সহায়তা চাই,সাহায্য করতে চাই,অন্য কারও কথা জানাতে চাই',1],['detail','বিস্তারিত','textarea',1]],
   m:'সমাজকল্যাণ'}
@@ -103,7 +106,7 @@ $('bWa').onclick=function(){var m=msg();if(!m)return;var p=num();if(!p){$('err')
  location.href='https://wa.me/'+p+'?text='+encodeURIComponent(m)};
 $('bSms').onclick=function(){var m=msg();if(!m)return;var p=phone;if(!p){$('err').textContent='ক্লাবের নম্বর এখনো যোগ করা হয়নি।';return}
  location.href='sms:'+p+'?body='+encodeURIComponent(m)};
-var names={blood:'রক্তদাতা নিবন্ধন',need:'রক্ত দরকার',match:'ম্যাচের প্রস্তাব',join:'খেলোয়াড় আবেদন',discuss:'আলোচনা সভা',care:'সমাজকল্যাণ'};
+var names={blood:'রক্তদাতা নিবন্ধন',need:'রক্ত দরকার',match:'ম্যাচের প্রস্তাব',join:'খেলোয়াড় আবেদন',discuss:'আলোচনা সভা',care:'সমাজকল্যাণ',suggest:'মতামত ও অভিযোগ'};
 $('others').innerHTML='<div style="color:var(--muted);margin-bottom:6px">অন্য সেবা:</div>'+Object.keys(names).filter(function(k){return k!==q}).map(function(k){return '<a href="activity.html?t='+k+'">'+names[k]+'</a>'}).join('');
 })();
 </script>

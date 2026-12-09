@@ -7,6 +7,10 @@
 <meta name="theme-color" content="#071a45">
 <title>কমল কলি স্পোর্টিং ক্লাব | খেলাধুলা, সংস্কৃতি ও সমাজসেবা</title>
 <meta name="description" content="কমল কলি স্পোর্টিং ক্লাব: খেলাধুলা, টুর্নামেন্ট ও সমাজকল্যাণের মাধ্যমে তরুণদের একসঙ্গে এগিয়ে নেওয়া একটি ক্লাব। কার্যক্রম, কমিটি, নোটিশ ও সদস্য হওয়ার তথ্য।">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#071a45">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:image" content="https://blackhunterbd756-del.github.io/arvin-smart-design-bd/icon-512.png">
 <meta property="og:title" content="কমল কলি স্পোর্টিং ক্লাব">
 <meta property="og:description" content="খেলাধুলা, টুর্নামেন্ট ও সমাজকল্যাণের মাধ্যমে তরুণদের একসঙ্গে এগিয়ে নেওয়া একটি ক্লাব।">
 <meta property="og:type" content="website">
@@ -132,6 +136,14 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
 .card.act{cursor:pointer;-webkit-tap-highlight-color:transparent;text-decoration:none;display:block;color:inherit}
 .card.act:after{content:"ঢুকুন ›";display:block;margin-top:10px;color:var(--blue);font-weight:700;font-size:14px}
 @media(max-width:700px){.card.act:after{margin-top:4px;font-size:13px}}
+.rules{max-width:820px;margin:30px auto 0;display:grid;gap:12px}
+.rule{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.rule b{flex:0 0 34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.don{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:900px;margin:28px auto 0}
+.don .card{text-align:center}
+.don h3{margin:0 0 6px;font-size:19px;color:var(--navy)}
+.don .num{font-size:21px;font-weight:800;letter-spacing:.5px;color:var(--navy);word-break:break-all}
+.don button{margin-top:10px;font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 18px;background:#eef3ff;color:var(--navy);cursor:pointer}
 .match{display:flex;flex-direction:column;gap:8px}
 .mtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .badge{display:inline-block;padding:2px 12px;border-radius:99px;font-size:13px;font-weight:700}
@@ -321,6 +333,16 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
  <div class="btns"><a class="btn white" href="membership.html" id="formBtn">সদস্য ভর্তি ফরম (প্রিন্ট)</a><a class="btn ghost hidden" id="callBtn" href="#">ফোন করুন</a><a class="btn ghost hidden" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
 </div></div></section>
 
+<section class="s alt hidden" id="rules"><div class="wrap">
+ <div class="rv" style="text-align:center"><div class="eyebrow" style="justify-content:center">শৃঙ্খলা</div><h2 class="t">নিয়মাবলি ও আচরণবিধি</h2></div>
+ <div class="rules" id="rulesList"></div>
+</div></section>
+
+<section class="s hidden" id="donate"><div class="wrap">
+ <div class="rv" style="text-align:center"><div class="eyebrow" style="justify-content:center">সহযোগিতা</div><h2 class="t">ক্লাবকে সহযোগিতা করুন</h2><p class="lead" id="donNote" style="margin-left:auto;margin-right:auto"></p></div>
+ <div class="don" id="donGrid"></div>
+</div></section>
+
 <section class="s" id="faq"><div class="wrap">
  <div class="rv" style="text-align:center"><div class="eyebrow" style="justify-content:center">জিজ্ঞাসা</div><h2 class="t">সাধারণ প্রশ্ন ও উত্তর</h2></div>
  <div class="faq" id="faqList"></div>
@@ -382,6 +404,7 @@ var SITE={
  ],
  /* গ্যালারির ছবি: ['images/1.jpg','images/2.jpg']। ফাঁকা রাখলে গ্যালারি আসবে না। */
  gallery:[],
+  rules:['ক্লাবের সব সদস্য শৃঙ্খলা বজায় রাখবে এবং একে অপরকে সম্মান করবে।','অনুশীলন, সভা ও ম্যাচে সময়মতো উপস্থিত থাকতে হবে।','মাদক, জুয়া ও অসদাচরণ ক্লাবে কঠোরভাবে নিষিদ্ধ।','ক্লাবের সরঞ্জাম ও সম্পত্তি যত্ন করে ব্যবহার করতে হবে।','কমিটির সিদ্ধান্ত সবাই মেনে চলবে। মতভেদ আলোচনার মাধ্যমে মেটানো হবে।','ক্লাবের নাম ব্যবহার করে ব্যক্তিগত স্বার্থে কিছু করা যাবে না।'],
  faq:[
   {q:'ক্লাবের সদস্য হতে কী লাগে?',a:'সদস্য ভর্তি ফরম পূরণ করে ক্লাবের কমিটির কাছে জমা দিলেই হবে। বয়স ও পেশার কোনো বাধা নেই, তবে ক্লাবের নিয়মকানুন মানতে হবে।'},
   {q:'ক্লাবে কোন কোন খেলা হয়?',a:'মূলত ক্রিকেট ও ফুটবল। নিয়মিত অনুশীলন, প্রীতি ম্যাচ ও টুর্নামেন্টের আয়োজন করা হয়।'},
@@ -483,6 +506,15 @@ var fq=(SITE.faq||[]).filter(function(f){return f&&f.q&&f.a});
 $('faqList').innerHTML=fq.map(function(f){return '<details class="rv"><summary>'+esc(f.q)+'</summary><p>'+esc(f.a)+'</p></details>'}).join('');
 $('faq').classList.toggle('hidden',!fq.length);
 
+var rl=(SITE.rules||[]).filter(function(x){return typeof x==='string'&&x.trim()});
+$('rulesList').innerHTML=rl.map(function(r,i){return '<div class="rule rv"><b>'+bn(i+1)+'</b><div>'+esc(r)+'</div></div>'}).join('');
+$('rules').classList.toggle('hidden',!rl.length);
+var DN=SITE.donate||{},dm=[['বিকাশ',DN.bkash],['নগদ',DN.nagad],['রকেট',DN.rocket],['ব্যাংক হিসাব',DN.bank]].filter(function(x){return x[1]&&String(x[1]).trim()});
+$('donGrid').innerHTML=dm.map(function(x,i){return '<div class="card rv"><h3>'+x[0]+'</h3><div class="num">'+esc(x[1])+'</div><button type="button" data-c="'+i+'">নম্বর কপি করুন</button></div>'}).join('');
+$('donNote').textContent=DN.note||'';
+$('donate').classList.toggle('hidden',!dm.length);
+$('donGrid').onclick=function(e){var b=e.target.closest('button[data-c]');if(!b)return;var v=dm[+b.getAttribute('data-c')][1];
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(function(){b.textContent='কপি হয়েছে ✓'},function(){prompt('কপি করুন',v)});else prompt('কপি করুন',v)};
 var cards=[];
 function cc(ic,t,body){cards.push('<div class="card rv"><div class="tile t'+(cards.length%6)+'">'+ico(ic)+'</div><div><h3>'+t+'</h3><p>'+body+'</p></div></div>')}
 if(C.address)cc('pin','ঠিকানা',esc(C.address)+'<br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.address)+'" target="_blank" rel="noopener">ম্যাপে দেখুন</a>');
@@ -491,6 +523,9 @@ var wa=digits(C.whatsapp);if(/^01\d{9}$/.test(wa))wa='88'+wa;
 if(wa.length>=11&&wa.length<=15){$('waBtn').href='https://wa.me/'+wa;$('waBtn').classList.remove('hidden');}
 if(C.email&&/^[^\s@<>"']+@[^\s@<>"']+$/.test(C.email))cc('mail','ইমেইল','<a href="mailto:'+esc(C.email)+'">'+esc(C.email)+'</a>');
 if(/^https:\/\//.test(C.facebook||''))cc('globe','ফেসবুক','<a href="'+esc(C.facebook)+'" target="_blank" rel="noopener">পেজ দেখুন</a>');
+if(/^https:\/\//.test(C.youtube||''))cc('globe','ইউটিউব','<a href="'+esc(C.youtube)+'" target="_blank" rel="noopener">চ্যানেল দেখুন</a>');
+if(/^https:\/\//.test(C.instagram||''))cc('globe','ইনস্টাগ্রাম','<a href="'+esc(C.instagram)+'" target="_blank" rel="noopener">পেজ দেখুন</a>');
+cc('mail','মতামত ও অভিযোগ','<a href="activity.html?t=suggest">আপনার মতামত জানান</a>');
 $('contactGrid').innerHTML=cards.length?cards.join(''):'<div class="card rv"><p>যোগাযোগের তথ্য এখনো যোগ করা হয়নি।</p></div>';
 
 reveal();
@@ -521,10 +556,10 @@ build();
 /* সম্পাদনা প্যানেল (admin.html) থেকে সংরক্ষিত তথ্য থাকলে তা দিয়ে লেখা বদলায় */
 try{fetch('site-data.json?v='+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(d){
  if(!d||typeof d!=='object')return;
- var arrays={about:1,aims:1,committee:1,notices:1,stats:1,gallery:1,matches:1,history:1,bnp:1,faq:1};
- ['intro','about','aims','committeeTitle','committee','notices','contact','stats','gallery','matches','history','bnp','faq'].forEach(function(k){
+ var arrays={about:1,aims:1,committee:1,notices:1,stats:1,gallery:1,matches:1,history:1,bnp:1,faq:1,rules:1};
+ ['intro','about','aims','committeeTitle','committee','notices','contact','stats','gallery','matches','history','bnp','faq','rules','donate'].forEach(function(k){
   var v=d[k];if(v===undefined||v===null)return;
-  if(arrays[k]?Array.isArray(v):(k==='contact'?typeof v==='object'&&!Array.isArray(v):typeof v==='string'))SITE[k]=v;
+  if(arrays[k]?Array.isArray(v):((k==='contact'||k==='donate')?typeof v==='object'&&!Array.isArray(v):typeof v==='string'))SITE[k]=v;
  });
  build();
 }).catch(function(){})}catch(e){}
