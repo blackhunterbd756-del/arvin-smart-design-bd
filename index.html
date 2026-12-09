@@ -209,6 +209,7 @@ h2.t{font-size:clamp(28px,4vw,42px);color:var(--navy);margin:8px 0 14px;line-hei
 .avatar div{width:100%;height:100%;border-radius:50%;background:#eaf2ff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:32px;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .person b{display:block;font-size:19px}
+.pc{margin-top:10px}.pc>a{display:block;color:var(--navy);font-weight:700;text-decoration:none}.pc div{display:flex;gap:6px;justify-content:center;margin-top:6px}.pc .b1,.pc .b2{font-size:13px;font-weight:700;text-decoration:none;padding:4px 12px;border-radius:99px}.pc .b1{background:#eef3ff;color:var(--navy)}.pc .b2{background:#22b455;color:#fff}
 .person span{display:inline-block;margin-top:6px;background:#e7f7f6;color:#0b7f7e;font-weight:600;font-size:14px;padding:2px 14px;border-radius:99px}
 .timeline{max-width:840px;position:relative;padding-left:26px}
 .timeline:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--blue),var(--teal));opacity:.35}
@@ -503,7 +504,7 @@ $('actGrid').innerHTML=SITE.activities.map(function(a,k){return '<a class="card 
 $('comTitle').textContent=SITE.committeeTitle||'কার্যনির্বাহী কমিটি';
 $('comGrid').innerHTML=SITE.committee.filter(function(p){return p&&p.name}).map(function(p){
  var ph=safeUrl(p.photo),inner=ph?'<img src="'+esc(ph)+'" alt="'+esc(p.name)+'" loading="lazy">':esc(String(p.name).trim().charAt(0));
- return '<div class="card person rv"><div class="avatar"><div>'+inner+'</div></div><b>'+esc(p.name)+'</b><span>'+esc(p.role||'')+'</span></div>';
+ return '<div class="card person rv"><div class="avatar"><div>'+inner+'</div></div><b>'+esc(p.name)+'</b><span>'+esc(p.role||'')+'</span>'+(function(){var d=digits(p.phone);if(!/^(88)?01\d{9}$/.test(d))return '';var w=/^01/.test(d)?'88'+d:d;return '<div class="pc"><a href="tel:'+esc(d)+'">'+esc(p.phone)+'</a><div><a class="b1" href="tel:'+esc(d)+'">কল</a><a class="b2" href="https://wa.me/'+w+'" target="_blank" rel="noopener">WhatsApp</a></div></div>'})()+'</div>';
 }).join('');
 var ns=SITE.notices.slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))});
 $('noticeList').innerHTML=ns.length?ns.map(function(n){

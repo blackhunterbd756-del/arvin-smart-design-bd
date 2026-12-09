@@ -121,6 +121,15 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
   <button class="btn" id="bnpAdd">+ নতুন ধাপ</button>
  </div>
 
+<details class="card" id="teamHelp"><summary style="cursor:pointer;font-weight:700;font-size:18px">কমিটির অন্য সদস্যরাও যেভাবে সম্পাদনা করতে পারবেন</summary>
+ <div class="muted" style="margin-top:10px;line-height:1.8">
+  <b>১) সদস্যকে যুক্ত করুন (আপনি, রিপোর মালিক):</b> GitHub-এ এই রিপো খুলুন, <b>Settings → Collaborators → Add people</b> চাপুন। সদস্যের GitHub ইউজারনেম বা ইমেইল দিন। সদস্যের GitHub অ্যাকাউন্ট থাকতে হবে।<br>
+  <b>২) সদস্য আমন্ত্রণ গ্রহণ করবেন:</b> তাঁর ইমেইলে বা GitHub-এর Notifications-এ আসা আমন্ত্রণে "Accept" চাপবেন।<br>
+  <b>৩) সদস্য নিজের টোকেন বানাবেন:</b> GitHub → Settings → Developer settings → Personal access tokens → <b>Tokens (classic)</b> → Generate new token। নাম দিন "club-site", মেয়াদ বাছুন, শুধু <b>public_repo</b> টিক দিন, তারপর তৈরি করে টোকেন কপি করুন।<br>
+  <b>৪) এই প্যানেলে ঢুকবেন:</b> সদস্য একই প্যানেল-লিংক খুলে নিজের টোকেন দিয়ে ঢুকলেই কাজ করতে পারবেন।<br>
+  <b>সতর্কতা:</b> টোকেন একজনের ব্যক্তিগত চাবি। এটা অন্য কাউকে দেবেন না, চ্যাটে পাঠাবেন না। সদস্য সরলে Settings → Collaborators থেকে তাঁকে সরিয়ে দিন, তাহলে তাঁর আর প্রবেশাধিকার থাকবে না। প্রতিটি সংরক্ষণে GitHub-এ লেখা থাকে কে বদলিয়েছে।
+ </div></details>
+
  <div class="card" id="tourCard">
   <h2>টুর্নামেন্ট (ফিক্সচার ও পয়েন্ট টেবিল)</h2>
   <p class="muted"><b>৩ ধাপে কাজ:</b><br>১) টুর্নামেন্টের নাম ও দলের নাম লিখুন।<br>২) "সব ম্যাচ নিজে তৈরি করুন" বাটনে চাপুন, সবাই সবার সঙ্গে খেলার ম্যাচ তৈরি হয়ে যাবে। তারিখ ও মাঠ বসান।<br>৩) খেলা শেষে দুই দলের স্কোর (গোল বা রান) লিখে সংরক্ষণ করুন। পয়েন্ট টেবিল নিজে হিসাব হবে। স্কোর ফাঁকা থাকলে ম্যাচটি "আসন্ন" থাকে।</p>
@@ -253,7 +262,7 @@ function fill(){
  $('about').value=(data.about||[]).join('\n');
  $('aims').value=(data.aims||[]).join('\n');
  $('comTitle').value=data.committeeTitle||'';
- committee=(data.committee||[]).map(function(p){return {role:p.role||'',name:p.name||'',photo:p.photo||'',preview:''}});
+ committee=(data.committee||[]).map(function(p){return {role:p.role||'',name:p.name||'',phone:p.phone||'',photo:p.photo||'',preview:''}});
  notices=(data.notices||[]).map(function(n){return {date:n.date||today(),title:n.title||'',body:n.body||''}});
  var c=data.contact||{};
  $('c_phone').value=c.phone||'';$('c_wa').value=c.whatsapp||'';$('c_mail').value=c.email||'';$('c_fb').value=c.facebook||'';$('c_yt').value=c.youtube||'';$('c_ig').value=c.instagram||'';$('c_addr').value=c.address||'';
@@ -273,6 +282,7 @@ function drawCom(){
   if(src){var im=el('img',{alt:p.name||''});im.src=src;thumb.appendChild(im)}else thumb.textContent=(p.name||'?').trim().charAt(0)||'?';
   var name=el('input',{placeholder:'নাম',value:p.name});name.value=p.name;name.oninput=function(){p.name=name.value;mark()};
   var role=el('input',{placeholder:'পদবি (যেমন: সভাপতি)'});role.value=p.role;role.oninput=function(){p.role=role.value;mark()};
+  var phone=el('input',{placeholder:'মোবাইল নম্বর (যেমন 01XXXXXXXXX)',inputmode:'tel'});phone.value=p.phone||'';phone.oninput=function(){p.phone=phone.value;mark()};
   var file=el('input',{type:'file',accept:'image/*',cls:'hidden'});
   var up=el('button',{cls:'btn s',type:'button',text:p.photo?'ছবি বদলান':'ছবি দিন'});up.onclick=function(){file.click()};
   file.onchange=function(){if(file.files[0])uploadPhoto(file.files[0],p,up)};
@@ -281,7 +291,7 @@ function drawCom(){
   var dnBtn=el('button',{cls:'btn s',type:'button',text:'↓'});dnBtn.onclick=function(){if(i<committee.length-1){committee.splice(i+1,0,committee.splice(i,1)[0]);mark();drawCom()}};
   var rm=el('button',{cls:'btn s d',type:'button',text:'মুছুন'});rm.onclick=function(){if(confirm('এই সদস্যকে সরাবেন?')){committee.splice(i,1);mark();drawCom()}};
   var acts=el('div',{cls:'row',style:'margin-top:10px'},[up].concat(p.photo?[delPhoto]:[]).concat([upBtn,dnBtn,rm,file]));
-  var right=el('div',{},[el('label',{cls:'f',text:'নাম'}),name,el('label',{cls:'f',text:'পদবি'}),role,acts]);
+  var right=el('div',{},[el('label',{cls:'f',text:'নাম'}),name,el('label',{cls:'f',text:'পদবি'}),role,el('label',{cls:'f',text:'মোবাইল নম্বর'}),phone,acts]);
   host.appendChild(el('div',{cls:'item'},[el('div',{cls:'mrow'},[thumb,right])]));
  });
 }
@@ -450,7 +460,7 @@ function collect(){
  out.about=lines($('about').value);
  out.aims=lines($('aims').value);
  out.committeeTitle=$('comTitle').value.trim();
- out.committee=committee.filter(function(p){return p.name.trim()}).map(function(p){return {role:p.role.trim(),name:p.name.trim(),photo:p.photo||''}});
+ out.committee=committee.filter(function(p){return p.name.trim()}).map(function(p){return {role:p.role.trim(),name:p.name.trim(),phone:(p.phone||'').trim(),photo:p.photo||''}});
  out.notices=notices.filter(function(n){return n.title.trim()}).map(function(n){return {date:n.date||today(),title:n.title.trim(),body:n.body.trim()}});
  out.history=hist.filter(function(h){return h.title.trim()}).map(function(h){return {when:h.when.trim(),title:h.title.trim(),text:h.text.trim()}});
  out.bnp=bnp.filter(function(h){return h.title.trim()}).map(function(h){return {when:h.when.trim(),title:h.title.trim(),text:h.text.trim()}});
