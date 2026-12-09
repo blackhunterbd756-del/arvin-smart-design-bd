@@ -144,6 +144,11 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
 .don h3{margin:0 0 6px;font-size:19px;color:var(--navy)}
 .don .num{font-size:21px;font-weight:800;letter-spacing:.5px;color:var(--navy);word-break:break-all}
 .don button{margin-top:10px;font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 18px;background:#eef3ff;color:var(--navy);cursor:pointer}
+.pgoff{display:none !important}
+.pgin{animation:pgIn .5s ease both}
+@keyframes pgIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+body.np section.pgfirst{padding-top:128px}
+@media(max-width:700px){body.np section.pgfirst{padding-top:112px}}
 .match{display:flex;flex-direction:column;gap:8px}
 .mtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .badge{display:inline-block;padding:2px 12px;border-radius:99px;font-size:13px;font-weight:700}
@@ -529,17 +534,14 @@ cc('mail','মতামত ও অভিযোগ','<a href="activity.html?t=sug
 $('contactGrid').innerHTML=cards.length?cards.join(''):'<div class="card rv"><p>যোগাযোগের তথ্য এখনো যোগ করা হয়নি।</p></div>';
 
 reveal();
+if(window.applyPage)window.applyPage();
 }
 /* মেনু, স্ক্রল ও রিভিল অ্যানিমেশন */
 $('burger').onclick=function(){$('menu').classList.toggle('open')};
 document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){$('menu').classList.remove('open')})});
-(function(){var L=document.querySelectorAll('#mbar a[data-s]');function sp(){var cur='home';L.forEach(function(a){var e=document.getElementById(a.getAttribute('data-s'));if(e&&!e.classList.contains('hidden')&&e.getBoundingClientRect().top<=window.innerHeight*.4)cur=a.getAttribute('data-s')});L.forEach(function(a){a.classList.toggle('on',a.getAttribute('data-s')===cur)})}
-window.addEventListener('scroll',sp,{passive:true});sp()})();
 var secs=['about','history','bnp','activities','matches','committee','notices','join','contact'];
 function onScroll(){
- var y=window.scrollY;$('nav').classList.toggle('sc',y>30);$('up').classList.toggle('show',y>700);
- var cur='';secs.forEach(function(id){var e=$(id);if(e&&e.getBoundingClientRect().top<=140&&!e.classList.contains('hidden'))cur=id});
- document.querySelectorAll('#menu a').forEach(function(a){a.classList.toggle('act',a.getAttribute('href')==='#'+cur)});
+ var y=window.scrollY;$('nav').classList.toggle('sc',y>30||document.body.classList.contains('np'));$('up').classList.toggle('show',y>700);
 }
 $('up').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
 (function(){var u=encodeURIComponent(location.href.split('#')[0]);$('shFb').href='https://www.facebook.com/sharer/sharer.php?u='+u;$('shWa').href='https://wa.me/?text='+encodeURIComponent(SITE.name+' ')+u})();
@@ -553,6 +555,53 @@ function reveal(){
  }else{rv.forEach(function(el){el.classList.add('in')})}
 }
 build();
+/* ---- পেজ সিস্টেম: নিচে স্ক্রল না করে প্রতিটি অংশ আলাদা পেজে খোলে ---- */
+(function(){
+var PAGES={home:['home','statsWrap','hubsec'],about:['about','history','bnp','rules'],activities:['activities','matches'],committee:['committee'],notices:['notices','gallery'],join:['join','faq'],contact:['contact','donate']};
+var OF={};Object.keys(PAGES).forEach(function(p){PAGES[p].forEach(function(id){OF[id]=p})});
+OF.hubsec='home';
+var cur='home',anchor='';
+try{history.scrollRestoration='manual'}catch(e){}
+function mark(){
+ document.querySelectorAll('#menu a').forEach(function(a){var h=a.getAttribute('href')||'';a.classList.toggle('act',h.charAt(0)==='#'&&OF[h.slice(1)]===cur&&cur!=='home')});
+ document.querySelectorAll('#mbar a[data-s]').forEach(function(a){a.classList.toggle('on',OF[a.getAttribute('data-s')]===cur)});
+}
+window.applyPage=function(){
+ var first=null;
+ document.querySelectorAll('.pgfirst').forEach(function(e){e.classList.remove('pgfirst')});
+ Object.keys(PAGES).forEach(function(p){PAGES[p].forEach(function(id){var e=document.getElementById(id);if(!e)return;
+  var on=(p===cur);e.classList.toggle('pgoff',!on);
+  if(on&&!first&&!e.classList.contains('hidden')&&e.tagName==='SECTION'&&p!=='home')first=e})});
+ if(first)first.classList.add('pgfirst');
+ document.body.classList.toggle('np',cur!=='home');
+ mark();onScroll();
+};
+function apply(page,anc){
+ cur=page;anchor=anc||'';window.applyPage();
+ var h=document.documentElement;h.style.scrollBehavior='auto';
+ var t=anc&&document.getElementById(anc);
+ window.scrollTo(0,0);
+ if(t&&!t.classList.contains('pgfirst')&&OF[anc]===cur&&anc!==cur){var y=t.getBoundingClientRect().top+window.pageYOffset-80;window.scrollTo(0,Math.max(0,y))}
+ h.style.scrollBehavior='';
+ document.querySelectorAll('.pgin').forEach(function(e){e.classList.remove('pgin')});
+ PAGES[cur].forEach(function(id){var e=document.getElementById(id);if(e&&!e.classList.contains('hidden')){e.classList.add('pgin')}});
+ reveal();
+}
+function go(id,push){
+ var page=OF[id]||'home';
+ if(page===cur&&(!id||id===cur||id===PAGES[cur][0]||!OF[id])){window.scrollTo({top:0,behavior:'smooth'});return}
+ var run=function(){apply(page,id);if(push!==false)try{history.pushState({p:page,a:id},'','#'+id)}catch(e){}};
+ if(page===cur){apply(page,id);if(push!==false)try{history.pushState({p:page,a:id},'','#'+id)}catch(e){};return}
+ if(window.ptGo)window.ptGo(run);else run();
+}
+document.addEventListener('click',function(e){
+ var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ var id=(a.getAttribute('href')||'').slice(1);if(!id||!(id in OF)&&id!=='home'&&id!=='top')return;
+ e.preventDefault();$('menu').classList.remove('open');go(id==='top'?'home':id);
+},true);
+window.addEventListener('popstate',function(){var id=location.hash.slice(1);var page=OF[id]||'home';if(page!==cur||true){if(window.ptGo)window.ptGo(function(){apply(page,id)});else apply(page,id)}});
+var id0=location.hash.slice(1);if(OF[id0]&&OF[id0]!=='home'){cur=OF[id0];window.applyPage();var t=document.getElementById(id0);setTimeout(function(){apply(OF[id0],id0)},60)}else{window.applyPage()}
+})();
 /* সম্পাদনা প্যানেল (admin.html) থেকে সংরক্ষিত তথ্য থাকলে তা দিয়ে লেখা বদলায় */
 try{fetch('site-data.json?v='+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(d){
  if(!d||typeof d!=='object')return;

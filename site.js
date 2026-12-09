@@ -15,6 +15,8 @@ var st=document.createElement('style');st.textContent=css;document.head.appendCh
 if(!document.querySelector('link[rel=icon]')){var l=document.createElement('link');l.rel='icon';l.href='logo.svg';document.head.appendChild(l)}
 var o=document.createElement('div');o.id='pt';o.innerHTML='<img src="logo.svg" alt=""><b>কমল কলি স্পোর্টিং ক্লাব</b><i></i>';
 document.documentElement.appendChild(o);
+window.ptGo=function(fn){var im=o.querySelector('img');o.style.transition='opacity .22s ease,visibility .22s';im.style.animation='none';void im.offsetWidth;im.style.animation='';o.className='';
+ setTimeout(function(){try{fn()}catch(e){}setTimeout(function(){o.className='out';setTimeout(function(){o.style.transition=''},400)},420)},260)};
 var shown=Date.now();
 function hide(){var w=Math.max(0,700-(Date.now()-shown));setTimeout(function(){o.className='out'},w)}
 if(document.readyState==='complete')hide();else window.addEventListener('load',hide);
