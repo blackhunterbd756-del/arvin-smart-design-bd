@@ -58,14 +58,24 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
 <section id="login">
  <div class="card">
   <h1>প্রবেশ করুন</h1>
+  <p class="muted">ইউজারনেম ও পাসওয়ার্ড দিয়ে ঢুকুন।</p>
+  <label class="f">ইউজারনেম</label>
+  <input id="uName" autocomplete="username" autocapitalize="none" placeholder="যেমন: sagar">
+  <label class="f">পাসওয়ার্ড</label>
+  <input id="uPass" type="password" autocomplete="current-password">
+  <div class="row" style="margin-top:14px"><button class="btn p" id="uLogin" type="button">প্রবেশ</button></div>
+  <div id="uMsg"></div>
+  <p class="muted" style="margin-top:12px">প্রথমবার ইউজারনেম বানানো না থাকলে নিচের "টোকেন দিয়ে প্রবেশ" অংশ থেকে ঢুকে সেখানে অ্যাকাউন্ট বানাতে হবে।</p>
+ </div>
+ <details class="card" id="tokBox">
+  <summary style="cursor:pointer;font-weight:700;font-size:18px">টোকেন দিয়ে প্রবেশ (মালিকের জন্য)</summary>
   <p class="muted">এই প্যানেল দিয়ে সাইটের কমিটি, নোটিশ, যোগাযোগ ও পরিচিতি বদলাতে পারবেন। প্রবেশ করতে GitHub-এর একটি <b>টোকেন</b> (গোপন চাবি) লাগে। এটা শুধু একবার বানাতে হয়।</p>
   <label class="f">GitHub টোকেন</label>
   <input id="tok" type="password" autocomplete="off" placeholder="github_pat_...">
   <label class="row" style="margin-top:10px;gap:8px"><input type="checkbox" id="remember"> <span>এই ডিভাইসে মনে রাখুন (শুধু নিজের ফোন/কম্পিউটারে)</span></label>
   <div class="row" style="margin-top:14px"><button class="btn p" id="loginBtn">প্রবেশ</button></div>
   <div id="loginMsg"></div>
- </div>
- <div class="card">
+  <div style="margin-top:14px"></div>
   <h2>টোকেন কীভাবে বানাবেন</h2>
   <ol>
    <li>এই লিংকে যান (GitHub-এ লগইন থাকতে হবে): <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
@@ -75,7 +85,7 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
    <li>নিচে <b>Generate token</b> চাপুন। যে টোকেন দেখাবে (<code>github_pat_</code> দিয়ে শুরু) সেটা কপি করে ওপরের ঘরে দিন।</li>
   </ol>
   <p class="muted"><b>সতর্কতা:</b> টোকেন যার কাছে থাকবে সে সাইট বদলাতে পারবে। তাই কাউকে দেবেন না, আর অন্যের কম্পিউটারে "মনে রাখুন" চাপবেন না।</p>
- </div>
+ </details>
 </section>
 
 <!-- এডিটর -->
@@ -129,6 +139,19 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
   <b>৪) এই প্যানেলে ঢুকবেন:</b> সদস্য একই প্যানেল-লিংক খুলে নিজের টোকেন দিয়ে ঢুকলেই কাজ করতে পারবেন।<br>
   <b>সতর্কতা:</b> টোকেন একজনের ব্যক্তিগত চাবি। এটা অন্য কাউকে দেবেন না, চ্যাটে পাঠাবেন না। সদস্য সরলে Settings → Collaborators থেকে তাঁকে সরিয়ে দিন, তাহলে তাঁর আর প্রবেশাধিকার থাকবে না। প্রতিটি সংরক্ষণে GitHub-এ লেখা থাকে কে বদলিয়েছে।
  </div></details>
+
+ <div class="card" id="acctCard">
+  <h2>ইউজারনেম ও পাসওয়ার্ড (প্রবেশের অ্যাকাউন্ট)</h2>
+  <p class="muted">এখানে ইউজারনেম-পাসওয়ার্ড বানালে সেটা দিয়েই প্যানেলে ঢোকা যাবে, টোকেন আর লাগবে না। কমিটির সদস্যদেরও আলাদা ইউজারনেম বানিয়ে দিতে পারেন, তাঁদের GitHub অ্যাকাউন্ট লাগবে না। পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে, যত বড় ও কঠিন হবে তত নিরাপদ।</p>
+  <div id="acctList"></div>
+  <div class="grid2">
+   <div><label class="f">নতুন ইউজারনেম (ইংরেজি অক্ষর/সংখ্যা)</label><input id="aUser" autocapitalize="none" placeholder="যেমন: sagar"></div>
+   <div><label class="f">পাসওয়ার্ড</label><input id="aPass" type="text" autocomplete="off" placeholder="কমপক্ষে ৮ অক্ষর"></div>
+  </div>
+  <button class="btn" id="aAdd" type="button" style="margin-top:10px">অ্যাকাউন্ট বানান</button>
+  <div id="aMsg" style="margin-top:8px"></div>
+  <p class="muted" style="margin-top:10px">সবাই একই সাইটের তথ্য বদলায়। কাউকে আর ঢুকতে না দিতে চাইলে তাঁর অ্যাকাউন্ট মুছে দিন। পাসওয়ার্ড বদলাতে অ্যাকাউন্টটি মুছে নতুন করে বানান। নতুন অ্যাকাউন্ট চালু হতে এক-দুই মিনিট লাগে।</p>
+ </div>
 
  <div class="card" id="impCard">
   <h2>কমিটির বার্তা থেকে যোগ করুন</h2>
@@ -235,10 +258,52 @@ function gh(url,opt){opt=opt||{};opt.cache='no-store';opt.headers={'Authorizatio
 function mark(){dirty=true;$('saveHint').textContent='সংরক্ষণ করা হয়নি। নিচের বোতাম চাপুন।'}
 window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
 
+
+/* ---- ইউজারনেম/পাসওয়ার্ড (টোকেন এনক্রিপ্ট করে রাখা) ---- */
+var VAULT='admin-vault.json',ITER=250000;
+function u8(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function b8(buf){var a=new Uint8Array(buf),s='';for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
+function derive(user,pass,salt){var enc=new TextEncoder();return crypto.subtle.importKey('raw',enc.encode(user.toLowerCase()+'\u0000'+pass),'PBKDF2',false,['deriveKey']).then(function(k){return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:ITER,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])})}
+function seal(user,pass,tok){var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ return derive(user,pass,salt).then(function(k){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(tok))}).then(function(ct){return {u:user.toLowerCase(),s:b8(salt),i:b8(iv),c:b8(ct)}})}
+function unseal(e,pass){return derive(e.u,pass,u8(e.s)).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:u8(e.i)},k,u8(e.c))}).then(function(pt){return new TextDecoder().decode(pt)})}
+function uLogin(){
+ var m=$('uMsg'),u=$('uName').value.trim().toLowerCase(),p=$('uPass').value;
+ if(!u||!p){msg(m,'err','ইউজারনেম ও পাসওয়ার্ড লিখুন।');return}
+ if(!window.crypto||!crypto.subtle){msg(m,'err','এই ব্রাউজারে এই পদ্ধতি চলে না। টোকেন দিয়ে ঢুকুন।');return}
+ $('uLogin').disabled=true;msg(m,'info','যাচাই করা হচ্ছে…');
+ fetch(VAULT+'?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('এখনো কোনো অ্যাকাউন্ট বানানো হয়নি। মালিক প্রথমবার টোকেন দিয়ে ঢুকে অ্যাকাউন্ট বানাবেন।');return r.json()}).then(function(v){
+  var e=((v&&v.accounts)||[]).filter(function(x){return x.u===u})[0];
+  if(!e)throw new Error('ইউজারনেম বা পাসওয়ার্ড ভুল।');
+  return unseal(e,p).catch(function(){throw new Error('ইউজারনেম বা পাসওয়ার্ড ভুল।')});
+ }).then(function(tok){doLogin(tok,true)}).catch(function(e){msg(m,'err',e.message||'সমস্যা হয়েছে।')}).then(function(){$('uLogin').disabled=false});
+}
+$('uLogin').onclick=uLogin;
+$('uPass').addEventListener('keydown',function(e){if(e.key==='Enter')uLogin()});
+function getVault(){return gh(BASE+VAULT+'?ref='+BR+'&t='+Date.now()).then(function(r){if(r.status===404)return {sha:'',v:{v:1,accounts:[]}};if(!r.ok)throw new Error('অ্যাকাউন্টের তালিকা পড়া যায়নি (কোড '+r.status+')।');return r.json().then(function(j){var v;try{v=JSON.parse(b64d(j.content))}catch(e){v={v:1,accounts:[]}}if(!v.accounts)v.accounts=[];return {sha:j.sha,v:v}})})}
+function putVault(o,note){var body={message:note,content:b64e(JSON.stringify(o.v,null,1)),branch:BR};if(o.sha)body.sha=o.sha;return gh(BASE+VAULT,{method:'PUT',body:JSON.stringify(body)}).then(function(r){if(r.status===409||r.status===422)throw new Error('অন্য কেউ একই সময়ে বদলেছে। আবার চেষ্টা করুন।');if(!r.ok)throw new Error('সংরক্ষণ হয়নি (কোড '+r.status+')।')})}
+function drawAcct(list){var h=$('acctList');h.innerHTML='';
+ if(!list.length){h.appendChild(el('p',{cls:'muted',text:'এখনো কোনো অ্যাকাউন্ট নেই।'}));return}
+ list.forEach(function(x){var rm=el('button',{cls:'btn s d',type:'button',text:'মুছুন'});
+  rm.onclick=function(){if(!confirm('"'+x.u+'" অ্যাকাউন্ট মুছবেন?'))return;getVault().then(function(o){o.v.accounts=o.v.accounts.filter(function(y){return y.u!==x.u});return putVault(o,'Remove admin account').then(function(){drawAcct(o.v.accounts);msg($('aMsg'),'ok','অ্যাকাউন্ট মুছে গেছে।')})}).catch(function(e){msg($('aMsg'),'err',e.message)})};
+  h.appendChild(el('div',{cls:'item'},[el('div',{cls:'row',style:'justify-content:space-between;align-items:center'},[el('b',{text:x.u}),rm])]))})}
+function loadAcct(){getVault().then(function(o){drawAcct(o.v.accounts)}).catch(function(){})}
+$('aAdd').onclick=function(){
+ var m=$('aMsg'),u=$('aUser').value.trim().toLowerCase(),p=$('aPass').value;
+ if(!/^[a-z0-9_.-]{3,20}$/.test(u)){msg(m,'err','ইউজারনেম ৩–২০ অক্ষরের, শুধু ইংরেজি অক্ষর, সংখ্যা, _ . - দিয়ে হবে।');return}
+ if(p.length<8){msg(m,'err','পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।');return}
+ if(!window.crypto||!crypto.subtle){msg(m,'err','এই ব্রাউজারে এই কাজ চলে না।');return}
+ $('aAdd').disabled=true;msg(m,'info','বানানো হচ্ছে…');
+ Promise.all([getVault(),seal(u,p,token)]).then(function(r){var o=r[0];
+  if(o.v.accounts.some(function(y){return y.u===u}))throw new Error('এই ইউজারনেম আগেই আছে। অন্য নাম দিন বা আগেরটা মুছুন।');
+  o.v.accounts.push(r[1]);return putVault(o,'Add admin account').then(function(){drawAcct(o.v.accounts);$('aUser').value='';$('aPass').value='';msg(m,'ok','অ্যাকাউন্ট তৈরি হয়েছে। এক-দুই মিনিট পর এই ইউজারনেম-পাসওয়ার্ড দিয়ে ঢোকা যাবে।')})
+ }).catch(function(e){msg(m,'err',e.message||'সমস্যা হয়েছে।')}).then(function(){$('aAdd').disabled=false});
+};
+
 /* ---- লগইন ---- */
 function showEditor(){$('login').classList.add('hidden');$('editor').classList.remove('hidden');$('logout').classList.remove('hidden')}
-function doLogin(){
- token=$('tok').value.trim();var m=$('loginMsg');
+function doLogin(tk,viaPass){
+ token=(typeof tk==='string'?tk:$('tok').value).trim();var m=viaPass?$('uMsg'):$('loginMsg');
  if(!token){msg(m,'err','টোকেন লিখুন।');return}
  $('loginBtn').disabled=true;msg(m,'info','যাচাই করা হচ্ছে…');
  gh('https://api.github.com/repos/'+OWNER+'/'+REPO).then(function(r){
@@ -248,11 +313,11 @@ function doLogin(){
   return r.json();
  }).then(function(j){
   if(!j.permissions||!j.permissions.push)throw new Error('টোকেনে লেখার অনুমতি নেই। Contents → Read and write দিয়ে নতুন টোকেন বানান।');
-  try{if($('remember').checked)localStorage.setItem('kk_token',token);else localStorage.removeItem('kk_token')}catch(e){}
+  try{if(!viaPass){if($('remember').checked)localStorage.setItem('kk_token',token);else localStorage.removeItem('kk_token')}}catch(e){}
   return loadFile();
- }).then(function(){showEditor();msg($('loginMsg'),'','')}).catch(function(e){token='';msg(m,'err',e.message||'সমস্যা হয়েছে।')}).then(function(){$('loginBtn').disabled=false});
+ }).then(function(){showEditor();msg($('loginMsg'),'','');msg($('uMsg'),'','');loadAcct()}).catch(function(e){token='';msg(m,'err',e.message||'সমস্যা হয়েছে।')}).then(function(){$('loginBtn').disabled=false});
 }
-$('loginBtn').onclick=doLogin;
+$('loginBtn').onclick=function(){doLogin()};
 $('tok').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin()});
 $('logout').onclick=function(e){e.preventDefault();if(dirty&&!confirm('সংরক্ষণ না করা বদল হারাবে। বের হবেন?'))return;try{localStorage.removeItem('kk_token')}catch(x){}dirty=false;location.reload()};
 
