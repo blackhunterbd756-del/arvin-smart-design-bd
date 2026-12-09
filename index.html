@@ -152,13 +152,20 @@ body.np #backrow{display:block}
 @keyframes pgIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 body.np section.pgfirst{padding-top:140px}
 @media(max-width:700px){body.np section.pgfirst{padding-top:128px}}
-.vis{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:30px}
-.vis figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .25s,box-shadow .25s}
-.vis figure:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(10,30,80,.12)}
-.vis img{display:block;width:100%;height:auto;aspect-ratio:400/260;object-fit:cover}
-.vis figcaption{padding:12px 16px 16px}
-.vis b{display:block;color:var(--navy);font-size:18px}
-.vis span{color:var(--muted);font-size:15px}
+.vibe{position:relative;border-radius:26px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;color:#fff;background:linear-gradient(135deg,#0b2a6f,#071a45) center/cover no-repeat;box-shadow:0 26px 60px rgba(10,30,80,.25)}
+.vibe:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,26,69,.1) 0%,rgba(7,26,69,.55) 55%,rgba(5,15,46,.92) 100%)}
+.vibe-in{position:relative;padding:30px 28px;max-width:680px}
+.vibe small{display:inline-block;background:rgba(245,184,61,.95);color:#3b2400;font-weight:700;border-radius:999px;padding:3px 14px;font-size:14px}
+.vibe h2{margin:12px 0 8px;font-size:34px;line-height:1.3}
+.vibe p{margin:0 0 16px;color:#d5e1fb;font-size:18px}
+.vibe .btn{margin-right:8px}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+.val{position:relative;overflow:hidden;border-radius:20px;padding:22px;color:#fff;box-shadow:0 14px 34px rgba(10,30,80,.16)}
+.val:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.14)}
+.val svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.val h3{margin:10px 0 4px;font-size:21px}.val p{margin:0;opacity:.92;font-size:16px}
+.v0{background:linear-gradient(135deg,#1d4ed8,#3b82f6)}.v1{background:linear-gradient(135deg,#0f766e,#14b8a6)}.v2{background:linear-gradient(135deg,#be185d,#f472b6)}
+@media(max-width:700px){.vibe{min-height:300px;border-radius:20px}.vibe h2{font-size:26px}.vibe p{font-size:16px}.vibe-in{padding:22px 18px}}
 .match{display:flex;flex-direction:column;gap:8px}
 .mtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .badge{display:inline-block;padding:2px 12px;border-radius:99px;font-size:13px;font-weight:700}
@@ -300,14 +307,9 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
  <div class="hub" id="hub"></div>
 </div></section>
 
-<section class="s" id="visual"><div class="wrap">
- <div class="rv" style="text-align:center"><div class="eyebrow" style="justify-content:center">ছবিতে</div><h2 class="t">আমাদের পথচলা ছবিতে</h2></div>
- <div class="vis">
-  <figure class="rv"><img src="images/art-football.svg" alt="ফুটবল" loading="lazy"><figcaption><b>ফুটবল</b><span>মাঠে দলগত লড়াই ও শৃঙ্খলা</span></figcaption></figure>
-  <figure class="rv"><img src="images/art-cricket.svg" alt="ক্রিকেট" loading="lazy"><figcaption><b>ক্রিকেট</b><span>নিয়মিত অনুশীলন ও টুর্নামেন্ট</span></figcaption></figure>
-  <figure class="rv"><img src="images/art-democracy.svg" alt="গণতন্ত্র" loading="lazy"><figcaption><b>গণতন্ত্র ও ভোটাধিকার</b><span>গণতান্ত্রিক মূল্যবোধ ও সচেতন নাগরিকত্ব</span></figcaption></figure>
-  <figure class="rv"><img src="images/art-youth.svg" alt="তারুণ্য" loading="lazy"><figcaption><b>তারুণ্য ও সমাজসেবা</b><span>ঐক্যবদ্ধ তরুণরা মানুষের পাশে</span></figcaption></figure>
- </div>
+<section class="s" id="vibe"><div class="wrap">
+ <div class="vibe rv" id="vibeBox"><div class="vibe-in"><small>কমল কলি স্পোর্টিং ক্লাব</small><h2>একসঙ্গে খেলি, একসঙ্গে গড়ি</h2><p>খেলার মাঠ থেকে সমাজ পর্যন্ত, সুস্থ ও ঐক্যবদ্ধ তরুণদের পথচলা।</p><a class="btn" href="membership.html" style="background:#f5b83d;color:#3b2400">সদস্য হোন</a><a class="btn" href="#history" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4)">আমাদের গল্প</a></div></div>
+ <div class="vals" id="valsBox"></div>
 </div></section>
 
 <section class="s" id="about"><div class="wrap two">
@@ -526,6 +528,9 @@ if(ms.length){
  }).join('');
  $('matches').classList.remove('hidden');$('navMatches').classList.remove('hidden');
 }
+var vg=(SITE.gallery||[]).map(safeUrl).filter(Boolean);
+$('vibeBox').style.backgroundImage=vg.length?"url('"+vg[0]+"')":'';
+$('valsBox').innerHTML=[['sport','খেলাধুলা','শরীর ও মন সুস্থ রাখতে নিয়মিত খেলা, টুর্নামেন্ট ও প্রতিযোগিতা।','v0'],['users','ঐক্য','জাতি-পেশা ভুলে সব তরুণ এক দল, এক পরিবার।','v1'],['care','সেবা','রক্তদান, সহায়তা ও মানবিক কাজে মানুষের পাশে।','v2']].map(function(v){return '<div class="val '+v[3]+' rv">'+ico(v[0])+'<h3>'+v[1]+'</h3><p>'+v[2]+'</p></div>'}).join('');
 var gl=(SITE.gallery||[]).map(safeUrl).filter(Boolean);
 if(gl.length){$('gallery').classList.remove('hidden');$('galGrid').innerHTML=gl.map(function(u){return '<a href="'+esc(u)+'" target="_blank" rel="noopener"><img src="'+esc(u)+'" alt="গ্যালারির ছবি" loading="lazy"></a>'}).join('')}
 $('steps').innerHTML=SITE.joinSteps.map(function(s,i){return '<div class="step"><b>'+bn(i+1)+'</b><div>'+esc(s)+'</div></div>'}).join('');
@@ -579,7 +584,7 @@ function reveal(){
 build();
 /* ---- পেজ সিস্টেম: নিচে স্ক্রল না করে প্রতিটি অংশ আলাদা পেজে খোলে ---- */
 (function(){
-var PAGES={home:['home','statsWrap','hubsec','visual'],about:['about','rules'],history:['history','bnp'],activities:['activities','matches'],committee:['committee'],notices:['notices','gallery'],join:['join','faq'],contact:['contact','donate']};
+var PAGES={home:['home','statsWrap','hubsec','vibe'],about:['about','rules'],history:['history','bnp'],activities:['activities','matches'],committee:['committee'],notices:['notices','gallery'],join:['join','faq'],contact:['contact','donate']};
 var OF={};Object.keys(PAGES).forEach(function(p){PAGES[p].forEach(function(id){OF[id]=p})});
 OF.hubsec='home';
 var cur='home',anchor='';

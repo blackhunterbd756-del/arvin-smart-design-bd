@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4ff"/><stop offset="1" stop-color="#d9f0ff"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fae5d"/><stop offset="1" stop-color="#16803f"/></linearGradient></defs>
-<rect width="400" height="260" fill="url(#s)"/><circle cx="330" cy="50" r="26" fill="#ffe28a"/>
-<path d="M0 150Q100 120 200 140T400 130V260H0Z" fill="url(#g)"/>
-<g fill="none" stroke="#fff" stroke-width="3" opacity=".8"><path d="M30 235h340M200 160v75"/><ellipse cx="200" cy="198" rx="60" ry="22"/></g>
-<g stroke="#fff" stroke-width="5" fill="none"><path d="M270 150v-55h80v55"/></g><path d="M270 95h80M280 95l-8 55M300 95l-4 55M320 95v55M340 95l4 55" stroke="#fff" stroke-width="1.5" opacity=".7"/>
-<g transform="translate(120 140)"><circle cx="0" cy="38" r="42" fill="#fff" stroke="#10213f" stroke-width="4"/><path d="M0 12l20 14-8 24h-24l-8-24z" fill="#10213f"/><path d="M0 12V-4M20 26l18-7M12 50l12 18M-12 50l-12 18M-20 26l-18-7" stroke="#10213f" stroke-width="4" stroke-linecap="round"/></g>
-<ellipse cx="120" cy="222" rx="38" ry="7" fill="#0b5a2c" opacity=".4"/></svg>

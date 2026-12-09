@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><defs><linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5defc"/><stop offset="1" stop-color="#fde7f0"/></linearGradient></defs>
-<rect width="400" height="260" fill="url(#s)"/><rect y="215" width="400" height="45" fill="#d7cdf5"/>
-<g stroke="#10213f" stroke-width="3" stroke-linecap="round">
-<g transform="translate(70 0)"><circle cx="0" cy="110" r="20" fill="#f2c9a0"/><path d="M-26 215v-70q0-22 26-22t26 22v70z" fill="#2563eb"/><path d="M-26 150l-18-34M26 150l18-34" fill="none"/></g>
-<g transform="translate(150 0)"><circle cx="0" cy="96" r="22" fill="#e7b88c"/><path d="M-28 215v-82q0-24 28-24t28 24v82z" fill="#f59e0b"/><path d="M-28 140l-20-38M28 140l20-38" fill="none"/></g>
-<g transform="translate(240 0)"><circle cx="0" cy="104" r="21" fill="#f2c9a0"/><path d="M-27 215v-76q0-23 27-23t27 23v76z" fill="#ec4899"/><path d="M-27 146l-19-36M27 146l19-36" fill="none"/></g>
-<g transform="translate(322 0)"><circle cx="0" cy="112" r="19" fill="#e7b88c"/><path d="M-25 215v-68q0-21 25-21t25 21v68z" fill="#059669"/><path d="M-25 152l-17-32M25 152l17-32" fill="none"/></g></g>
-<path d="M200 58c-12-14-34 2-20 20l20 18 20-18c14-18-8-34-20-20z" fill="#e11d48"/></svg>
