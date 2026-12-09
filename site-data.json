@@ -42,6 +42,46 @@
       "role": "অর্থ সম্পাদক",
       "name": "মোহাম্মদ ফরহাদ",
       "photo": "images/committee-1796728620392.jpg"
+    },
+    {
+      "role": "যুগ্ন সাধারণ সম্পাদক",
+      "name": "মোঃ সাজ্জাদ",
+      "photo": "images/committee-1796794777951.jpg"
+    },
+    {
+      "role": "সহ- সংগঠনিক সম্পাদক",
+      "name": "মোঃ রিদয়",
+      "photo": "images/committee-1796796253115.jpg"
+    },
+    {
+      "role": "দপ্তর সম্পাদক",
+      "name": "মোঃ সাকিবুল ইসলাম",
+      "photo": "images/committee-1796798601108.jpg"
+    },
+    {
+      "role": "সহ- দপ্তর সম্পাদক",
+      "name": "মোঃ রাসেল",
+      "photo": ""
+    },
+    {
+      "role": "প্রচার সম্পাদক",
+      "name": "মোঃ রাকিব",
+      "photo": "images/committee-1796798335932.jpg"
+    },
+    {
+      "role": "ক্রীড়া সম্পাদক",
+      "name": "মোঃ রিয়ান",
+      "photo": "images/committee-1796796264229.jpg"
+    },
+    {
+      "role": "সাহিত্য সংস্কৃতি বিষয়ক সম্পাদক",
+      "name": "মোঃ রিদয়",
+      "photo": "images/committee-1796796269809.jpg"
+    },
+    {
+      "role": "সমাজকল‍্যাণ সম্পাদক",
+      "name": "মোঃ নাছির",
+      "photo": ""
     }
   ],
   "notices": [
@@ -56,7 +96,9 @@
     "phone": "01887682696",
     "whatsapp": "01887682696",
     "email": "sksagorvaibd907@gmail.com",
-    "facebook": "https://www.facebook.com/share/19ozjRMiRL/"
+    "facebook": "https://www.facebook.com/share/19ozjRMiRL/",
+    "youtube": "",
+    "instagram": ""
   },
   "stats": [
     {
@@ -131,5 +173,13 @@
       "title": "নতুন নেতৃত্ব ও নির্বাচনী জয়",
       "text": "৯ জানুয়ারি ২০২৬ তারেক রহমান দলের চেয়ারম্যান হন। ২০২৬ সালের সংসদ নির্বাচনে বিএনপি ২০৯টি আসনে জয়ী হয় এবং তিনি ১৭ ফেব্রুয়ারি প্রধানমন্ত্রী হিসেবে দায়িত্ব নেন।"
     }
-  ]
+  ],
+  "rules": [],
+  "donate": {
+    "note": "",
+    "bkash": "",
+    "nagad": "",
+    "rocket": "",
+    "bank": ""
+  }
 }
