@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<script src="site.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>কার্যক্রম | কমল কলি স্পোর্টিং ক্লাব</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071a45;--blue:#2563eb;--gold:#f5b83d;--ink:#142036;--muted:#5a6a82;--line:#dbe4f2}
+*{box-sizing:border-box}
+body{margin:0;background:#eef3fb;color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,Arial,sans-serif;font-size:17px;line-height:1.7}
+.top{background:linear-gradient(135deg,#071a45,#0b2a6f);color:#fff}
+.top-in{max-width:720px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.top a{color:#cfe0ff;text-decoration:none}
+.top .logo{width:40px;height:40px;flex:0 0 auto}
+.top b{flex:1}
+.hero{max-width:720px;margin:auto;padding:30px 18px 6px}
+.hero .ic{width:68px;height:68px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:34px;margin-bottom:12px}
+.hero h1{margin:0 0 6px;font-size:28px;color:var(--navy);line-height:1.3}
+.hero p{margin:0;color:var(--muted)}
+.card{max-width:720px;margin:18px auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(10,30,80,.06)}
+.card h2{margin:0 0 12px;font-size:20px;color:var(--navy)}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:16px}
+input,select,textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #c8d4e8;border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{flex:1;min-width:150px;text-align:center;text-decoration:none;font:inherit;font-weight:700;padding:14px;border-radius:14px;border:0;cursor:pointer}
+.wa{background:#22b455;color:#fff}.sms{background:#eef3ff;color:var(--navy)}.gold{background:var(--gold);color:#3b2400}
+.err{color:#c0262d;margin:10px 0 0;font-weight:600;min-height:1em}
+.note{color:var(--muted);font-size:15px;margin:12px 0 0}
+.others{max-width:720px;margin:6px auto 40px;padding:0 18px}
+.others a{display:inline-block;margin:4px 6px 4px 0;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy);text-decoration:none;font-weight:600;font-size:15px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in"><a href="index.html#activities">← ফিরে যান</a><b></b><div class="logo"></div></div></div>
+<div class="hero"><div class="ic" id="ic"></div><h1 id="h"></h1><p id="d"></p></div>
+
+<div class="card">
+ <h2 id="fh"></h2>
+ <form id="f" novalidate></form>
+ <p class="err" id="err"></p>
+ <div class="row">
+  <button class="btn wa" id="bWa" type="button">WhatsApp-এ পাঠান</button>
+  <button class="btn sms" id="bSms" type="button">SMS পাঠান</button>
+ </div>
+ <p class="note" id="note">বাটনে চাপলে আপনার তথ্য দিয়ে একটি বার্তা তৈরি হবে, সেটা ক্লাবের নম্বরে পাঠিয়ে দিন। তথ্য এই সাইটে জমা হয় না।</p>
+</div>
+
+<div class="card hidden" id="extra"><h2>ছাপানো ফরম</h2><p style="margin:0 0 12px;color:var(--muted)">পূর্ণ সদস্য হতে চাইলে ভর্তি ফরম প্রিন্ট করে পূরণ করুন।</p><a class="btn gold" style="display:block" href="membership.html">সদস্য ভর্তি ফরম খুলুন</a></div>
+
+<div class="others" id="others"></div>
+
+<script>
+(function(){
+var T={
+ blood:{c:'#059669',e:'🩸',h:'রক্তদাতা নিবন্ধন',d:'জরুরি রক্তের প্রয়োজনে আপনার সঙ্গে যোগাযোগ করা হবে।',fh:'রক্তদাতা হিসেবে নাম লিখুন',
+  f:[['name','আপনার নাম','text',1],['group','রক্তের গ্রুপ','select:A+,A-,B+,B-,O+,O-,AB+,AB-',1],['phone','মোবাইল নম্বর','tel',1],['area','এলাকা','text',0],['last','শেষ কবে রক্ত দিয়েছেন (ঐচ্ছিক)','text',0]],
+  m:'রক্তদাতা নিবন্ধন'},
+ need:{c:'#dc2626',e:'🆘',h:'জরুরি রক্ত দরকার',d:'রক্তের প্রয়োজন জানান, ক্লাব দাতাদের সঙ্গে যোগাযোগ করিয়ে দেবে।',fh:'রক্তের অনুরোধ',
+  f:[['name','রোগীর নাম','text',1],['group','রক্তের গ্রুপ','select:A+,A-,B+,B-,O+,O-,AB+,AB-',1],['phone','যোগাযোগের মোবাইল','tel',1],['place','হাসপাতাল ও এলাকা','text',1],['when','কখন লাগবে','text',0]],
+  m:'জরুরি রক্ত দরকার'},
+ match:{c:'#2563eb',e:'🏆',h:'ম্যাচ ও টুর্নামেন্টের প্রস্তাব',d:'আপনার দল নিয়ে আমাদের সঙ্গে খেলতে চান? প্রস্তাব পাঠান।',fh:'ম্যাচের প্রস্তাব',
+  f:[['club','আপনার ক্লাব / দলের নাম','text',1],['name','যোগাযোগকারীর নাম','text',1],['phone','মোবাইল নম্বর','tel',1],['game','খেলা','select:ক্রিকেট,ফুটবল,অন্যান্য',1],['date','প্রস্তাবিত তারিখ','date',0],['venue','মাঠ / স্থান','text',0]],
+  m:'ম্যাচের প্রস্তাব'},
+ join:{c:'#f59e0b',e:'🏏',h:'খেলোয়াড় হিসেবে যোগ দিন',d:'নিয়মিত অনুশীলনে অংশ নিতে আপনার তথ্য দিন।',fh:'খেলোয়াড় আবেদন',x:1,
+  f:[['name','আপনার নাম','text',1],['age','বয়স','number',1],['phone','মোবাইল নম্বর','tel',1],['game','খেলা','select:ক্রিকেট,ফুটবল,অন্যান্য',1],['pos','পজিশন (ঐচ্ছিক)','text',0],['area','এলাকা','text',0]],
+  m:'খেলোয়াড় আবেদন'},
+ discuss:{c:'#ef4444',e:'🎓',h:'আলোচনা ও সচেতনতা সভা',d:'সভায় অংশ নিন বা কোনো বিষয়ে আলোচনার অনুরোধ জানান।',fh:'অংশগ্রহণ / মতামত',
+  f:[['name','আপনার নাম','text',1],['phone','মোবাইল নম্বর','tel',1],['topic','আলোচনার বিষয় / মতামত','textarea',1]],
+  m:'আলোচনা সভা'},
+ care:{c:'#7c3aed',e:'🤝',h:'সমাজকল্যাণ',d:'সহায়তা চান বা কোনো অসহায় মানুষের কথা জানান, অথবা সাহায্য করতে এগিয়ে আসুন।',fh:'সহায়তার আবেদন / প্রস্তাব',
+  f:[['name','আপনার নাম','text',1],['phone','মোবাইল নম্বর','tel',1],['kind','ধরন','select:সহায়তা চাই,সাহায্য করতে চাই,অন্য কারও কথা জানাতে চাই',1],['detail','বিস্তারিত','textarea',1]],
+  m:'সমাজকল্যাণ'}
+};
+var q=new URLSearchParams(location.search).get('t');if(!T[q])q='join';var t=T[q];
+function $(i){return document.getElementById(i)}
+document.title=t.h+' | কমল কলি স্পোর্টিং ক্লাব';
+$('ic').style.background=t.c;$('ic').textContent=t.e;$('h').textContent=t.h;$('d').textContent=t.d;$('fh').textContent=t.fh;
+if(t.x)$('extra').classList.remove('hidden');
+$('f').innerHTML=t.f.map(function(r){var id='f_'+r[0],lab='<label for="'+id+'">'+r[1]+(r[3]?' *':'')+'</label>';
+ if(r[2].indexOf('select:')===0)return lab+'<select id="'+id+'"><option value="">বাছাই করুন</option>'+r[2].slice(7).split(',').map(function(o){return '<option>'+o+'</option>'}).join('')+'</select>';
+ if(r[2]==='textarea')return lab+'<textarea id="'+id+'" rows="4"></textarea>';
+ return lab+'<input id="'+id+'" type="'+r[2]+'"'+(r[2]==='tel'?' inputmode="tel"':'')+'>'}).join('');
+$('f').onsubmit=function(e){e.preventDefault()};
+var phone='',club='কমল কলি স্পোর্টিং ক্লাব';
+function dg(s){return String(s||'').replace(/[^\d]/g,'')}
+fetch('site-data.json?v='+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(d){
+ if(!d||!d.contact)return;var c=d.contact,w=dg(c.whatsapp);if(!/^01\d{9}$/.test(w)&&!/^8801\d{9}$/.test(w))w=dg(c.phone);phone=w;
+}).catch(function(){});
+function msg(){
+ var out=[];for(var i=0;i<t.f.length;i++){var r=t.f[i],v=($('f_'+r[0]).value||'').trim();
+  if(r[3]&&!v){$('err').textContent='"'+r[1]+'" ঘরটি পূরণ করুন।';$('f_'+r[0]).focus();return null}
+  if(r[2]==='tel'&&v&&!/^(\+?88)?01\d{9}$/.test(dg(v).length===11?dg(v):v.replace(/[^\d+]/g,''))){$('err').textContent='মোবাইল নম্বর ১১ ডিজিটের হতে হবে (যেমন 01XXXXXXXXX)।';$('f_'+r[0]).focus();return null}
+  if(v)out.push(r[1].replace(' (ঐচ্ছিক)','')+': '+v)}
+ $('err').textContent='';
+ return club+' - '+t.m+'\n'+out.join('\n')}
+function num(){var p=phone;if(/^01\d{9}$/.test(p))p='88'+p;return p}
+$('bWa').onclick=function(){var m=msg();if(!m)return;var p=num();if(!p){$('err').textContent='ক্লাবের নম্বর এখনো যোগ করা হয়নি।';return}
+ location.href='https://wa.me/'+p+'?text='+encodeURIComponent(m)};
+$('bSms').onclick=function(){var m=msg();if(!m)return;var p=phone;if(!p){$('err').textContent='ক্লাবের নম্বর এখনো যোগ করা হয়নি।';return}
+ location.href='sms:'+p+'?body='+encodeURIComponent(m)};
+var names={blood:'রক্তদাতা নিবন্ধন',need:'রক্ত দরকার',match:'ম্যাচের প্রস্তাব',join:'খেলোয়াড় আবেদন',discuss:'আলোচনা সভা',care:'সমাজকল্যাণ'};
+$('others').innerHTML='<div style="color:var(--muted);margin-bottom:6px">অন্য সেবা:</div>'+Object.keys(names).filter(function(k){return k!==q}).map(function(k){return '<a href="activity.html?t='+k+'">'+names[k]+'</a>'}).join('');
+})();
+</script>
+</body>
+</html>
