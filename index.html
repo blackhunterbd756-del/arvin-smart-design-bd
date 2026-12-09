@@ -239,6 +239,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
   <a href="#history" id="navHist" class="hidden">ইতিহাস</a>
   <a href="#bnp" id="navBnp" class="hidden">বিএনপি</a>
   <a href="#activities">কার্যক্রম</a>
+  <a href="tournament.html">টুর্নামেন্ট</a>
   <a href="#matches" id="navMatches" class="hidden">ম্যাচ</a>
   <a href="#committee">কমিটি</a>
   <a href="#notices">নোটিশ</a>
@@ -362,9 +363,8 @@ var SITE={
  stats:[],
  /* আইকন: edu, sport, care, blood, leaf, star, users */
  activities:[
-  {i:'sport',t:'ক্রিকেট ও ফুটবল টুর্নামেন্ট',d:'এলাকাভিত্তিক টুর্নামেন্ট, ফিক্সচার ও পুরস্কার বিতরণের আয়োজন।'},
+  {i:'sport',t:'টুর্নামেন্ট',d:'কার সঙ্গে কার খেলা, পয়েন্ট টেবিল ও ফলাফল সব দল ওয়েবসাইটেই দেখতে পারবে।'},
   {i:'users',t:'নিয়মিত অনুশীলন',d:'খেলোয়াড়দের নিয়মিত প্র্যাকটিস ও দল গঠন।'},
-  {i:'star',t:'প্রীতি ম্যাচ',d:'অন্য ক্লাব ও দলের সঙ্গে সৌহার্দ্যপূর্ণ প্রতিযোগিতা।'},
   {i:'edu',t:'আলোচনা ও সচেতনতা সভা',d:'গণতান্ত্রিক মূল্যবোধ ও সচেতন নাগরিকত্ব নিয়ে তরুণদের সঙ্গে আলোচনা।'},
   {i:'blood',t:'রক্তদান',d:'জরুরি রক্তের প্রয়োজনে স্বেচ্ছাসেবী রক্তদাতাদের সংযোগ।'},
   {i:'care',t:'সমাজকল্যাণ',d:'দুস্থদের সহায়তা, ত্রাণ ও মানবিক কাজ।'}
@@ -447,7 +447,7 @@ $('heroIntro').textContent=SITE.intro;
 $('aboutText').innerHTML=SITE.about.map(function(p){return '<p>'+esc(p)+'</p>'}).join('');
 $('aimsList').innerHTML=SITE.aims.map(function(a){return '<li><span class="tick">'+ico('check')+'</span><span>'+esc(a)+'</span></li>'}).join('');
 if(SITE.stats&&SITE.stats.length){$('statsWrap').classList.remove('hidden');$('statsIn').innerHTML=SITE.stats.map(function(s){return '<div class="stat"><b>'+esc(s.n)+'</b><span>'+esc(s.l)+'</span></div>'}).join('')}
-$('actGrid').innerHTML=SITE.activities.map(function(a,k){return '<a class="card act rv" href="activity.html?t='+({sport:'match',users:'join',star:'match',edu:'discuss',blood:'blood',care:'care'}[a.i]||'join')+'"><div class="tile t'+(k%6)+'">'+ico(a.i)+'</div><div><h3>'+esc(a.t)+'</h3><p>'+esc(a.d)+'</p></div></a>'}).join('');
+$('actGrid').innerHTML=SITE.activities.map(function(a,k){return '<a class="card act rv" href="'+(a.i==='sport'?'tournament.html':'activity.html?t='+({users:'join',star:'match',edu:'discuss',blood:'blood',care:'care'}[a.i]||'join'))+'"><div class="tile t'+(k%6)+'">'+ico(a.i)+'</div><div><h3>'+esc(a.t)+'</h3><p>'+esc(a.d)+'</p></div></a>'}).join('');
 $('comTitle').textContent=SITE.committeeTitle||'কার্যনির্বাহী কমিটি';
 $('comGrid').innerHTML=SITE.committee.filter(function(p){return p&&p.name}).map(function(p){
  var ph=safeUrl(p.photo),inner=ph?'<img src="'+esc(ph)+'" alt="'+esc(p.name)+'" loading="lazy">':esc(String(p.name).trim().charAt(0));

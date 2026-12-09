@@ -122,6 +122,22 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
  </div>
 
  <div class="card">
+  <h2>টুর্নামেন্ট (ফিক্সচার ও পয়েন্ট টেবিল)</h2>
+  <p class="muted">দলের নাম লিখুন, তারপর ম্যাচ যোগ করুন। খেলা শেষে দুই দলের স্কোর (গোল বা রান) লিখলেই পয়েন্ট টেবিল নিজে থেকে হিসাব হয়ে ওয়েবসাইটে দেখাবে। স্কোর ফাঁকা থাকলে ম্যাচটি "আসন্ন" থাকে।</p>
+  <div class="grid2">
+   <div><label class="f">টুর্নামেন্টের নাম</label><input id="t_name" placeholder="যেমন: কমল কলি কাপ ২০২৬"></div>
+   <div><label class="f">খেলা</label><select id="t_game"><option>ফুটবল</option><option>ক্রিকেট</option><option>অন্যান্য</option></select></div>
+   <div><label class="f">জয়ে পয়েন্ট</label><input id="t_win" type="number" min="0" value="3"></div>
+   <div><label class="f">ড্রয়ে পয়েন্ট</label><input id="t_draw" type="number" min="0" value="1"></div>
+  </div>
+  <label class="f">অংশগ্রহণকারী দল (প্রতি লাইনে একটি নাম)</label>
+  <textarea id="t_teams" rows="5" placeholder="দল ক&#10;দল খ&#10;দল গ"></textarea>
+  <label class="f" style="margin-top:14px">ম্যাচের তালিকা</label>
+  <div id="tmList"></div>
+  <button class="btn" id="tmAdd">+ নতুন ম্যাচ</button>
+ </div>
+
+ <div class="card">
   <h2>ম্যাচ ও ফলাফল</h2>
   <p class="muted">ম্যাচের আগে শুধু তারিখ, প্রতিপক্ষ ও স্থান দিন। খেলা শেষে "ফলাফল" ঘরে লিখুন (যেমন: ২–১ গোলে জয়), তখন সেটা "ফলাফল" হিসেবে দেখাবে।</p>
   <div id="matchList"></div>
@@ -166,7 +182,7 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
 'use strict';
 var OWNER='blackhunterbd756-del',REPO='arvin-smart-design-bd',BR='main',FILE='site-data.json';
 var BASE='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
-var token='',sha='',data={},committee=[],notices=[],stats=[],gallery=[],matches=[],hist=[],bnp=[],dirty=false;
+var token='',sha='',data={},committee=[],notices=[],stats=[],gallery=[],matches=[],hist=[],bnp=[],tm=[],dirty=false;
 function $(id){return document.getElementById(id)}
 function b64e(s){return btoa(unescape(encodeURIComponent(s)))}
 function b64d(s){return decodeURIComponent(escape(atob(String(s).replace(/\s/g,''))))}
@@ -220,7 +236,7 @@ function fill(){
  stats=(data.stats||[]).map(function(x){return {n:x.n||'',l:x.l||''}});
  gallery=(data.gallery||[]).map(function(p){return {path:p,preview:''}});
  drawCom();drawNot();matches=(data.matches||[]).map(function(m){return {date:m.date||today(),opponent:m.opponent||'',title:m.title||'',venue:m.venue||'',result:m.result||''}});
- hist=(data.history||[]).map(function(h){return {when:h.when||'',title:h.title||'',text:h.text||''}});bnp=(data.bnp||[]).map(function(h){return {when:h.when||'',title:h.title||'',text:h.text||''}});drawHist();drawBnp();drawMatches();drawStats();drawGal();dirty=false;
+ hist=(data.history||[]).map(function(h){return {when:h.when||'',title:h.title||'',text:h.text||''}});bnp=(data.bnp||[]).map(function(h){return {when:h.when||'',title:h.title||'',text:h.text||''}});loadTour();drawHist();drawBnp();drawMatches();drawStats();drawGal();dirty=false;
 }
 
 /* ---- কমিটি ---- */
@@ -275,6 +291,37 @@ function uploadPhoto(f,p,btn){
   return putImage(path,du,'Add committee photo').then(function(){p.photo=path;p.preview=du;mark();drawCom()});
  }).catch(function(e){btn.disabled=false;btn.textContent='ছবি দিন';alert(e.message)});
 }
+
+/* ---- টুর্নামেন্ট ---- */
+function loadTour(){var t=data.tournament||{};
+ $('t_name').value=t.name||'';$('t_game').value=t.game||'ফুটবল';$('t_win').value=(t.win==null?3:t.win);$('t_draw').value=(t.draw==null?1:t.draw);
+ $('t_teams').value=(t.teams||[]).join('\n');
+ tm=(t.matches||[]).map(function(m){return {round:m.round||'',date:m.date||'',time:m.time||'',venue:m.venue||'',a:m.a||'',b:m.b||'',sa:m.sa==null?'':String(m.sa),sb:m.sb==null?'':String(m.sb),ko:!!m.ko,note:m.note||''}});
+ drawTm()}
+function teamList(){return lines($('t_teams').value)}
+function drawTm(){
+ var host=$('tmList');host.innerHTML='';var T=teamList();
+ if(!tm.length)host.appendChild(el('p',{cls:'muted',text:'এখনো কোনো ম্যাচ নেই।'}));
+ tm.forEach(function(m,i){
+  function inp(key,type,ph){var x=el('input',{placeholder:ph||''});if(type)x.type=type;if(type==='number')x.min='0';x.value=m[key];x.oninput=function(){m[key]=x.value;mark()};return x}
+  function sel(key){var x=document.createElement('select');var o0=document.createElement('option');o0.value='';o0.textContent='দল বাছুন';x.appendChild(o0);
+   var list=T.slice();if(m[key]&&list.indexOf(m[key])<0)list.push(m[key]);
+   list.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;x.appendChild(o)});x.value=m[key];x.onchange=function(){m[key]=x.value;mark()};return x}
+  var ko=document.createElement('select');[['','লিগ ম্যাচ (পয়েন্ট গণনা হবে)'],['1','নকআউট / ফাইনাল (পয়েন্ট গণনা নয়)']].forEach(function(p){var o=document.createElement('option');o.value=p[0];o.textContent=p[1];ko.appendChild(o)});ko.value=m.ko?'1':'';ko.onchange=function(){m.ko=ko.value==='1';mark()};
+  var rm=el('button',{cls:'btn s d',type:'button',text:'মুছুন'});rm.onclick=function(){if(confirm('এই ম্যাচ মুছবেন?')){tm.splice(i,1);mark();drawTm()}};
+  host.appendChild(el('div',{cls:'item'},[
+   el('div',{cls:'grid2'},[el('div',{},[el('label',{cls:'f',text:'দল ১'}),sel('a')]),el('div',{},[el('label',{cls:'f',text:'দল ২'}),sel('b')])]),
+   el('div',{cls:'grid2'},[el('div',{},[el('label',{cls:'f',text:'দল ১ এর স্কোর (খেলা শেষে)'}),inp('sa','number')]),el('div',{},[el('label',{cls:'f',text:'দল ২ এর স্কোর (খেলা শেষে)'}),inp('sb','number')])]),
+   el('div',{cls:'grid2'},[el('div',{},[el('label',{cls:'f',text:'তারিখ'}),inp('date','date')]),el('div',{},[el('label',{cls:'f',text:'সময়'}),inp('time','time')])]),
+   el('div',{cls:'grid2'},[el('div',{},[el('label',{cls:'f',text:'পর্ব'}),inp('round','','যেমন: গ্রুপ পর্ব / সেমিফাইনাল')]),el('div',{},[el('label',{cls:'f',text:'মাঠ'}),inp('venue','','যেমন: কলোনি মাঠ')])]),
+   el('label',{cls:'f',text:'ম্যাচের ধরন'}),ko,
+   el('label',{cls:'f',text:'নোট (ঐচ্ছিক, যেমন: ৫ রানে জয়, টাইব্রেকারে জয়)'}),inp('note'),
+   el('div',{cls:'row',style:'margin-top:10px'},[rm])]));
+ });
+}
+$('tmAdd').onclick=function(){tm.push({round:'',date:today(),time:'',venue:'',a:'',b:'',sa:'',sb:'',ko:false,note:''});mark();drawTm()};
+$('t_teams').addEventListener('input',mark);$('t_teams').addEventListener('change',drawTm);
+['t_name','t_game','t_win','t_draw'].forEach(function(id){$(id).addEventListener('input',mark);$(id).addEventListener('change',mark)});
 
 /* ---- ইতিহাস ---- */
 function drawHist(){
@@ -374,6 +421,10 @@ function collect(){
  out.history=hist.filter(function(h){return h.title.trim()}).map(function(h){return {when:h.when.trim(),title:h.title.trim(),text:h.text.trim()}});
  out.bnp=bnp.filter(function(h){return h.title.trim()}).map(function(h){return {when:h.when.trim(),title:h.title.trim(),text:h.text.trim()}});
  out.matches=matches.filter(function(m){return m.opponent.trim()}).map(function(m){return {date:m.date||today(),opponent:m.opponent.trim(),title:m.title.trim(),venue:m.venue.trim(),result:m.result.trim()}});
+ var tn=$('t_name').value.trim(),tt=teamList();
+ if(tn||tt.length||tm.length){out.tournament={name:tn,game:$('t_game').value,win:Math.max(0,parseInt($('t_win').value,10)||0),draw:Math.max(0,parseInt($('t_draw').value,10)||0),teams:tt,
+  matches:tm.filter(function(m){return m.a&&m.b&&m.a!==m.b}).map(function(m){var o={round:m.round.trim(),date:m.date,time:m.time,venue:m.venue.trim(),a:m.a,b:m.b,ko:!!m.ko,note:m.note.trim()};
+   if(m.sa!==''&&m.sb!==''){o.sa=Math.max(0,parseInt(m.sa,10)||0);o.sb=Math.max(0,parseInt(m.sb,10)||0)}return o})}}else{delete out.tournament}
  out.stats=stats.filter(function(x){return x.n.trim()||x.l.trim()}).map(function(x){return {n:x.n.trim(),l:x.l.trim()}});
  out.gallery=gallery.map(function(g){return g.path});
  out.contact={address:$('c_addr').value.trim(),phone:$('c_phone').value.trim(),whatsapp:$('c_wa').value.trim(),email:$('c_mail').value.trim(),facebook:$('c_fb').value.trim()};
