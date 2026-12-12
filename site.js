@@ -21,9 +21,10 @@ window.ptGo=function(fn){var im=o.querySelector('img');o.style.transition='opaci
 /* সব পেজে ক্লাবের ছবি ব্যাকগ্রাউন্ডে (অ্যাডমিন ও হিসাব প্যানেল বাদে) */
 if(!/(admin|organization)\.html/.test(location.pathname)){
  var bs=document.createElement('style');
- bs.textContent='#bgp{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(244,247,252,.55),rgba(244,247,252,.35)),url(images/bg-club.jpg) center/cover no-repeat;background-color:#dfe8f5}'
+ bs.textContent='#bgp{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(244,247,252,.55),rgba(244,247,252,.35)),url(images/bg-club.jpg) center/cover no-repeat;background-color:#dfe8f5}@media(max-aspect-ratio:1/1){#bgp{overflow:hidden;background:#dfe8f5}#bgp:before{content:"";position:absolute;inset:-24px;background:url(images/bg-club.jpg) center/cover;filter:blur(16px);opacity:.55}#bgp:after{content:"";position:absolute;left:0;right:0;top:76px;height:75vw;background:url(images/bg-club.jpg) center/100% auto no-repeat}}'
  +'section.s{background:rgba(255,255,255,.74) !important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}'
  +'section.s.alt{background:rgba(238,244,252,.72) !important}'
+ +'@media(max-aspect-ratio:1/1){section.s{background:rgba(255,255,255,.64) !important;-webkit-backdrop-filter:none;backdrop-filter:none}section.s.alt{background:rgba(238,244,252,.64) !important}}'
  +'@media print{#bgp{display:none}}';
  document.head.appendChild(bs);
  var bg=document.createElement('div');bg.id='bgp';
