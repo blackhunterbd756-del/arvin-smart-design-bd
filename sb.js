@@ -3,7 +3,7 @@
 var C=window.KK_SB||{},url=String(C.url||'').replace(/\/+$/,''),key=C.key||'';
 var ok=/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)&&!!key;
 var S=null;try{S=JSON.parse(sessionStorage.getItem('kk_sb')||'null')}catch(e){}
-function H(auth){return {'apikey':key,'Authorization':'Bearer '+(auth||key),'Content-Type':'application/json'}}
+function H(auth){var h={'apikey':key,'Content-Type':'application/json'};if(auth)h['Authorization']='Bearer '+auth;return h}
 function chk(r){if(r.ok)return r;return r.text().then(function(t){var m='';try{m=JSON.parse(t).message||JSON.parse(t).msg||JSON.parse(t).error_description||''}catch(e){}var e=new Error(m||('কোড '+r.status));e.status=r.status;throw e})}
 window.KKsb={
  enabled:ok,
