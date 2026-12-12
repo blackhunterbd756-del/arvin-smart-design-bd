@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="bn">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://prpzuxywmndbgbzklkdz.supabase.co https://api.github.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
 <script src="supabase-config.js?v=5"></script>
 <script src="sb.js?v=5"></script>
 <script src="site.js"></script>
@@ -142,7 +143,7 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
   <b>সতর্কতা:</b> টোকেন একজনের ব্যক্তিগত চাবি। এটা অন্য কাউকে দেবেন না, চ্যাটে পাঠাবেন না। সদস্য সরলে Settings → Collaborators থেকে তাঁকে সরিয়ে দিন, তাহলে তাঁর আর প্রবেশাধিকার থাকবে না। প্রতিটি সংরক্ষণে GitHub-এ লেখা থাকে কে বদলিয়েছে।
  </div></details>
 
- <div class="card" id="acctCard">
+ <div class="card hidden" id="acctCard" style="display:none">
   <h2>ইউজারনেম ও পাসওয়ার্ড (প্রবেশের অ্যাকাউন্ট)</h2>
   <p class="muted">এখানে ইউজারনেম-পাসওয়ার্ড বানালে সেটা দিয়েই প্যানেলে ঢোকা যাবে, টোকেন আর লাগবে না। কমিটির সদস্যদেরও আলাদা ইউজারনেম বানিয়ে দিতে পারেন, তাঁদের GitHub অ্যাকাউন্ট লাগবে না। পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে, যত বড় ও কঠিন হবে তত নিরাপদ।</p>
   <div id="acctList"></div>
@@ -281,7 +282,7 @@ function uLogin(){
 function loadSb(){return KKsb.site().then(function(d){data=d&&typeof d==='object'?d:{};sha='';fill();$('who').textContent='কমল কলি স্পোর্টিং ক্লাব (কমিটির লগইন)'})}
 function vaultLogin(u,p,m){
  if(!window.crypto||!crypto.subtle){msg(m,'err','ইউজারনেম বা পাসওয়ার্ড ভুল।');$('uLogin').disabled=false;return}
- fetch(VAULT+'?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('এখনো কোনো অ্যাকাউন্ট বানানো হয়নি। মালিক প্রথমবার টোকেন দিয়ে ঢুকে অ্যাকাউন্ট বানাবেন।');return r.json()}).then(function(v){
+ fetch(VAULT+'?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('ইউজারনেম বা পাসওয়ার্ড ভুল।');return r.json()}).then(function(v){
   var e=((v&&v.accounts)||[]).filter(function(x){return x.u===u})[0];
   if(!e)throw new Error('ইউজারনেম বা পাসওয়ার্ড ভুল।');
   return unseal(e,p).catch(function(){throw new Error('ইউজারনেম বা পাসওয়ার্ড ভুল।')});
