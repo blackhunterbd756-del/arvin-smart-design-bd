@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="bn">
 <head>
+<script src="supabase-config.js?v=5"></script>
+<script src="sb.js?v=5"></script>
 <script src="site.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -246,7 +248,7 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
 'use strict';
 var OWNER='blackhunterbd756-del',REPO='arvin-smart-design-bd',BR='main',FILE='site-data.json';
 var BASE='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
-var token='',sha='',data={},committee=[],notices=[],stats=[],gallery=[],matches=[],hist=[],bnp=[],tm=[],dirty=false;
+var sbMode=false,token='',sha='',data={},committee=[],notices=[],stats=[],gallery=[],matches=[],hist=[],bnp=[],tm=[],dirty=false;
 function $(id){return document.getElementById(id)}
 function b64e(s){return btoa(unescape(encodeURIComponent(s)))}
 function b64d(s){return decodeURIComponent(escape(atob(String(s).replace(/\s/g,''))))}
@@ -270,8 +272,15 @@ function unseal(e,pass){return derive(e.u,pass,u8(e.s)).then(function(k){return 
 function uLogin(){
  var m=$('uMsg'),u=$('uName').value.trim().toLowerCase(),p=$('uPass').value;
  if(!u||!p){msg(m,'err','ইউজারনেম ও পাসওয়ার্ড লিখুন।');return}
- if(!window.crypto||!crypto.subtle){msg(m,'err','এই ব্রাউজারে এই পদ্ধতি চলে না। টোকেন দিয়ে ঢুকুন।');return}
  $('uLogin').disabled=true;msg(m,'info','যাচাই করা হচ্ছে…');
+ if(window.KKsb&&KKsb.enabled){
+  KKsb.login(u,p).then(function(){sbMode=true;return loadSb()}).then(function(){showEditor();$('acctCard').classList.add('hidden');msg(m,'','')}).catch(function(e){sbMode=false;KKsb.logout();vaultLogin(u,p,m)});
+  return}
+ vaultLogin(u,p,m);
+}
+function loadSb(){return KKsb.site().then(function(d){data=d&&typeof d==='object'?d:{};sha='';fill();$('who').textContent='কমল কলি স্পোর্টিং ক্লাব (কমিটির লগইন)'})}
+function vaultLogin(u,p,m){
+ if(!window.crypto||!crypto.subtle){msg(m,'err','ইউজারনেম বা পাসওয়ার্ড ভুল।');$('uLogin').disabled=false;return}
  fetch(VAULT+'?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('এখনো কোনো অ্যাকাউন্ট বানানো হয়নি। মালিক প্রথমবার টোকেন দিয়ে ঢুকে অ্যাকাউন্ট বানাবেন।');return r.json()}).then(function(v){
   var e=((v&&v.accounts)||[]).filter(function(x){return x.u===u})[0];
   if(!e)throw new Error('ইউজারনেম বা পাসওয়ার্ড ভুল।');
@@ -387,6 +396,7 @@ function prepImage(f,max,square){
  });
 }
 function putImage(path,dataUrl,msgText){
+ if(sbMode)return Promise.resolve();
  return gh(BASE+path,{method:'PUT',body:JSON.stringify({message:msgText,content:dataUrl.split(',')[1],branch:BR})}).then(function(r){
   if(!r.ok)throw new Error('ছবি আপলোড হয়নি (কোড '+r.status+')।');
  });
@@ -395,7 +405,7 @@ function uploadPhoto(f,p,btn){
  btn.disabled=true;btn.textContent='আপলোড হচ্ছে…';
  prepImage(f,480,true).then(function(du){
   var path='images/committee-'+Date.now()+'.jpg';
-  return putImage(path,du,'Add committee photo').then(function(){p.photo=path;p.preview=du;mark();drawCom()});
+  return putImage(path,du,'Add committee photo').then(function(){p.photo=sbMode?du:path;p.preview=du;mark();drawCom()});
  }).catch(function(e){btn.disabled=false;btn.textContent='ছবি দিন';alert(e.message)});
 }
 
@@ -526,7 +536,7 @@ $('galFile').onchange=function(e){
   st.textContent='আপলোড হচ্ছে… ('+(i+1)+'/'+files.length+')';
   prepImage(files[i],1280,false).then(function(du){
    var path='images/gallery-'+Date.now()+'-'+i+'.jpg';
-   return putImage(path,du,'Add gallery photo').then(function(){gallery.push({path:path,preview:du});done++;mark();drawGal()});
+   return putImage(path,du,'Add gallery photo').then(function(){gallery.push({path:sbMode?du:path,preview:du});done++;mark();drawGal()});
   }).catch(function(){fail++}).then(function(){next(i+1)});
  })(0);
 };
@@ -577,6 +587,7 @@ $('saveBtn').onclick=function(){
  if(d.contact.facebook&&!/^https:\/\//.test(d.contact.facebook)){msg(m,'err','ফেসবুক লিংক https:// দিয়ে শুরু হতে হবে।');window.scrollTo(0,0);return}
  if(d.contact.email&&!/^[^\s@<>"']+@[^\s@<>"']+$/.test(d.contact.email)){msg(m,'err','ইমেইল ঠিকানাটি সঠিক নয়।');window.scrollTo(0,0);return}
  var btn=$('saveBtn');btn.disabled=true;btn.textContent='সংরক্ষণ হচ্ছে…';
+ if(sbMode){KKsb.saveSite(d).then(function(){data=d;dirty=false;$('saveHint').textContent='সংরক্ষিত হয়েছে।';msg(m,'ok','সংরক্ষণ হয়েছে। সাইট রিফ্রেশ করলেই নতুন তথ্য দেখা যাবে।');window.scrollTo(0,0)}).catch(function(e){msg(m,'err',e.message||'সংরক্ষণ হয়নি।');window.scrollTo(0,0)}).then(function(){btn.disabled=false;btn.textContent='সংরক্ষণ করুন'});return}
  var body={message:'Update site content from the admin panel',content:b64e(JSON.stringify(d,null,2)+'\n'),branch:BR};if(sha)body.sha=sha;
  gh(BASE+FILE,{method:'PUT',body:JSON.stringify(body)}).then(function(r){
   if(r.status===409||r.status===422)throw new Error('অন্য কোথাও থেকে একই সময়ে বদল হয়েছে। পেজটি রিলোড করে আবার চেষ্টা করুন।');

@@ -33,3 +33,19 @@ create policy "committee can delete" on public.applications
 revoke all on public.applications from anon;
 grant insert on public.applications to anon;
 grant select, insert, update, delete on public.applications to authenticated;
+
+-- ধাপ ২: সাইটের লেখা (নোটিশ, কমিটি, টুর্নামেন্ট ইত্যাদি) এখানে থাকে
+create table if not exists public.site_content (
+  key text primary key check (char_length(key) <= 40),
+  value jsonb not null,
+  updated_at timestamptz not null default now()
+);
+alter table public.site_content enable row level security;
+drop policy if exists "public read content" on public.site_content;
+create policy "public read content" on public.site_content for select to anon, authenticated using (true);
+drop policy if exists "committee write content" on public.site_content;
+create policy "committee write content" on public.site_content for all to authenticated using (true) with check (key = 'site');
+revoke all on public.site_content from anon;
+grant select on public.site_content to anon;
+grant select, insert, update, delete on public.site_content to authenticated;
+notify pgrst, 'reload schema';

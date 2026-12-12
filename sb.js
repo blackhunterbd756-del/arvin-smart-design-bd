@@ -14,6 +14,11 @@ window.KKsb={
  user:function(){return S},
  list:function(){return fetch(url+'/rest/v1/applications?select=*&order=created_at.desc&limit=200',{headers:H(S&&S.t)}).then(function(r){if(r.status===401){KKsb.logout();throw new Error('আবার লগইন করুন।')}return chk(r)}).then(function(r){return r.json()})},
  setStatus:function(id,st){return fetch(url+'/rest/v1/applications?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:Object.assign(H(S&&S.t),{'Prefer':'return=minimal'}),body:JSON.stringify({status:st})}).then(chk)},
+ site:function(){var st=fetch('site-data.json?v='+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
+  if(!ok)return st;
+  var rw=fetch(url+'/rest/v1/site_content?key=eq.site&select=value',{headers:H()}).then(function(r){return r.ok?r.json():[]}).then(function(a){return a&&a[0]&&a[0].value&&typeof a[0].value==='object'?a[0].value:null}).catch(function(){return null});
+  return Promise.all([st,rw]).then(function(x){return x[1]||x[0]})},
+ saveSite:function(obj){return fetch(url+'/rest/v1/site_content?on_conflict=key',{method:'POST',headers:Object.assign(H(S&&S.t),{'Prefer':'resolution=merge-duplicates,return=minimal'}),body:JSON.stringify({key:'site',value:obj,updated_at:new Date().toISOString()})}).then(function(r){if(r.status===401){KKsb.logout();throw new Error('আবার লগইন করুন।')}return chk(r)})},
  remove:function(id){return fetch(url+'/rest/v1/applications?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:H(S&&S.t)}).then(chk)}
 };
 })();

@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="bn">
 <head>
+<script src="supabase-config.js?v=5"></script>
+<script src="sb.js?v=5"></script>
 <script src="site.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -97,7 +99,7 @@ function render(){
  $('pr').onclick=function(){window.print()};
  $('sh').onclick=function(){var u=location.href;if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){$('sh').textContent='কপি হয়েছে ✓'});else prompt('লিংক কপি করুন',u)};
 }
-fetch('site-data.json?v='+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(d){
+(window.KKsb?KKsb.site():fetch('site-data.json?v='+Date.now()).then(function(r){return r.ok?r.json():null})).then(function(d){
  T=d&&d.tournament&&typeof d.tournament==='object'?d.tournament:null;
  if(!T||!((T.teams&&T.teams.length)||(T.matches&&T.matches.length))){$('main').innerHTML='<div class="card empty">টুর্নামেন্টের তথ্য এখনো যোগ করা হয়নি।<br>কমিটি সম্পাদনা প্যানেল থেকে দল ও ম্যাচ যোগ করলে এখানে দেখা যাবে।<br><br><a class="btn" href="admin.html#tournament">টুর্নামেন্ট শুরু করুন (কমিটি)</a></div>';return}
  T.teams=Array.isArray(T.teams)?T.teams.filter(function(x){return typeof x==='string'}):[];
