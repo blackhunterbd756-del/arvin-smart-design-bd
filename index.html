@@ -507,9 +507,16 @@ var C=SITE.contact||{};
 document.querySelectorAll('svg[data-i]').forEach(function(s){s.innerHTML=ICONS[s.dataset.i]||''});
 $('logo').textContent=SITE.short;$('flogo').textContent=SITE.short;$('brandName').textContent=SITE.name;
 $('footName').textContent=SITE.name;$('copy').textContent='© '+new Date().getFullYear()+' '+SITE.name+'। সর্বস্বত্ব সংরক্ষিত।';
+var BM=['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'];
+function bdate(d){var p={};new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Dhaka',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d).forEach(function(x){p[x.type]=+x.value});
+ var y=p.year,cur=Date.UTC(y,p.month-1,p.day),st=Date.UTC(y,3,14),by=y-593;if(cur<st){by=y-594;y--;st=Date.UTC(y,3,14)}
+ var leap=(new Date(Date.UTC(y+1,1,29)).getUTCMonth()===1),L=[31,31,31,31,31,31,30,30,30,30,leap?30:29,30],n=Math.round((cur-st)/864e5),m=0;
+ while(m<11&&n>=L[m]){n-=L[m];m++}
+ var wd=d.toLocaleDateString('bn-BD',{timeZone:'Asia/Dhaka',weekday:'long'});
+ return wd+', '+(n+1).toLocaleString('bn-BD',{useGrouping:false})+' '+BM[m]+' '+by.toLocaleString('bn-BD',{useGrouping:false})+' বঙ্গাব্দ'}
 (function(){var z='Asia/Dhaka';function t(){var d=new Date();
 try{$('ckT').textContent=d.toLocaleTimeString('bn-BD',{timeZone:z,hour12:false});
-$('ckBn').textContent=d.toLocaleDateString('bn-BD',{timeZone:z,weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('ckBn').textContent=bdate(d);
 $('ckEn').textContent=d.toLocaleDateString('en-GB',{timeZone:z,weekday:'short',day:'numeric',month:'short',year:'numeric'})}catch(e){}}
 t();setInterval(t,1000)})();
 $('heroEyebrow').textContent=SITE.eyebrow;
