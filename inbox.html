@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<script src="site.js"></script>
+<script src="supabase-config.js"></script>
+<script src="sb.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>কমিটির ইনবক্স | কমল কলি স্পোর্টিং ক্লাব</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071a45;--blue:#2563eb;--gold:#f5b83d;--ink:#142036;--muted:#5a6a82;--line:#dbe4f2}
+*{box-sizing:border-box}
+body{margin:0;background:#eef3fb;color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,Arial,sans-serif;font-size:16px;line-height:1.6}
+.top{background:linear-gradient(135deg,#071a45,#0b2a6f);color:#fff}
+.top-in{max-width:760px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.top a{color:#cfe0ff;text-decoration:none}.top b{flex:1}
+main{max-width:760px;margin:16px auto 40px;padding:0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 10px 30px rgba(10,30,80,.06)}
+h1,h2{margin:0 0 10px;color:var(--navy)}h1{font-size:24px}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #c8d4e8;border-radius:12px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px 16px;cursor:pointer;background:var(--navy);color:#fff}
+.btn.s{background:#eef3ff;color:var(--navy);padding:7px 12px;font-size:14px}.btn.d{background:#fdecea;color:#b3261e}
+.btn.g{background:#e6f6ec;color:#0b7a3b}
+.err{color:#c0262d;font-weight:600;margin-top:8px}.muted{color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs button{font:inherit;font-weight:600;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.it{border-left:5px solid #94a3b8}.it.new{border-color:var(--gold)}.it.approved{border-color:#22b455}.it.rejected{border-color:#d93025}
+.it pre{white-space:pre-wrap;word-break:break-word;font:inherit;margin:8px 0}
+.meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.badge{background:#fff3d1;color:#7a5200;border-radius:99px;padding:1px 10px;font-weight:700;font-size:13px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in"><a href="index.html">← হোম</a><b>কমিটির ইনবক্স</b><a href="#" id="out" class="hidden">বের হই</a></div></div>
+<main>
+ <div id="off" class="card hidden"><h1>এখনো চালু হয়নি</h1><p class="muted">সাইটের সার্ভার-সংযোগ এখনো বসানো হয়নি।</p></div>
+ <div id="login" class="card hidden">
+  <h1>প্রবেশ করুন</h1>
+  <p class="muted">শুধু কমিটির সদস্যদের জন্য।</p>
+  <label>ইউজারনেম</label><input id="u" autocapitalize="none" autocomplete="username">
+  <label>পাসওয়ার্ড</label><input id="p" type="password" autocomplete="current-password">
+  <div style="margin-top:14px"><button class="btn" id="go" type="button">প্রবেশ</button></div>
+  <div class="err" id="lerr"></div>
+ </div>
+ <div id="box" class="hidden">
+  <div class="card"><h1>আবেদন ও আপডেট <span class="badge" id="cnt"></span></h1><p class="muted">সাইট থেকে জমা পড়া ভর্তি আবেদন, রক্তদাতা, প্রস্তাব ও কমিটির আপডেট এখানে আসে।</p>
+   <div class="tabs" id="tabs"></div><div class="err" id="err"></div></div>
+  <div id="list"></div>
+ </div>
+</main>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var BN='০১২৩৪৫৬৭৮৯';function bn(n){return String(n).replace(/\d/g,function(d){return BN[d]})}
+var KN={membership:'সদস্য ভর্তি','activity:join':'খেলোয়াড় আবেদন','activity:blood':'রক্তদাতা','activity:need':'জরুরি রক্ত','activity:match':'ম্যাচের প্রস্তাব','activity:discuss':'আলোচনা সভা','activity:care':'সমাজকল্যাণ','activity:suggest':'মতামত/অভিযোগ'};
+function kn(k){if(KN[k])return KN[k];if(k.indexOf('committee:')===0)return 'কমিটির আপডেট';return k}
+var SN={new:'নতুন',seen:'দেখা হয়েছে',approved:'অনুমোদিত',rejected:'বাতিল'};
+var rows=[],flt='all';
+function fmt(t){var d=new Date(t);if(isNaN(d))return '';return bn(d.getDate())+'/'+bn(d.getMonth()+1)+'/'+bn(d.getFullYear())+' '+bn(('0'+d.getHours()).slice(-2))+':'+bn(('0'+d.getMinutes()).slice(-2))}
+function draw(){
+ var nw=rows.filter(function(r){return r.status==='new'}).length;$('cnt').textContent=nw?bn(nw)+'টি নতুন':'';
+ var tabs=[['all','সব'],['new','নতুন'],['approved','অনুমোদিত'],['rejected','বাতিল']];
+ $('tabs').innerHTML=tabs.map(function(t){return '<button type="button" data-f="'+t[0]+'" class="'+(flt===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('');
+ var L=rows.filter(function(r){return flt==='all'||r.status===flt});
+ $('list').innerHTML=L.length?L.map(function(r){return '<div class="card it '+esc(r.status)+'"><div class="meta"><b>'+esc(kn(r.kind))+'</b><span>'+esc(fmt(r.created_at))+'</span><span>'+esc(SN[r.status]||r.status)+'</span></div><pre>'+esc(r.message)+'</pre><div class="row"><button class="btn g" data-a="approved" data-id="'+r.id+'" type="button">অনুমোদন</button><button class="btn s" data-a="seen" data-id="'+r.id+'" type="button">দেখেছি</button><button class="btn s d" data-a="rejected" data-id="'+r.id+'" type="button">বাতিল</button><button class="btn s" data-a="copy" data-id="'+r.id+'" type="button">কপি</button><button class="btn s d" data-a="del" data-id="'+r.id+'" type="button">মুছুন</button></div></div>'}).join(''):'<div class="card muted">এখানে কিছু নেই।</div>';
+}
+$('tabs').onclick=function(e){var b=e.target.closest('button[data-f]');if(b){flt=b.getAttribute('data-f');draw()}};
+$('list').onclick=function(e){var b=e.target.closest('button[data-a]');if(!b)return;var id=b.getAttribute('data-id'),a=b.getAttribute('data-a'),r=rows.filter(function(x){return String(x.id)===id})[0];if(!r)return;$('err').textContent='';
+ if(a==='copy'){if(navigator.clipboard)navigator.clipboard.writeText(r.message).then(function(){b.textContent='কপি হয়েছে ✓'});else prompt('কপি করুন',r.message);return}
+ if(a==='del'){if(!confirm('এই বার্তা মুছবেন?'))return;KKsb.remove(id).then(function(){rows=rows.filter(function(x){return String(x.id)!==id});draw()}).catch(function(x){$('err').textContent=x.message});return}
+ KKsb.setStatus(id,a).then(function(){r.status=a;draw()}).catch(function(x){$('err').textContent=x.message})};
+function load(){$('login').classList.add('hidden');$('box').classList.remove('hidden');$('out').classList.remove('hidden');
+ KKsb.list().then(function(d){rows=d;draw()}).catch(function(x){$('box').classList.add('hidden');$('out').classList.add('hidden');$('login').classList.remove('hidden');$('lerr').textContent=x.message})}
+function login(){var u=$('u').value.trim(),p=$('p').value;if(!u||!p){$('lerr').textContent='ইউজারনেম ও পাসওয়ার্ড লিখুন।';return}$('lerr').textContent='যাচাই করা হচ্ছে…';$('go').disabled=true;
+ KKsb.login(u,p).then(function(){$('lerr').textContent='';load()}).catch(function(x){$('lerr').textContent=x.message||'সমস্যা হয়েছে।'}).then(function(){$('go').disabled=false})}
+$('go').onclick=login;$('p').addEventListener('keydown',function(e){if(e.key==='Enter')login()});
+$('out').onclick=function(e){e.preventDefault();KKsb.logout();location.reload()};
+if(!window.KKsb||!KKsb.enabled){$('off').classList.remove('hidden')}else if(KKsb.user()){load()}else{$('login').classList.remove('hidden')}
+})();
+</script>
+</body>
+</html>

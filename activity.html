@@ -2,6 +2,8 @@
 <html lang="bn">
 <head>
 <script src="site.js"></script>
+<script src="supabase-config.js"></script>
+<script src="sb.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>কার্যক্রম | কমল কলি স্পোর্টিং ক্লাব</title>
@@ -44,6 +46,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
  <form id="f" novalidate></form>
  <p class="err" id="err"></p>
  <div class="row">
+  <button class="btn gold" id="bSb" type="button" style="display:none">সাইটে জমা দিন</button>
   <button class="btn wa" id="bWa" type="button">WhatsApp-এ পাঠান</button>
   <button class="btn sms" id="bSms" type="button">SMS পাঠান</button>
  </div>
@@ -102,6 +105,9 @@ function msg(){
  $('err').textContent='';
  return club+' - '+t.m+'\n'+out.join('\n')}
 function num(){var p=phone;if(/^01\d{9}$/.test(p))p='88'+p;return p}
+if(window.KKsb&&KKsb.enabled){$('bSb').style.display='block'}
+$('bSb').onclick=function(){var m=msg();if(!m)return;var e=$('err'),b=this;b.disabled=true;e.style.color='';e.textContent='পাঠানো হচ্ছে…';
+ KKsb.submit('activity:'+q,m).then(function(){e.style.color='#0f9d58';e.textContent='জমা হয়েছে ✓ কমিটি দেখবে। ধন্যবাদ।'}).catch(function(x){e.style.color='';e.textContent='জমা হয়নি ('+(x.message||'সমস্যা')+')। WhatsApp-এ পাঠান।'}).then(function(){b.disabled=false})};
 $('bWa').onclick=function(){var m=msg();if(!m)return;var p=num();if(!p){$('err').textContent='ক্লাবের নম্বর এখনো যোগ করা হয়নি।';return}
  location.href='https://wa.me/'+p+'?text='+encodeURIComponent(m)};
 $('bSms').onclick=function(){var m=msg();if(!m)return;var p=phone;if(!p){$('err').textContent='ক্লাবের নম্বর এখনো যোগ করা হয়নি।';return}

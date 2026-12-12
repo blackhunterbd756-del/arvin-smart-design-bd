@@ -1,0 +1,19 @@
+/* Supabase সাহায্যকারী (লাইব্রেরি ছাড়া, সরাসরি fetch) */
+(function(){
+var C=window.KK_SB||{},url=String(C.url||'').replace(/\/+$/,''),key=C.key||'';
+var ok=/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)&&!!key;
+var S=null;try{S=JSON.parse(sessionStorage.getItem('kk_sb')||'null')}catch(e){}
+function H(auth){return {'apikey':key,'Authorization':'Bearer '+(auth||key),'Content-Type':'application/json'}}
+function chk(r){if(r.ok)return r;return r.text().then(function(t){var m='';try{m=JSON.parse(t).message||JSON.parse(t).msg||JSON.parse(t).error_description||''}catch(e){}var e=new Error(m||('কোড '+r.status));e.status=r.status;throw e})}
+window.KKsb={
+ enabled:ok,
+ submit:function(kind,message){return fetch(url+'/rest/v1/applications',{method:'POST',headers:Object.assign(H(),{'Prefer':'return=minimal'}),body:JSON.stringify({kind:String(kind).slice(0,40),message:String(message).slice(0,4000)})}).then(chk)},
+ login:function(user,pass){var em=user.indexOf('@')>-1?user:user.toLowerCase()+'@komolkoli.club';
+  return fetch(url+'/auth/v1/token?grant_type=password',{method:'POST',headers:H(),body:JSON.stringify({email:em,password:pass})}).then(function(r){if(r.status===400||r.status===401)throw new Error('ইউজারনেম বা পাসওয়ার্ড ভুল।');return chk(r)}).then(function(r){return r.json()}).then(function(j){S={t:j.access_token,u:user};try{sessionStorage.setItem('kk_sb',JSON.stringify(S))}catch(e){}return S})},
+ logout:function(){S=null;try{sessionStorage.removeItem('kk_sb')}catch(e){}},
+ user:function(){return S},
+ list:function(){return fetch(url+'/rest/v1/applications?select=*&order=created_at.desc&limit=200',{headers:H(S&&S.t)}).then(function(r){if(r.status===401){KKsb.logout();throw new Error('আবার লগইন করুন।')}return chk(r)}).then(function(r){return r.json()})},
+ setStatus:function(id,st){return fetch(url+'/rest/v1/applications?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:Object.assign(H(S&&S.t),{'Prefer':'return=minimal'}),body:JSON.stringify({status:st})}).then(chk)},
+ remove:function(id){return fetch(url+'/rest/v1/applications?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:H(S&&S.t)}).then(chk)}
+};
+})();
