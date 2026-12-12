@@ -266,7 +266,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
 .emg{background:#fdeeee;color:#7a1d1d;padding:12px 0;font-size:15px}
 .emg .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .emg a{background:#c0392b;color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:7px 16px;white-space:nowrap}
-@media(max-width:900px){.hero{padding:100px 0 100px}.clk .tm{font-size:38px}}
+@media(max-width:900px){.hero{padding:96px 0 70px}.clk .tm{font-size:34px}.hero .stats{margin-top:22px}.hero .stats-in{gap:8px;grid-template-columns:1fr 1fr}.hero .stat{padding:9px 6px}.hero .stat b{font-size:22px;line-height:1.3}.hero .stat span{font-size:12.5px;line-height:1.35;display:block}.clk{padding:12px 14px;margin-top:12px}.clk .ln{font-size:13.5px;padding:6px 0}.hero p.lede{font-size:16.5px;margin-bottom:20px}.hero h1{margin:12px 0}.emg .wrap{gap:8px}}
 @media(max-width:560px){.notice{flex-direction:column;gap:12px}.date{display:flex;align-items:baseline;gap:8px;padding:6px 14px;font-size:22px;min-width:0}.date small{display:inline;font-size:14px}.timeline{padding-left:20px}.notice:before{left:-20px}}
 @media(max-width:900px){
  .hero-in,.two{grid-template-columns:1fr}
@@ -315,7 +315,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
   <div class="clk" aria-live="off"><small>বাংলাদেশ সময় · GMT+6</small><div class="tm" id="ckT">--:--:--</div>
    <div class="ln"><span id="ckBn"></span><span id="ckEn"></span></div></div>
 </div><div class="wave"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30 C200 70 400 0 600 30 S1000 60 1200 20 V60 H0Z" fill="#fdeeee"/></svg></div></section>
-<div class="emg"><div class="wrap"><span>🚨 <b>জরুরি সাহায্য:</b> ৯৯৯ · রক্ত দরকার হলে ক্লাবকে জানান</span><span><a href="tel:999">৯৯৯ কল</a> <a href="activity.html?t=need" style="background:#7a1d1d">রক্ত চাই</a></span></div></div>
+<div class="emg"><div class="wrap"><span>📞 <b>ক্লাবের ফোন:</b> <span id="emgNum">০১৮৮৭৬৮২৬৯৬</span></span><span><a id="emgCall" href="tel:01887682696">কল করুন</a> <a href="activity.html?t=need" style="background:#7a1d1d">রক্ত চাই</a></span></div></div>
 
 <section class="s alt" id="hubsec"><div class="wrap">
  <div class="rv" style="text-align:center"><div class="eyebrow" style="justify-content:center">মেনু</div><h2 class="t">আমাদের ক্লাব এক নজরে</h2></div>
@@ -519,6 +519,8 @@ try{$('ckT').textContent=d.toLocaleTimeString('bn-BD',{timeZone:z,hour12:false})
 $('ckBn').textContent=bdate(d);
 $('ckEn').textContent=d.toLocaleDateString('en-GB',{timeZone:z,weekday:'short',day:'numeric',month:'short',year:'numeric'})}catch(e){}}
 t();setInterval(t,1000)})();
+(function(){var ph=String((SITE.contact&&SITE.contact.phone)||'01887682696').replace(/[^\d+]/g,'');if(!/^\+?\d{10,14}$/.test(ph))ph='01887682696';
+ $('emgCall').href='tel:'+ph;$('emgNum').textContent=ph.replace(/\d/g,function(c){return '০১২৩৪৫৬৭৮৯'[c]})})();
 $('heroEyebrow').textContent=SITE.eyebrow;
 /* শিরোনামে শুধু <em> অনুমোদিত; বাকি সব এস্কেপ হয় */
 $('heroTitle').innerHTML=esc(SITE.title).replace(/&lt;em&gt;/g,'<em>').replace(/&lt;\/em&gt;/g,'</em>');
