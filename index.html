@@ -408,7 +408,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
   <div class="fb"><div class="logo" id="flogo" style="width:36px;height:36px;font-size:15px">ক</div><span id="footName"></span></div>
   <div><a href="membership.html">সদস্য ভর্তি ফরম</a><a href="committee.html">কমিটির আপডেট পাঠান</a><a href="inbox.html" id="inboxLink" class="hidden">কমিটির ইনবক্স</a><a href="organization.html">সদস্য ও হিসাব প্যানেল</a><a href="admin.html">সম্পাদনা প্যানেল</a></div>
  </div>
- <div class="share"><span>শেয়ার করুন:</span><a id="shFb" href="#" target="_blank" rel="noopener">ফেসবুক</a><a id="shWa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+ <div class="share"><span>ছোট লিংক: <a href="https://is.gd/komolkoli" style="font-weight:700">is.gd/komolkoli</a> · শেয়ার করুন:</span><a id="shFb" href="#" target="_blank" rel="noopener">ফেসবুক</a><a id="shWa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
  <div class="cp" id="copy"></div>
 </div></footer>
 
@@ -604,7 +604,7 @@ function onScroll(){
  var y=window.scrollY;$('nav').classList.toggle('sc',y>30||document.body.classList.contains('np'));$('up').classList.toggle('show',y>700);
 }
 $('up').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
-(function(){var u=encodeURIComponent(location.href.split('#')[0]);$('shFb').href='https://www.facebook.com/sharer/sharer.php?u='+u;$('shWa').href='https://wa.me/?text='+encodeURIComponent(SITE.name+' ')+u})();
+(function(){var u=encodeURIComponent('https://is.gd/komolkoli');$('shFb').href='https://www.facebook.com/sharer/sharer.php?u='+u;$('shWa').href='https://wa.me/?text='+encodeURIComponent(SITE.name+' ')+u})();
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 var io=null;
 function reveal(){
