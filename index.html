@@ -423,8 +423,13 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
  <div class="btns"><a class="btn white" href="membership.html" id="formBtn">সদস্য ভর্তি ফরম (প্রিন্ট)</a><a class="btn ghost hidden" id="callBtn" href="#">ফোন করুন</a><a class="btn ghost hidden" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
 </div></div></section>
 
+<section class="s alt hidden" id="webfounder"><div class="wrap">
+ <div class="rv"><div class="eyebrow">ওয়েবসাইট</div><h2 class="t">ওয়েবসাইট প্রতিষ্ঠাতা</h2></div>
+ <div class="fcard rv" id="wfcard"></div>
+</div></section>
+
 <section class="s hidden" id="founder"><div class="wrap">
- <div class="rv"><div class="eyebrow">প্রতিষ্ঠাতা</div><h2 class="t">আমাদের প্রতিষ্ঠাতা</h2></div>
+ <div class="rv"><div class="eyebrow">ক্লাব</div><h2 class="t">ক্লাব প্রতিষ্ঠাতা</h2></div>
  <div class="fcard rv" id="fcard"></div>
 </div></section>
 
@@ -600,6 +605,8 @@ try{daysBits(SITE.days)}catch(e){}
  l.innerHTML=N.slice(0,3).map(function(n,i){var im=safeUrl(n.image),m=/^(\d{4})-(\d\d)-(\d\d)/.exec(n.date||'');return '<a class="ni" href="news.html#n'+i+'"><div class="th">'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy">':'📰')+'</div><div><h3>'+esc(n.title)+'</h3><small>'+(m?bn(Number(m[3]))+' '+M[Number(m[2])-1]+' '+bn(m[1]):'')+'</small></div></a>'}).join('');h.classList.remove('hidden')})();
 (function(){var f=SITE.founder,s=$('founder');if(!f||typeof f!=='object'||!String(f.name||'').trim()){s.classList.add('hidden');return}
  var ph=safeUrl(f.photo);$('fcard').innerHTML='<div class="fp">'+(ph?'<img src="'+esc(ph)+'" alt="'+esc(f.name)+'" loading="lazy">':esc(String(f.name).trim().charAt(0)))+'</div><div><h3>'+esc(f.name)+'</h3><div class="ft">'+esc(f.title||'প্রতিষ্ঠাতা')+'</div>'+(f.message?'<blockquote>'+esc(f.message)+'</blockquote>':'')+'</div>';s.classList.remove('hidden')})();
+(function(){var f=SITE.webFounder,s=$('webfounder');if(!f||typeof f!=='object'||!String(f.name||'').trim()){s.classList.add('hidden');return}
+ var ph=safeUrl(f.photo);$('wfcard').innerHTML='<div class="fp">'+(ph?'<img src="'+esc(ph)+'" alt="'+esc(f.name)+'" loading="lazy">':esc(String(f.name).trim().charAt(0)))+'</div><div><h3>'+esc(f.name)+'</h3><div class="ft">'+esc(f.title||'ওয়েবসাইট প্রতিষ্ঠাতা')+'</div>'+(f.message?'<blockquote>'+esc(f.message)+'</blockquote>':'')+'</div>';s.classList.remove('hidden')})();
 var hs=(SITE.history||[]).filter(function(h){return h&&h.title});
 if(hs.length){$('histList').innerHTML=hs.map(function(h){return '<div class="hi rv">'+(h.when?'<b>'+esc(h.when)+'</b>':'')+'<h3>'+esc(h.title)+'</h3>'+(h.text?'<p>'+esc(h.text)+'</p>':'')+'</div>'}).join('');$('history').classList.remove('hidden');$('navHist').classList.remove('hidden')}
 var bs=(SITE.bnp||[]).filter(function(h){return h&&h.title});
@@ -674,7 +681,7 @@ function reveal(){
 build();
 /* ---- পেজ সিস্টেম: নিচে স্ক্রল না করে প্রতিটি অংশ আলাদা পেজে খোলে ---- */
 (function(){
-var PAGES={home:['home','statsWrap','hubsec','vibe','daysHome','newsHome','tick','emg'],about:['about','founder','rules'],history:['history','bnp'],activities:['activities','matches'],committee:['committee'],notices:['notices','gallery'],join:['join','faq'],contact:['contact','donate']};
+var PAGES={home:['home','statsWrap','hubsec','vibe','daysHome','newsHome','tick','emg'],about:['about','founder','webfounder','rules'],history:['history','bnp'],activities:['activities','matches'],committee:['committee'],notices:['notices','gallery'],join:['join','faq'],contact:['contact','donate']};
 var OF={};Object.keys(PAGES).forEach(function(p){PAGES[p].forEach(function(id){OF[id]=p})});
 OF.hubsec='home';
 var cur='home',anchor='';
@@ -745,9 +752,9 @@ function newsBits(){var N=Array.isArray(SITE.notices)?SITE.notices.filter(functi
 try{(window.KKsb?KKsb.site():fetch('site-data.json?v='+Date.now()).then(function(r){return r.ok?r.json():null})).then(function(d){
  if(!d||typeof d!=='object')return;
  var arrays={about:1,aims:1,committee:1,notices:1,stats:1,gallery:1,matches:1,history:1,bnp:1,faq:1,rules:1,days:1};
- ['intro','about','aims','committeeTitle','committee','notices','contact','stats','gallery','matches','history','bnp','faq','rules','donate','founder','days'].forEach(function(k){
+ ['intro','about','aims','committeeTitle','committee','notices','contact','stats','gallery','matches','history','bnp','faq','rules','donate','founder','webFounder','days'].forEach(function(k){
   var v=d[k];if(v===undefined||v===null)return;
-  if(arrays[k]?Array.isArray(v):((k==='contact'||k==='donate'||k==='founder')?typeof v==='object'&&!Array.isArray(v):typeof v==='string'))SITE[k]=v;
+  if(arrays[k]?Array.isArray(v):((k==='contact'||k==='donate'||k==='founder'||k==='webFounder')?typeof v==='object'&&!Array.isArray(v):typeof v==='string'))SITE[k]=v;
  });
  build();newsBits();
  nextMatch(d.tournament&&typeof d.tournament==='object'?d.tournament:null);setInterval(function(){nextMatch(d.tournament&&typeof d.tournament==='object'?d.tournament:null)},60000);

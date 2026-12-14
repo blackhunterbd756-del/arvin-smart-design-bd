@@ -115,13 +115,23 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
  </div>
 
  <div class="card">
-  <h2>প্রতিষ্ঠাতা</h2>
+  <h2>ক্লাব প্রতিষ্ঠাতা</h2>
   <p class="muted">নাম লিখলে সাইটের "আমাদের কথা" পাতায় প্রতিষ্ঠাতার পরিচয় দেখাবে। নাম ফাঁকা রাখলে কিছু দেখাবে না।</p>
   <label class="f">নাম</label><input id="fo_name" placeholder="প্রতিষ্ঠাতার নাম">
   <label class="f">পরিচয় (পদবী)</label><input id="fo_title" placeholder="যেমন: প্রতিষ্ঠাতা ও উপদেষ্টা">
   <label class="f">ছবি</label><input type="file" id="fo_file" accept="image/*"><span class="muted" id="fo_st" style="margin-left:8px"></span>
   <img id="fo_pv" style="display:none;max-width:140px;border-radius:50%;margin-top:8px">
   <label class="f">প্রতিষ্ঠাতার বাণী / কথা</label><textarea id="fo_msg" placeholder="ক্লাব গড়ার উদ্দেশ্য, স্বপ্ন, তরুণদের প্রতি বার্তা…"></textarea>
+ </div>
+
+ <div class="card">
+  <h2>ওয়েবসাইট প্রতিষ্ঠাতা</h2>
+  <p class="muted">নাম লিখলে সাইটের "আমাদের কথা" পাতায় ওয়েবসাইট প্রতিষ্ঠাতার পরিচয় দেখাবে। নাম ফাঁকা রাখলে কিছু দেখাবে না।</p>
+  <label class="f">নাম</label><input id="wf_name" placeholder="ওয়েবসাইট প্রতিষ্ঠাতার নাম">
+  <label class="f">পরিচয় (পদবী)</label><input id="wf_title" placeholder="যেমন: ওয়েবসাইট প্রতিষ্ঠাতা ও ডেভেলপার">
+  <label class="f">ছবি</label><input type="file" id="wf_file" accept="image/*"><span class="muted" id="wf_st" style="margin-left:8px"></span>
+  <img id="wf_pv" style="display:none;max-width:140px;border-radius:50%;margin-top:8px">
+  <label class="f">বাণী / কথা</label><textarea id="wf_msg" placeholder="ওয়েবসাইট বানানোর উদ্দেশ্য ও বার্তা…"></textarea>
  </div>
 
  <div class="card">
@@ -268,7 +278,7 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
 'use strict';
 var OWNER='blackhunterbd756-del',REPO='arvin-smart-design-bd',BR='main',FILE='site-data.json';
 var BASE='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
-var founder={},sbMode=false,token='',sha='',data={},committee=[],notices=[],stats=[],gallery=[],matches=[],hist=[],days=[],bnp=[],tm=[],dirty=false;
+var founder={},wfounder={},sbMode=false,token='',sha='',data={},committee=[],notices=[],stats=[],gallery=[],matches=[],hist=[],days=[],bnp=[],tm=[],dirty=false;
 function $(id){return document.getElementById(id)}
 function b64e(s){return btoa(unescape(encodeURIComponent(s)))}
 function b64d(s){return decodeURIComponent(escape(atob(String(s).replace(/\s/g,''))))}
@@ -370,6 +380,7 @@ function fill(){
  $('c_phone').value=c.phone||'';$('c_wa').value=c.whatsapp||'';$('c_mail').value=c.email||'';$('c_fb').value=c.facebook||'';$('c_yt').value=c.youtube||'';$('c_ig').value=c.instagram||'';$('c_ch').value=c.channel||'';$('c_tg').value=c.telegram||'';$('c_addr').value=c.address||'';
  stats=(data.stats||[]).map(function(x){return {n:x.n||'',l:x.l||''}});
  gallery=(data.gallery||[]).map(function(p){return {path:p,preview:''}});
+ wfounder=data.webFounder&&typeof data.webFounder==='object'?data.webFounder:{};$('wf_name').value=wfounder.name||'';$('wf_title').value=wfounder.title||'';$('wf_msg').value=wfounder.message||'';(function(){var p=$('wf_pv');if(wfounder.photo){p.src=wfounder.photo;p.style.display='block'}else p.style.display='none'})();
  founder=data.founder&&typeof data.founder==='object'?data.founder:{};$('fo_name').value=founder.name||'';$('fo_title').value=founder.title||'';$('fo_msg').value=founder.message||'';(function(){var p=$('fo_pv');if(founder.photo){p.src=founder.photo;p.style.display='block'}else p.style.display='none'})();drawCom();drawNot();matches=(data.matches||[]).map(function(m){return {date:m.date||today(),opponent:m.opponent||'',title:m.title||'',venue:m.venue||'',result:m.result||''}});
  hist=(data.history||[]).map(function(h){return {when:h.when||'',title:h.title||'',text:h.text||''}});bnp=(data.bnp||[]).map(function(h){return {when:h.when||'',title:h.title||'',text:h.text||''}});days=(Array.isArray(data.days)?data.days:[]).map(function(h){return {date:h.date||'',title:h.title||'',kind:h.kind||'club',text:h.text||'',programs:h.programs||'',time:h.time||'',place:h.place||''}});drawDays();loadTour();drawHist();drawBnp();drawMatches();drawStats();drawGal();dirty=false;
 }
@@ -572,9 +583,11 @@ $('galFile').onchange=function(e){
 };
 
 /* ---- প্রতিষ্ঠাতা ---- */
-['fo_name','fo_title','fo_msg'].forEach(function(i){$(i).oninput=mark});
+['fo_name','fo_title','fo_msg','wf_name','wf_title','wf_msg'].forEach(function(i){$(i).oninput=mark});
 $('fo_file').onchange=function(){var f=this.files[0];if(!f)return;$('fo_st').textContent='ছবি তৈরি হচ্ছে…';
  prepImage(f,480,true).then(function(du){var path='images/founder-'+Date.now()+'.jpg';return putImage(path,du,'Add founder photo').then(function(){founder.photo=sbMode?du:path;$('fo_pv').src=du;$('fo_pv').style.display='block';$('fo_st').textContent='ছবি যোগ হয়েছে। সংরক্ষণ করুন।';mark()})}).catch(function(e){$('fo_st').textContent=e.message||'ছবি যোগ হয়নি।'})};
+$('wf_file').onchange=function(){var f=this.files[0];if(!f)return;$('wf_st').textContent='ছবি তৈরি হচ্ছে…';
+ prepImage(f,480,true).then(function(du){var path='images/webfounder-'+Date.now()+'.jpg';return putImage(path,du,'Add web founder photo').then(function(){wfounder.photo=sbMode?du:path;$('wf_pv').src=du;$('wf_pv').style.display='block';$('wf_st').textContent='ছবি যোগ হয়েছে। সংরক্ষণ করুন।';mark()})}).catch(function(e){$('wf_st').textContent=e.message||'ছবি যোগ হয়নি।'})};
 
 /* ---- নোটিশ ---- */
 function drawNot(){
@@ -606,6 +619,7 @@ function collect(){
  out.committeeTitle=$('comTitle').value.trim();
  out.committee=committee.filter(function(p){return p.name.trim()}).map(function(p){return {role:p.role.trim(),name:p.name.trim(),phone:(p.phone||'').trim(),photo:p.photo||''}});
  out.founder={name:$('fo_name').value.trim(),title:$('fo_title').value.trim(),message:$('fo_msg').value.trim(),photo:(typeof founder.photo==='string'&&(/^images\//.test(founder.photo)||/^data:image\/jpeg;base64,/.test(founder.photo)))?founder.photo:''};
+ out.webFounder={name:$('wf_name').value.trim(),title:$('wf_title').value.trim(),message:$('wf_msg').value.trim(),photo:(typeof wfounder.photo==='string'&&(/^images\//.test(wfounder.photo)||/^data:image\/jpeg;base64,/.test(wfounder.photo)))?wfounder.photo:''};
  out.notices=notices.filter(function(n){return n.title.trim()}).map(function(n){return {date:n.date||today(),title:n.title.trim(),body:n.body.trim(),image:(typeof n.image==='string'&&(/^images\//.test(n.image)||/^data:image\/jpeg;base64,/.test(n.image)))?n.image:''}});
  out.days=days.filter(function(h){return h.title.trim()&&/^(\d{4}-)?\d\d-\d\d$/.test(h.date.trim())}).map(function(h){return {date:h.date.trim(),title:h.title.trim(),kind:h.kind,text:h.text.trim(),programs:h.programs.trim(),time:h.time.trim(),place:h.place.trim()}});
  out.history=hist.filter(function(h){return h.title.trim()}).map(function(h){return {when:h.when.trim(),title:h.title.trim(),text:h.text.trim()}});
