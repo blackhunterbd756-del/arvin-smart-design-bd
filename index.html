@@ -6,6 +6,7 @@
 <script src="site.js"></script>
 <script src="supabase-config.js?v=5"></script>
 <script src="sb.js?v=5"></script>
+<script src="days.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071a45">
 <title>কমল কলি স্পোর্টিং ক্লাব | খেলাধুলা, সংস্কৃতি ও সমাজসেবা</title>
@@ -275,6 +276,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
 .fcard h3{margin:0;font-size:24px;color:#071a45}.fcard .ft{color:#b7791f;font-weight:700;margin:2px 0 10px}
 .fcard blockquote{margin:0;padding-left:14px;border-left:4px solid var(--gold);line-height:1.8;color:#2b3a55;white-space:pre-wrap}
 @media(max-width:600px){.fcard{flex-direction:column;text-align:center}.fcard blockquote{text-align:left}}
+/*DV*/.dvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.dv{background:#fff;border:1px solid #e3e8e5;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.05)}.dvt{box-shadow:0 0 0 3px #f5b83d,0 8px 22px rgba(0,0,0,.12)}.dvh{position:relative;display:flex;align-items:center;gap:12px;padding:16px;color:#fff}.dve{font-size:34px;line-height:1}.dvd b{font-size:34px;line-height:1;display:block}.dvd small{font-size:13px;opacity:.95}.dvl{margin-left:auto;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}.dvb{padding:14px 16px 16px}.dvb h3{margin:4px 0 6px;font-size:17px;line-height:1.35}.dvb p{margin:0 0 8px;font-size:14px;color:#44514b;line-height:1.6}.dvb .dvm{font-weight:600;color:#0a5a3a}.dvk{font-size:12px;font-weight:700;color:#0a7a4b;background:#e6f4ec;padding:2px 9px;border-radius:99px}.dvb details{margin-top:6px;font-size:14px}.dvb summary{cursor:pointer;font-weight:700;color:#0a5a3a}.dvb ul{margin:8px 0 0;padding-left:20px;line-height:1.7}
 .nlist{display:grid;gap:14px;max-width:840px}
 .ni{display:flex;gap:14px;background:#fff;border:1px solid #dbe4f2;border-radius:16px;padding:12px;text-decoration:none;color:inherit;align-items:center}
 .ni .th{flex:0 0 96px;height:76px;border-radius:10px;background:linear-gradient(135deg,#0b2a6f,#2563eb);display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden}
@@ -356,6 +358,12 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
 <section class="s" id="vibe"><div class="wrap">
  <div class="vibe rv" id="vibeBox"><div class="vibe-in"><small>কমল কলি স্পোর্টিং ক্লাব</small><h2>একসঙ্গে খেলি, একসঙ্গে গড়ি</h2><p>খেলার মাঠ থেকে সমাজ পর্যন্ত, সুস্থ ও ঐক্যবদ্ধ তরুণদের পথচলা।</p><a class="btn" href="membership.html" style="background:#f5b83d;color:#3b2400">সদস্য হোন</a><a class="btn" href="#history" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4)">আমাদের গল্প</a></div></div>
  <div class="vals" id="valsBox"></div>
+</div></section>
+
+<section class="s hidden" id="daysHome"><div class="wrap">
+ <div class="rv"><div class="eyebrow">দিবস</div><h2 class="t" id="dvTitle">আজকের ও আসন্ন দিবস</h2></div>
+ <div class="dvg" id="dvList"></div>
+ <p style="margin-top:14px"><a class="btn" href="days.html">সব দিবসের তালিকা →</a></p>
 </div></section>
 
 <section class="s alt hidden" id="newsHome"><div class="wrap">
@@ -583,6 +591,11 @@ $('noticeList').innerHTML=ns.length?ns.map(function(n){
  var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(n.date||''),d=m?'<div class="date">'+bn(Number(m[3]))+'<small>'+M[Number(m[2])-1]+' '+bn(m[1])+'</small></div>':'';
  var im=safeUrl(n.image);return '<div class="notice rv">'+d+'<div><h3>'+esc(n.title)+'</h3><p>'+esc(n.body)+'</p>'+(im?'<img class="nthumb" src="'+esc(im)+'" alt="" loading="lazy">':'')+'</div></div>';
 }).join(''):'<p class="lead">এখন কোনো নোটিশ নেই।</p>';
+function daysBits(custom){if(!window.KKdays)return;var h=$('daysHome');if(!h)return;
+ var U=KKdays.upcoming(custom,new Date(),45).slice(0,4);if(!U.length){h.classList.add('hidden');return}
+ $('dvTitle').textContent=U[0].diff===0?'আজকের দিবস: '+U[0].t:'আসন্ন দিবস';
+ $('dvList').innerHTML=U.map(KKdays.card).join('');h.classList.remove('hidden')}
+try{daysBits(SITE.days)}catch(e){}
 (function(){var N=ns.filter(function(n){return n&&n.title}),h=$('newsHome'),l=$('nlist');if(!N.length){h.classList.add('hidden');return}
  l.innerHTML=N.slice(0,3).map(function(n,i){var im=safeUrl(n.image),m=/^(\d{4})-(\d\d)-(\d\d)/.exec(n.date||'');return '<a class="ni" href="news.html#n'+i+'"><div class="th">'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy">':'📰')+'</div><div><h3>'+esc(n.title)+'</h3><small>'+(m?bn(Number(m[3]))+' '+M[Number(m[2])-1]+' '+bn(m[1]):'')+'</small></div></a>'}).join('');h.classList.remove('hidden')})();
 (function(){var f=SITE.founder,s=$('founder');if(!f||typeof f!=='object'||!String(f.name||'').trim()){s.classList.add('hidden');return}
@@ -661,7 +674,7 @@ function reveal(){
 build();
 /* ---- পেজ সিস্টেম: নিচে স্ক্রল না করে প্রতিটি অংশ আলাদা পেজে খোলে ---- */
 (function(){
-var PAGES={home:['home','statsWrap','hubsec','vibe','newsHome','tick','emg'],about:['about','founder','rules'],history:['history','bnp'],activities:['activities','matches'],committee:['committee'],notices:['notices','gallery'],join:['join','faq'],contact:['contact','donate']};
+var PAGES={home:['home','statsWrap','hubsec','vibe','daysHome','newsHome','tick','emg'],about:['about','founder','rules'],history:['history','bnp'],activities:['activities','matches'],committee:['committee'],notices:['notices','gallery'],join:['join','faq'],contact:['contact','donate']};
 var OF={};Object.keys(PAGES).forEach(function(p){PAGES[p].forEach(function(id){OF[id]=p})});
 OF.hubsec='home';
 var cur='home',anchor='';
@@ -731,8 +744,8 @@ function newsBits(){var N=Array.isArray(SITE.notices)?SITE.notices.filter(functi
 /* সম্পাদনা প্যানেল (admin.html) থেকে সংরক্ষিত তথ্য থাকলে তা দিয়ে লেখা বদলায় */
 try{(window.KKsb?KKsb.site():fetch('site-data.json?v='+Date.now()).then(function(r){return r.ok?r.json():null})).then(function(d){
  if(!d||typeof d!=='object')return;
- var arrays={about:1,aims:1,committee:1,notices:1,stats:1,gallery:1,matches:1,history:1,bnp:1,faq:1,rules:1};
- ['intro','about','aims','committeeTitle','committee','notices','contact','stats','gallery','matches','history','bnp','faq','rules','donate','founder'].forEach(function(k){
+ var arrays={about:1,aims:1,committee:1,notices:1,stats:1,gallery:1,matches:1,history:1,bnp:1,faq:1,rules:1,days:1};
+ ['intro','about','aims','committeeTitle','committee','notices','contact','stats','gallery','matches','history','bnp','faq','rules','donate','founder','days'].forEach(function(k){
   var v=d[k];if(v===undefined||v===null)return;
   if(arrays[k]?Array.isArray(v):((k==='contact'||k==='donate'||k==='founder')?typeof v==='object'&&!Array.isArray(v):typeof v==='string'))SITE[k]=v;
  });

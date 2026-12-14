@@ -53,12 +53,13 @@ notify pgrst, 'reload schema';
 -- নিরাপত্তা: ফরম-বন্যা ঠেকানো (১০ মিনিটে ৬০টির বেশি আবেদন নিলে বাকিগুলো বাদ)
 alter table public.applications drop constraint if exists applications_kind_format;
 alter table public.applications add constraint applications_kind_format check (kind ~ '^[a-z0-9:_-]+$');
-create or replace function public.limit_applications() returns trigger language plpgsql as $$
+create or replace function public.limit_applications() returns trigger language plpgsql security definer set search_path = public as $$
 begin
   if (select count(*) from public.applications where created_at > now() - interval '10 minutes') >= 60 then
     raise exception 'too many submissions, try later';
   end if;
   return new;
 end $$;
+revoke all on function public.limit_applications() from public, anon, authenticated;
 drop trigger if exists limit_applications on public.applications;
 create trigger limit_applications before insert on public.applications for each row execute function public.limit_applications();

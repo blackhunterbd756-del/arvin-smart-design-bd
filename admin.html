@@ -131,6 +131,13 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
  </div>
 
  <div class="card">
+  <h2>দিবস, সভা ও অনুষ্ঠান</h2>
+  <p class="muted">জাতীয় ও দলীয় দিবস সাইটে নিজে নিজে আসে। এখানে নিজেদের সভা/অনুষ্ঠান যোগ করুন (তারিখ: ২০২৬-১২-২০ বা প্রতি বছরের জন্য ১২-২০)। স্বয়ংক্রিয় দিবসের কর্মসূচি বদলাতে হুবহু একই শিরোনাম ও MM-DD তারিখ দিন।</p>
+  <div id="dayEd"></div>
+  <button class="btn" id="dayAdd" type="button">+ নতুন দিবস/সভা</button>
+ </div>
+
+ <div class="card">
   <h2>ক্লাবের ইতিহাস (আমাদের যাত্রা)</h2>
   <p class="muted">প্রতিটি ধাপ একটি কার্ডে দেখাবে। "সময়" ঘরে তারিখ বা শিরোনাম লিখতে পারেন।</p>
   <div id="histEd"></div>
@@ -261,7 +268,7 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
 'use strict';
 var OWNER='blackhunterbd756-del',REPO='arvin-smart-design-bd',BR='main',FILE='site-data.json';
 var BASE='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
-var founder={},sbMode=false,token='',sha='',data={},committee=[],notices=[],stats=[],gallery=[],matches=[],hist=[],bnp=[],tm=[],dirty=false;
+var founder={},sbMode=false,token='',sha='',data={},committee=[],notices=[],stats=[],gallery=[],matches=[],hist=[],days=[],bnp=[],tm=[],dirty=false;
 function $(id){return document.getElementById(id)}
 function b64e(s){return btoa(unescape(encodeURIComponent(s)))}
 function b64d(s){return decodeURIComponent(escape(atob(String(s).replace(/\s/g,''))))}
@@ -364,7 +371,7 @@ function fill(){
  stats=(data.stats||[]).map(function(x){return {n:x.n||'',l:x.l||''}});
  gallery=(data.gallery||[]).map(function(p){return {path:p,preview:''}});
  founder=data.founder&&typeof data.founder==='object'?data.founder:{};$('fo_name').value=founder.name||'';$('fo_title').value=founder.title||'';$('fo_msg').value=founder.message||'';(function(){var p=$('fo_pv');if(founder.photo){p.src=founder.photo;p.style.display='block'}else p.style.display='none'})();drawCom();drawNot();matches=(data.matches||[]).map(function(m){return {date:m.date||today(),opponent:m.opponent||'',title:m.title||'',venue:m.venue||'',result:m.result||''}});
- hist=(data.history||[]).map(function(h){return {when:h.when||'',title:h.title||'',text:h.text||''}});bnp=(data.bnp||[]).map(function(h){return {when:h.when||'',title:h.title||'',text:h.text||''}});loadTour();drawHist();drawBnp();drawMatches();drawStats();drawGal();dirty=false;
+ hist=(data.history||[]).map(function(h){return {when:h.when||'',title:h.title||'',text:h.text||''}});bnp=(data.bnp||[]).map(function(h){return {when:h.when||'',title:h.title||'',text:h.text||''}});days=(Array.isArray(data.days)?data.days:[]).map(function(h){return {date:h.date||'',title:h.title||'',kind:h.kind||'club',text:h.text||'',programs:h.programs||'',time:h.time||'',place:h.place||''}});drawDays();loadTour();drawHist();drawBnp();drawMatches();drawStats();drawGal();dirty=false;
 }
 
 /* ---- কমিটি ---- */
@@ -484,6 +491,16 @@ $('tmAdd').onclick=function(){tm.push({round:'',date:today(),time:'',venue:'',a:
 $('t_teams').addEventListener('input',mark);$('t_teams').addEventListener('change',drawTm);
 ['t_name','t_game','t_win','t_draw'].forEach(function(id){$(id).addEventListener('input',mark);$(id).addEventListener('change',mark)});
 
+function drawDays(){
+ var host=$('dayEd');host.innerHTML='';
+ days.forEach(function(h,i){
+  function inp(ph,key,ta){var x=el(ta?'textarea':'input',{placeholder:ph});if(ta)x.rows=3;x.value=h[key];x.oninput=function(){h[key]=x.value;mark()};return x}
+  var sel=el('select',{});[['club','ক্লাবের কর্মসূচি'],['national','জাতীয় দিবস'],['party','দলীয় দিবস'],['mourn','স্মরণ ও শোক']].forEach(function(o){var op=el('option',{text:o[1]});op.value=o[0];sel.appendChild(op)});sel.value=h.kind;sel.onchange=function(){h.kind=sel.value;mark()};
+  var rm=el('button',{cls:'btn s d',type:'button',text:'মুছুন'});rm.onclick=function(){if(confirm('মুছবেন?')){days.splice(i,1);mark();drawDays()}};
+  host.appendChild(el('div',{cls:'item'},[el('label',{cls:'f',text:'তারিখ (YYYY-MM-DD বা MM-DD)'}),inp('2026-12-20','date'),el('label',{cls:'f',text:'শিরোনাম'}),inp('যেমন: মাসিক সভা','title'),el('label',{cls:'f',text:'ধরন'}),sel,el('label',{cls:'f',text:'বিবরণ'}),inp('','text',1),el('label',{cls:'f',text:'সময়'}),inp('যেমন: বিকাল ৫টা','time'),el('label',{cls:'f',text:'স্থান'}),inp('','place'),el('label',{cls:'f',text:'কর্মসূচি (প্রতি লাইনে একটি)'}),inp('','programs',1),el('div',{cls:'row',style:'margin-top:10px'},[rm])]));
+ });
+}
+$('dayAdd').onclick=function(){days.push({date:'',title:'',kind:'club',text:'',programs:'',time:'',place:''});mark();drawDays()};
 /* ---- ইতিহাস ---- */
 function drawHist(){
  var host=$('histEd');host.innerHTML='';
@@ -590,6 +607,7 @@ function collect(){
  out.committee=committee.filter(function(p){return p.name.trim()}).map(function(p){return {role:p.role.trim(),name:p.name.trim(),phone:(p.phone||'').trim(),photo:p.photo||''}});
  out.founder={name:$('fo_name').value.trim(),title:$('fo_title').value.trim(),message:$('fo_msg').value.trim(),photo:(typeof founder.photo==='string'&&(/^images\//.test(founder.photo)||/^data:image\/jpeg;base64,/.test(founder.photo)))?founder.photo:''};
  out.notices=notices.filter(function(n){return n.title.trim()}).map(function(n){return {date:n.date||today(),title:n.title.trim(),body:n.body.trim(),image:(typeof n.image==='string'&&(/^images\//.test(n.image)||/^data:image\/jpeg;base64,/.test(n.image)))?n.image:''}});
+ out.days=days.filter(function(h){return h.title.trim()&&/^(\d{4}-)?\d\d-\d\d$/.test(h.date.trim())}).map(function(h){return {date:h.date.trim(),title:h.title.trim(),kind:h.kind,text:h.text.trim(),programs:h.programs.trim(),time:h.time.trim(),place:h.place.trim()}});
  out.history=hist.filter(function(h){return h.title.trim()}).map(function(h){return {when:h.when.trim(),title:h.title.trim(),text:h.text.trim()}});
  out.bnp=bnp.filter(function(h){return h.title.trim()}).map(function(h){return {when:h.when.trim(),title:h.title.trim(),text:h.text.trim()}});
  out.matches=matches.filter(function(m){return m.opponent.trim()}).map(function(m){return {date:m.date||today(),opponent:m.opponent.trim(),title:m.title.trim(),venue:m.venue.trim(),result:m.result.trim()}});
