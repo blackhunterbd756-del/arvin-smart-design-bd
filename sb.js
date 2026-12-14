@@ -17,7 +17,10 @@ window.KKsb={
  site:function(){var st=fetch('site-data.json?v='+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
   if(!ok)return st;
   var rw=fetch(url+'/rest/v1/site_content?key=eq.site&select=value',{headers:H()}).then(function(r){return r.ok?r.json():[]}).then(function(a){return a&&a[0]&&a[0].value&&typeof a[0].value==='object'?a[0].value:null}).catch(function(){return null});
-  return Promise.all([st,rw]).then(function(x){return x[1]||x[0]})},
+  return Promise.all([st,rw]).then(function(x){var f=x[0],r=x[1];if(!r)return f;
+   /* site-data.json-এ নতুন rev থাকলে force-এ উল্লেখ করা অংশ ফাইল থেকে নেওয়া হয় (একবারই; এডমিন সংরক্ষণ করলে rev মিলে যায়) */
+   if(f&&typeof f.rev==='number'&&f.rev>(Number(r.rev)||0)&&Array.isArray(f.force)){var o={};for(var k in r)o[k]=r[k];f.force.forEach(function(k){if(f[k]!==undefined)o[k]=f[k]});o.rev=f.rev;return o}
+   return r})},
  saveSite:function(obj){return fetch(url+'/rest/v1/site_content?on_conflict=key',{method:'POST',headers:Object.assign(H(S&&S.t),{'Prefer':'resolution=merge-duplicates,return=minimal'}),body:JSON.stringify({key:'site',value:obj,updated_at:new Date().toISOString()})}).then(function(r){if(r.status===401){KKsb.logout();throw new Error('আবার লগইন করুন।')}return chk(r)})},
  remove:function(id){return fetch(url+'/rest/v1/applications?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:H(S&&S.t)}).then(chk)}
 };
