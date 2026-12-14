@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://prpzuxywmndbgbzklkdz.supabase.co https://api.github.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://prpzuxywmndbgbzklkdz.supabase.co https://api.github.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
 <script src="supabase-config.js?v=5"></script>
 <script src="sb.js?v=5"></script>
 <script src="site.js"></script>
@@ -112,6 +112,16 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
   <div id="comList" style="margin-top:14px"></div>
   <button class="btn" id="comAdd">+ নতুন সদস্য যোগ করুন</button>
   <p class="muted">নাম ফাঁকা রাখলে ওই সারি সাইটে দেখাবে না। ছবি বাছাই করলে সঙ্গে সঙ্গে আপলোড হয়ে যায়।</p>
+ </div>
+
+ <div class="card">
+  <h2>প্রতিষ্ঠাতা</h2>
+  <p class="muted">নাম লিখলে সাইটের "আমাদের কথা" পাতায় প্রতিষ্ঠাতার পরিচয় দেখাবে। নাম ফাঁকা রাখলে কিছু দেখাবে না।</p>
+  <label class="f">নাম</label><input id="fo_name" placeholder="প্রতিষ্ঠাতার নাম">
+  <label class="f">পরিচয় (পদবী)</label><input id="fo_title" placeholder="যেমন: প্রতিষ্ঠাতা ও উপদেষ্টা">
+  <label class="f">ছবি</label><input type="file" id="fo_file" accept="image/*"><span class="muted" id="fo_st" style="margin-left:8px"></span>
+  <img id="fo_pv" style="display:none;max-width:140px;border-radius:50%;margin-top:8px">
+  <label class="f">প্রতিষ্ঠাতার বাণী / কথা</label><textarea id="fo_msg" placeholder="ক্লাব গড়ার উদ্দেশ্য, স্বপ্ন, তরুণদের প্রতি বার্তা…"></textarea>
  </div>
 
  <div class="card">
@@ -251,7 +261,7 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
 'use strict';
 var OWNER='blackhunterbd756-del',REPO='arvin-smart-design-bd',BR='main',FILE='site-data.json';
 var BASE='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
-var sbMode=false,token='',sha='',data={},committee=[],notices=[],stats=[],gallery=[],matches=[],hist=[],bnp=[],tm=[],dirty=false;
+var founder={},sbMode=false,token='',sha='',data={},committee=[],notices=[],stats=[],gallery=[],matches=[],hist=[],bnp=[],tm=[],dirty=false;
 function $(id){return document.getElementById(id)}
 function b64e(s){return btoa(unescape(encodeURIComponent(s)))}
 function b64d(s){return decodeURIComponent(escape(atob(String(s).replace(/\s/g,''))))}
@@ -353,7 +363,7 @@ function fill(){
  $('c_phone').value=c.phone||'';$('c_wa').value=c.whatsapp||'';$('c_mail').value=c.email||'';$('c_fb').value=c.facebook||'';$('c_yt').value=c.youtube||'';$('c_ig').value=c.instagram||'';$('c_ch').value=c.channel||'';$('c_tg').value=c.telegram||'';$('c_addr').value=c.address||'';
  stats=(data.stats||[]).map(function(x){return {n:x.n||'',l:x.l||''}});
  gallery=(data.gallery||[]).map(function(p){return {path:p,preview:''}});
- drawCom();drawNot();matches=(data.matches||[]).map(function(m){return {date:m.date||today(),opponent:m.opponent||'',title:m.title||'',venue:m.venue||'',result:m.result||''}});
+ founder=data.founder&&typeof data.founder==='object'?data.founder:{};$('fo_name').value=founder.name||'';$('fo_title').value=founder.title||'';$('fo_msg').value=founder.message||'';(function(){var p=$('fo_pv');if(founder.photo){p.src=founder.photo;p.style.display='block'}else p.style.display='none'})();drawCom();drawNot();matches=(data.matches||[]).map(function(m){return {date:m.date||today(),opponent:m.opponent||'',title:m.title||'',venue:m.venue||'',result:m.result||''}});
  hist=(data.history||[]).map(function(h){return {when:h.when||'',title:h.title||'',text:h.text||''}});bnp=(data.bnp||[]).map(function(h){return {when:h.when||'',title:h.title||'',text:h.text||''}});loadTour();drawHist();drawBnp();drawMatches();drawStats();drawGal();dirty=false;
 }
 
@@ -544,6 +554,11 @@ $('galFile').onchange=function(e){
  })(0);
 };
 
+/* ---- প্রতিষ্ঠাতা ---- */
+['fo_name','fo_title','fo_msg'].forEach(function(i){$(i).oninput=mark});
+$('fo_file').onchange=function(){var f=this.files[0];if(!f)return;$('fo_st').textContent='ছবি তৈরি হচ্ছে…';
+ prepImage(f,480,true).then(function(du){var path='images/founder-'+Date.now()+'.jpg';return putImage(path,du,'Add founder photo').then(function(){founder.photo=sbMode?du:path;$('fo_pv').src=du;$('fo_pv').style.display='block';$('fo_st').textContent='ছবি যোগ হয়েছে। সংরক্ষণ করুন।';mark()})}).catch(function(e){$('fo_st').textContent=e.message||'ছবি যোগ হয়নি।'})};
+
 /* ---- নোটিশ ---- */
 function drawNot(){
  var host=$('notList');host.innerHTML='';
@@ -573,6 +588,7 @@ function collect(){
  out.aims=lines($('aims').value);
  out.committeeTitle=$('comTitle').value.trim();
  out.committee=committee.filter(function(p){return p.name.trim()}).map(function(p){return {role:p.role.trim(),name:p.name.trim(),phone:(p.phone||'').trim(),photo:p.photo||''}});
+ out.founder={name:$('fo_name').value.trim(),title:$('fo_title').value.trim(),message:$('fo_msg').value.trim(),photo:(typeof founder.photo==='string'&&(/^images\//.test(founder.photo)||/^data:image\/jpeg;base64,/.test(founder.photo)))?founder.photo:''};
  out.notices=notices.filter(function(n){return n.title.trim()}).map(function(n){return {date:n.date||today(),title:n.title.trim(),body:n.body.trim(),image:(typeof n.image==='string'&&(/^images\//.test(n.image)||/^data:image\/jpeg;base64,/.test(n.image)))?n.image:''}});
  out.history=hist.filter(function(h){return h.title.trim()}).map(function(h){return {when:h.when.trim(),title:h.title.trim(),text:h.text.trim()}});
  out.bnp=bnp.filter(function(h){return h.title.trim()}).map(function(h){return {when:h.when.trim(),title:h.title.trim(),text:h.text.trim()}});

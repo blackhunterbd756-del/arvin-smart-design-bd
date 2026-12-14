@@ -269,6 +269,12 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
 .wave{position:absolute;left:0;right:0;bottom:-1px;line-height:0}.wave svg{width:100%;height:60px;display:block}
 .nm{display:block;margin-top:12px;max-width:620px;background:rgba(246,184,59,.16);border:1px solid rgba(246,184,59,.55);border-radius:18px;padding:12px 16px;color:#fff;text-decoration:none;position:relative;z-index:1;line-height:1.5}
 .nm b{color:var(--gold)}.nm small{display:block;opacity:.85}
+.fcard{display:flex;gap:22px;align-items:center;background:#fff;border:1px solid #dbe4f2;border-radius:22px;padding:22px;max-width:840px;box-shadow:0 12px 34px rgba(10,30,80,.08)}
+.fcard .fp{flex:0 0 150px;height:150px;border-radius:50%;overflow:hidden;border:5px solid var(--gold);background:linear-gradient(135deg,#0b2a6f,#2563eb);display:flex;align-items:center;justify-content:center;color:#fff;font-size:56px;font-weight:700}
+.fcard .fp img{width:100%;height:100%;object-fit:cover}
+.fcard h3{margin:0;font-size:24px;color:#071a45}.fcard .ft{color:#b7791f;font-weight:700;margin:2px 0 10px}
+.fcard blockquote{margin:0;padding-left:14px;border-left:4px solid var(--gold);line-height:1.8;color:#2b3a55;white-space:pre-wrap}
+@media(max-width:600px){.fcard{flex-direction:column;text-align:center}.fcard blockquote{text-align:left}}
 .nlist{display:grid;gap:14px;max-width:840px}
 .ni{display:flex;gap:14px;background:#fff;border:1px solid #dbe4f2;border-radius:16px;padding:12px;text-decoration:none;color:inherit;align-items:center}
 .ni .th{flex:0 0 96px;height:76px;border-radius:10px;background:linear-gradient(135deg,#0b2a6f,#2563eb);display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden}
@@ -408,6 +414,11 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
  <div class="steps" id="steps"></div>
  <div class="btns"><a class="btn white" href="membership.html" id="formBtn">সদস্য ভর্তি ফরম (প্রিন্ট)</a><a class="btn ghost hidden" id="callBtn" href="#">ফোন করুন</a><a class="btn ghost hidden" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
 </div></div></section>
+
+<section class="s hidden" id="founder"><div class="wrap">
+ <div class="rv"><div class="eyebrow">প্রতিষ্ঠাতা</div><h2 class="t">আমাদের প্রতিষ্ঠাতা</h2></div>
+ <div class="fcard rv" id="fcard"></div>
+</div></section>
 
 <section class="s alt hidden" id="rules"><div class="wrap">
  <div class="rv" style="text-align:center"><div class="eyebrow" style="justify-content:center">শৃঙ্খলা</div><h2 class="t">নিয়মাবলি ও আচরণবিধি</h2></div>
@@ -574,6 +585,8 @@ $('noticeList').innerHTML=ns.length?ns.map(function(n){
 }).join(''):'<p class="lead">এখন কোনো নোটিশ নেই।</p>';
 (function(){var N=ns.filter(function(n){return n&&n.title}),h=$('newsHome'),l=$('nlist');if(!N.length){h.classList.add('hidden');return}
  l.innerHTML=N.slice(0,3).map(function(n,i){var im=safeUrl(n.image),m=/^(\d{4})-(\d\d)-(\d\d)/.exec(n.date||'');return '<a class="ni" href="news.html#n'+i+'"><div class="th">'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy">':'📰')+'</div><div><h3>'+esc(n.title)+'</h3><small>'+(m?bn(Number(m[3]))+' '+M[Number(m[2])-1]+' '+bn(m[1]):'')+'</small></div></a>'}).join('');h.classList.remove('hidden')})();
+(function(){var f=SITE.founder,s=$('founder');if(!f||typeof f!=='object'||!String(f.name||'').trim()){s.classList.add('hidden');return}
+ var ph=safeUrl(f.photo);$('fcard').innerHTML='<div class="fp">'+(ph?'<img src="'+esc(ph)+'" alt="'+esc(f.name)+'" loading="lazy">':esc(String(f.name).trim().charAt(0)))+'</div><div><h3>'+esc(f.name)+'</h3><div class="ft">'+esc(f.title||'প্রতিষ্ঠাতা')+'</div>'+(f.message?'<blockquote>'+esc(f.message)+'</blockquote>':'')+'</div>';s.classList.remove('hidden')})();
 var hs=(SITE.history||[]).filter(function(h){return h&&h.title});
 if(hs.length){$('histList').innerHTML=hs.map(function(h){return '<div class="hi rv">'+(h.when?'<b>'+esc(h.when)+'</b>':'')+'<h3>'+esc(h.title)+'</h3>'+(h.text?'<p>'+esc(h.text)+'</p>':'')+'</div>'}).join('');$('history').classList.remove('hidden');$('navHist').classList.remove('hidden')}
 var bs=(SITE.bnp||[]).filter(function(h){return h&&h.title});
@@ -648,7 +661,7 @@ function reveal(){
 build();
 /* ---- পেজ সিস্টেম: নিচে স্ক্রল না করে প্রতিটি অংশ আলাদা পেজে খোলে ---- */
 (function(){
-var PAGES={home:['home','statsWrap','hubsec','vibe','newsHome','tick','emg'],about:['about','rules'],history:['history','bnp'],activities:['activities','matches'],committee:['committee'],notices:['notices','gallery'],join:['join','faq'],contact:['contact','donate']};
+var PAGES={home:['home','statsWrap','hubsec','vibe','newsHome','tick','emg'],about:['about','founder','rules'],history:['history','bnp'],activities:['activities','matches'],committee:['committee'],notices:['notices','gallery'],join:['join','faq'],contact:['contact','donate']};
 var OF={};Object.keys(PAGES).forEach(function(p){PAGES[p].forEach(function(id){OF[id]=p})});
 OF.hubsec='home';
 var cur='home',anchor='';
@@ -719,9 +732,9 @@ function newsBits(){var N=Array.isArray(SITE.notices)?SITE.notices.filter(functi
 try{(window.KKsb?KKsb.site():fetch('site-data.json?v='+Date.now()).then(function(r){return r.ok?r.json():null})).then(function(d){
  if(!d||typeof d!=='object')return;
  var arrays={about:1,aims:1,committee:1,notices:1,stats:1,gallery:1,matches:1,history:1,bnp:1,faq:1,rules:1};
- ['intro','about','aims','committeeTitle','committee','notices','contact','stats','gallery','matches','history','bnp','faq','rules','donate'].forEach(function(k){
+ ['intro','about','aims','committeeTitle','committee','notices','contact','stats','gallery','matches','history','bnp','faq','rules','donate','founder'].forEach(function(k){
   var v=d[k];if(v===undefined||v===null)return;
-  if(arrays[k]?Array.isArray(v):((k==='contact'||k==='donate')?typeof v==='object'&&!Array.isArray(v):typeof v==='string'))SITE[k]=v;
+  if(arrays[k]?Array.isArray(v):((k==='contact'||k==='donate'||k==='founder')?typeof v==='object'&&!Array.isArray(v):typeof v==='string'))SITE[k]=v;
  });
  build();newsBits();
  nextMatch(d.tournament&&typeof d.tournament==='object'?d.tournament:null);setInterval(function(){nextMatch(d.tournament&&typeof d.tournament==='object'?d.tournament:null)},60000);
