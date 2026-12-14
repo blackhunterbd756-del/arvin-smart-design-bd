@@ -267,6 +267,8 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
 .clk .tm{font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;font-size:44px;font-weight:600;color:var(--gold);letter-spacing:1px;line-height:1.2}
 .clk .ln{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.12);padding:8px 0;font-size:15px;flex-wrap:wrap}
 .wave{position:absolute;left:0;right:0;bottom:-1px;line-height:0}.wave svg{width:100%;height:60px;display:block}
+.nm{display:block;margin-top:12px;max-width:620px;background:rgba(246,184,59,.16);border:1px solid rgba(246,184,59,.55);border-radius:18px;padding:12px 16px;color:#fff;text-decoration:none;position:relative;z-index:1;line-height:1.5}
+.nm b{color:var(--gold)}.nm small{display:block;opacity:.85}
 .emg{background:#fdeeee;color:#7a1d1d;padding:12px 0;font-size:15px}
 .emg .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .emg a{background:#c0392b;color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:7px 16px;white-space:nowrap}
@@ -318,6 +320,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
   <div class="stats hidden" id="statsWrap"><div class="stats-in" id="statsIn"></div></div>
   <div class="clk" aria-live="off"><small>বাংলাদেশ সময় · GMT+6</small><div class="tm" id="ckT">--:--:--</div>
    <div class="ln"><span id="ckBn"></span><span id="ckEn"></span></div></div>
+  <a class="nm hidden" id="nm" href="tournament.html"></a>
 </div><div class="wave"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30 C200 70 400 0 600 30 S1000 60 1200 20 V60 H0Z" fill="#fdeeee"/></svg></div></section>
 <div class="emg"><div class="wrap"><span>📞 <b>ক্লাবের ফোন:</b> <span id="emgNum">০১৮৮৭৬৮২৬৯৬</span></span><span><a id="emgCall" href="tel:01887682696">কল করুন</a> <a href="activity.html?t=need" style="background:#7a1d1d">রক্ত চাই</a></span></div></div>
 
@@ -663,6 +666,18 @@ document.addEventListener('click',function(e){
 window.addEventListener('popstate',function(){var id=location.hash.slice(1);var page=OF[id]||'home';if(page!==cur||true){if(window.ptGo)window.ptGo(function(){apply(page,id)});else apply(page,id)}});
 var id0=location.hash.slice(1);if(OF[id0]&&OF[id0]!=='home'){cur=OF[id0];window.applyPage();var t=document.getElementById(id0);setTimeout(function(){apply(OF[id0],id0)},60)}else{window.applyPage()}
 })();
+
+function nextMatch(T){var el=$('nm');if(!el)return;el.classList.add('hidden');
+ if(!T||!Array.isArray(T.matches))return;var now=Date.now(),up=null,last=null,N=function(x){return String(x).replace(/\d/g,function(c){return '০১২৩৪৫৬৭৮৯'[c]})};
+ T.matches.forEach(function(m){if(!m||!/^\d{4}-\d\d-\d\d$/.test(m.date||''))return;var tm=/^\d\d:\d\d$/.test(m.time||'')?m.time:'16:00';var t=Date.parse(m.date+'T'+tm+':00+06:00');if(isNaN(t))return;
+  var done=m.sa!==''&&m.sa!=null&&m.sb!==''&&m.sb!=null;
+  if(done){if(!last||t>last.t)last={m:m,t:t}}else if(t>now-3*36e5){if(!up||t<up.t)up={m:m,t:t}}});
+ var h='';
+ if(up){var d=up.t-now,days=Math.floor(d/864e5),hr=Math.floor(d%864e5/36e5),mn=Math.floor(d%36e5/6e4);
+  var left=d<=0?'এখন চলছে':(days>0?N(days)+' দিন '+N(hr)+' ঘণ্টা বাকি':(hr>0?N(hr)+' ঘণ্টা '+N(mn)+' মিনিট বাকি':N(mn)+' মিনিট বাকি'));
+  h+='⚽ <b>পরবর্তী ম্যাচ:</b> '+esc(up.m.a)+' বনাম '+esc(up.m.b)+'<small>'+esc(up.m.date)+(up.m.time?' · '+esc(up.m.time):'')+(up.m.venue?' · '+esc(up.m.venue):'')+' — '+left+'</small>'}
+ if(last){h+=(h?'<small style="margin-top:6px">':'<small>')+'🏆 সর্বশেষ ফল: '+esc(last.m.a)+' '+N(last.m.sa)+' – '+N(last.m.sb)+' '+esc(last.m.b)+'</small>'}
+ if(h){el.innerHTML=h;el.classList.remove('hidden')}}
 /* সম্পাদনা প্যানেল (admin.html) থেকে সংরক্ষিত তথ্য থাকলে তা দিয়ে লেখা বদলায় */
 try{(window.KKsb?KKsb.site():fetch('site-data.json?v='+Date.now()).then(function(r){return r.ok?r.json():null})).then(function(d){
  if(!d||typeof d!=='object')return;
@@ -672,6 +687,7 @@ try{(window.KKsb?KKsb.site():fetch('site-data.json?v='+Date.now()).then(function
   if(arrays[k]?Array.isArray(v):((k==='contact'||k==='donate')?typeof v==='object'&&!Array.isArray(v):typeof v==='string'))SITE[k]=v;
  });
  build();
+ nextMatch(d.tournament&&typeof d.tournament==='object'?d.tournament:null);setInterval(function(){nextMatch(d.tournament&&typeof d.tournament==='object'?d.tournament:null)},60000);
 }).catch(function(){})}catch(e){}
 </script>
 <script>if(window.KK_SB&&KK_SB.url){var il=document.getElementById('inboxLink');if(il)il.classList.remove('hidden')}</script>
