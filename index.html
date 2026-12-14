@@ -406,7 +406,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
 </div></section>
 
 <section class="s" id="committee"><div class="wrap">
- <div class="rv"><div class="eyebrow">নেতৃত্ব</div><h2 class="t" id="comTitle">কার্যনির্বাহী কমিটি</h2>
+ <div class="rv"><div class="eyebrow">নেতৃত্ব</div><h2 class="t" id="comTitle">আহ্বায়ক কমিটি</h2>
  <p class="lead">সংগঠন পরিচালনার দায়িত্বে যাঁরা আছেন।</p></div>
  <div class="grid" id="comGrid"></div>
 </div></section>
@@ -494,7 +494,7 @@ var SITE={
   {i:'edu',t:'আলোচনা ও সচেতনতা সভা',d:'গণতান্ত্রিক মূল্যবোধ ও সচেতন নাগরিকত্ব নিয়ে তরুণদের সঙ্গে আলোচনা।'},
   {i:'blood',t:'রক্তদান',d:'জরুরি রক্তের প্রয়োজনে স্বেচ্ছাসেবী রক্তদাতাদের সংযোগ।'},
   {i:'care',t:'সমাজকল্যাণ',d:'দুস্থদের সহায়তা, ত্রাণ ও মানবিক কাজ।'}
- ],committeeTitle:'কার্যনির্বাহী কমিটি',
+ ],committeeTitle:'আহ্বায়ক কমিটি',
  /* ছবি দিতে photo:'images/নাম.jpg' লিখুন (ছবি রিপোতে images ফোল্ডারে রাখুন)। নাম ফাঁকা রাখলে সারি বাদ যাবে। */
  committee:[
   {role:'সভাপতি',name:'সভাপতির নাম',photo:''},
@@ -589,7 +589,7 @@ $('aboutText').innerHTML=SITE.about.map(function(p){return '<p>'+esc(p)+'</p>'})
 $('aimsList').innerHTML=SITE.aims.map(function(a){return '<li><span class="tick">'+ico('check')+'</span><span>'+esc(a)+'</span></li>'}).join('');
 if(SITE.stats&&SITE.stats.length){$('statsWrap').classList.remove('hidden');$('statsIn').innerHTML=SITE.stats.map(function(s){return '<div class="stat"><b>'+esc(s.n)+'</b><span>'+esc(s.l)+'</span></div>'}).join('')}
 $('actGrid').innerHTML=SITE.activities.map(function(a,k){return '<a class="card act rv" href="'+(a.i==='sport'?'tournament.html':'activity.html?t='+({users:'join',star:'match',edu:'discuss',blood:'blood',care:'care'}[a.i]||'join'))+'"><div class="tile t'+(k%6)+'">'+ico(a.i)+'</div><div><h3>'+esc(a.t)+'</h3><p>'+esc(a.d)+'</p></div></a>'}).join('');
-$('comTitle').textContent=SITE.committeeTitle||'কার্যনির্বাহী কমিটি';
+$('comTitle').textContent=SITE.committeeTitle||'আহ্বায়ক কমিটি';
 $('comGrid').innerHTML=SITE.committee.filter(function(p){return p&&p.name}).map(function(p){
  var ph=safeUrl(p.photo),inner=ph?'<img src="'+esc(ph)+'" alt="'+esc(p.name)+'" loading="lazy">':esc(String(p.name).trim().charAt(0));
  return '<div class="card person rv"><div class="avatar"><div>'+inner+'</div></div><b>'+esc(p.name)+'</b><span>'+esc(p.role||'')+'</span>'+(function(){var d=digits(p.phone);if(!/^(88)?01\d{9}$/.test(d))return '';var w=/^01/.test(d)?'88'+d:d;return '<div class="pc"><a href="tel:'+esc(d)+'">'+esc(p.phone)+'</a><div><a class="b1" href="tel:'+esc(d)+'">কল</a><a class="b2" href="https://wa.me/'+w+'" target="_blank" rel="noopener">WhatsApp</a></div></div>'})()+'</div>';
