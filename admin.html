@@ -348,7 +348,7 @@ function fill(){
  $('aims').value=(data.aims||[]).join('\n');
  $('comTitle').value=data.committeeTitle||'';
  committee=(data.committee||[]).map(function(p){return {role:p.role||'',name:p.name||'',phone:p.phone||'',photo:p.photo||'',preview:''}});
- notices=(data.notices||[]).map(function(n){return {date:n.date||today(),title:n.title||'',body:n.body||''}});
+ notices=(data.notices||[]).map(function(n){return {date:n.date||today(),title:n.title||'',body:n.body||'',image:n.image||''}});
  var c=data.contact||{};
  $('c_phone').value=c.phone||'';$('c_wa').value=c.whatsapp||'';$('c_mail').value=c.email||'';$('c_fb').value=c.facebook||'';$('c_yt').value=c.youtube||'';$('c_ig').value=c.instagram||'';$('c_ch').value=c.channel||'';$('c_tg').value=c.telegram||'';$('c_addr').value=c.address||'';
  stats=(data.stats||[]).map(function(x){return {n:x.n||'',l:x.l||''}});
@@ -553,10 +553,15 @@ function drawNot(){
   var t=el('input',{placeholder:'শিরোনাম'});t.value=n.title;t.oninput=function(){n.title=t.value;mark()};
   var b=el('textarea',{placeholder:'বিস্তারিত'});b.value=n.body;b.oninput=function(){n.body=b.value;mark()};
   var rm=el('button',{cls:'btn s d',type:'button',text:'মুছুন'});rm.onclick=function(){if(confirm('এই নোটিশ মুছবেন?')){notices.splice(i,1);mark();drawNot()}};
-  host.appendChild(el('div',{cls:'item'},[el('label',{cls:'f',text:'তারিখ'}),d,el('label',{cls:'f',text:'শিরোনাম'}),t,el('label',{cls:'f',text:'বিস্তারিত'}),b,el('div',{cls:'row',style:'margin-top:10px'},[rm])]));
+  var pv=el('img',{style:'max-width:100%;max-height:160px;border-radius:10px;margin-top:8px;display:'+(n.image?'block':'none')});if(n.image)pv.src=n.image;
+  var fi=el('input',{type:'file',accept:'image/*'});var fs=el('span',{cls:'muted',style:'margin-left:8px'});
+  fi.onchange=function(){var f=fi.files[0];if(!f)return;fs.textContent='ছবি তৈরি হচ্ছে…';
+   prepImage(f,1000,false).then(function(du){var path='images/news-'+Date.now()+'.jpg';return putImage(path,du,'Add news photo').then(function(){n.image=sbMode?du:path;pv.src=du;pv.style.display='block';fs.textContent='ছবি যোগ হয়েছে। সংরক্ষণ করুন।';mark()})}).catch(function(e){fs.textContent=e.message||'ছবি যোগ হয়নি।'})};
+  var rmi=el('button',{cls:'btn s',type:'button',text:'ছবি সরান'});rmi.onclick=function(){n.image='';pv.style.display='none';mark()};
+  host.appendChild(el('div',{cls:'item'},[el('label',{cls:'f',text:'তারিখ'}),d,el('label',{cls:'f',text:'শিরোনাম'}),t,el('label',{cls:'f',text:'বিস্তারিত'}),b,el('label',{cls:'f',text:'ছবি (ঐচ্ছিক)'}),fi,fs,pv,el('div',{cls:'row',style:'margin-top:10px'},[rmi,rm])]));
  });
 }
-$('notAdd').onclick=function(){notices.unshift({date:today(),title:'',body:''});mark();drawNot()};
+$('notAdd').onclick=function(){notices.unshift({date:today(),title:'',body:'',image:''});mark();drawNot()};
 
 ['intro','about','aims','c_phone','c_wa','c_mail','c_fb','c_yt','c_ig','rulesTx','d_note','d_bkash','d_nagad','d_rocket','d_bank','c_addr'].forEach(function(id){$(id).addEventListener('input',mark)});
 
@@ -568,7 +573,7 @@ function collect(){
  out.aims=lines($('aims').value);
  out.committeeTitle=$('comTitle').value.trim();
  out.committee=committee.filter(function(p){return p.name.trim()}).map(function(p){return {role:p.role.trim(),name:p.name.trim(),phone:(p.phone||'').trim(),photo:p.photo||''}});
- out.notices=notices.filter(function(n){return n.title.trim()}).map(function(n){return {date:n.date||today(),title:n.title.trim(),body:n.body.trim()}});
+ out.notices=notices.filter(function(n){return n.title.trim()}).map(function(n){return {date:n.date||today(),title:n.title.trim(),body:n.body.trim(),image:(typeof n.image==='string'&&(/^images\//.test(n.image)||/^data:image\/jpeg;base64,/.test(n.image)))?n.image:''}});
  out.history=hist.filter(function(h){return h.title.trim()}).map(function(h){return {when:h.when.trim(),title:h.title.trim(),text:h.text.trim()}});
  out.bnp=bnp.filter(function(h){return h.title.trim()}).map(function(h){return {when:h.when.trim(),title:h.title.trim(),text:h.text.trim()}});
  out.matches=matches.filter(function(m){return m.opponent.trim()}).map(function(m){return {date:m.date||today(),opponent:m.opponent.trim(),title:m.title.trim(),venue:m.venue.trim(),result:m.result.trim()}});

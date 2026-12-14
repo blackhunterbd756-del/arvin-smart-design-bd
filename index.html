@@ -269,6 +269,12 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
 .wave{position:absolute;left:0;right:0;bottom:-1px;line-height:0}.wave svg{width:100%;height:60px;display:block}
 .nm{display:block;margin-top:12px;max-width:620px;background:rgba(246,184,59,.16);border:1px solid rgba(246,184,59,.55);border-radius:18px;padding:12px 16px;color:#fff;text-decoration:none;position:relative;z-index:1;line-height:1.5}
 .nm b{color:var(--gold)}.nm small{display:block;opacity:.85}
+.nlist{display:grid;gap:14px;max-width:840px}
+.ni{display:flex;gap:14px;background:#fff;border:1px solid #dbe4f2;border-radius:16px;padding:12px;text-decoration:none;color:inherit;align-items:center}
+.ni .th{flex:0 0 96px;height:76px;border-radius:10px;background:linear-gradient(135deg,#0b2a6f,#2563eb);display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden}
+.ni .th img{width:100%;height:100%;object-fit:cover}
+.ni h3{margin:0 0 4px;font-size:17px;line-height:1.4;color:#071a45}.ni small{color:#5a6a82}
+.nthumb{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:10px}
 .tick{background:#0b2a6f;color:#fff;font-size:15px}
 .tick a{display:flex;gap:12px;align-items:center;color:#fff;text-decoration:none;padding:9px 0;overflow:hidden}
 .tick b{background:var(--gold);color:#3b2400;border-radius:99px;padding:2px 12px;white-space:nowrap;flex:none}
@@ -344,6 +350,12 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
 <section class="s" id="vibe"><div class="wrap">
  <div class="vibe rv" id="vibeBox"><div class="vibe-in"><small>কমল কলি স্পোর্টিং ক্লাব</small><h2>একসঙ্গে খেলি, একসঙ্গে গড়ি</h2><p>খেলার মাঠ থেকে সমাজ পর্যন্ত, সুস্থ ও ঐক্যবদ্ধ তরুণদের পথচলা।</p><a class="btn" href="membership.html" style="background:#f5b83d;color:#3b2400">সদস্য হোন</a><a class="btn" href="#history" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4)">আমাদের গল্প</a></div></div>
  <div class="vals" id="valsBox"></div>
+</div></section>
+
+<section class="s alt hidden" id="newsHome"><div class="wrap">
+ <div class="rv"><div class="eyebrow">খবর</div><h2 class="t">সর্বশেষ খবর</h2></div>
+ <div class="nlist" id="nlist"></div>
+ <p style="margin-top:14px"><a class="btn" href="news.html">সব খবর দেখুন →</a></p>
 </div></section>
 
 <section class="s" id="about"><div class="wrap two">
@@ -558,8 +570,10 @@ $('comGrid').innerHTML=SITE.committee.filter(function(p){return p&&p.name}).map(
 var ns=SITE.notices.slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))});
 $('noticeList').innerHTML=ns.length?ns.map(function(n){
  var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(n.date||''),d=m?'<div class="date">'+bn(Number(m[3]))+'<small>'+M[Number(m[2])-1]+' '+bn(m[1])+'</small></div>':'';
- return '<div class="notice rv">'+d+'<div><h3>'+esc(n.title)+'</h3><p>'+esc(n.body)+'</p></div></div>';
+ var im=safeUrl(n.image);return '<div class="notice rv">'+d+'<div><h3>'+esc(n.title)+'</h3><p>'+esc(n.body)+'</p>'+(im?'<img class="nthumb" src="'+esc(im)+'" alt="" loading="lazy">':'')+'</div></div>';
 }).join(''):'<p class="lead">এখন কোনো নোটিশ নেই।</p>';
+(function(){var N=ns.filter(function(n){return n&&n.title}),h=$('newsHome'),l=$('nlist');if(!N.length){h.classList.add('hidden');return}
+ l.innerHTML=N.slice(0,3).map(function(n,i){var im=safeUrl(n.image),m=/^(\d{4})-(\d\d)-(\d\d)/.exec(n.date||'');return '<a class="ni" href="news.html#n'+i+'"><div class="th">'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy">':'📰')+'</div><div><h3>'+esc(n.title)+'</h3><small>'+(m?bn(Number(m[3]))+' '+M[Number(m[2])-1]+' '+bn(m[1]):'')+'</small></div></a>'}).join('');h.classList.remove('hidden')})();
 var hs=(SITE.history||[]).filter(function(h){return h&&h.title});
 if(hs.length){$('histList').innerHTML=hs.map(function(h){return '<div class="hi rv">'+(h.when?'<b>'+esc(h.when)+'</b>':'')+'<h3>'+esc(h.title)+'</h3>'+(h.text?'<p>'+esc(h.text)+'</p>':'')+'</div>'}).join('');$('history').classList.remove('hidden');$('navHist').classList.remove('hidden')}
 var bs=(SITE.bnp||[]).filter(function(h){return h&&h.title});
@@ -634,7 +648,7 @@ function reveal(){
 build();
 /* ---- পেজ সিস্টেম: নিচে স্ক্রল না করে প্রতিটি অংশ আলাদা পেজে খোলে ---- */
 (function(){
-var PAGES={home:['home','statsWrap','hubsec','vibe','tick','emg'],about:['about','rules'],history:['history','bnp'],activities:['activities','matches'],committee:['committee'],notices:['notices','gallery'],join:['join','faq'],contact:['contact','donate']};
+var PAGES={home:['home','statsWrap','hubsec','vibe','newsHome','tick','emg'],about:['about','rules'],history:['history','bnp'],activities:['activities','matches'],committee:['committee'],notices:['notices','gallery'],join:['join','faq'],contact:['contact','donate']};
 var OF={};Object.keys(PAGES).forEach(function(p){PAGES[p].forEach(function(id){OF[id]=p})});
 OF.hubsec='home';
 var cur='home',anchor='';
