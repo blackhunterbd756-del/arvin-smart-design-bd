@@ -271,10 +271,12 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
 .nm{display:block;margin-top:12px;max-width:620px;background:rgba(246,184,59,.16);border:1px solid rgba(246,184,59,.55);border-radius:18px;padding:12px 16px;color:#fff;text-decoration:none;position:relative;z-index:1;line-height:1.5}
 .nm b{color:var(--gold)}.nm small{display:block;opacity:.85}
 .fcard{display:flex;gap:22px;align-items:center;background:#fff;border:1px solid #dbe4f2;border-radius:22px;padding:22px;max-width:840px;box-shadow:0 12px 34px rgba(10,30,80,.08)}
-.fcard .fp{flex:0 0 150px;height:150px;border-radius:50%;overflow:hidden;border:5px solid var(--gold);background:linear-gradient(135deg,#0b2a6f,#2563eb);display:flex;align-items:center;justify-content:center;color:#fff;font-size:56px;font-weight:700}
+.fcard .fp{flex:0 0 150px;width:150px;min-width:150px;height:150px;border-radius:50%;overflow:hidden;border:5px solid var(--gold);background:linear-gradient(135deg,#0b2a6f,#2563eb);display:flex;align-items:center;justify-content:center;color:#fff;font-size:56px;font-weight:700}
 .fcard .fp img{width:100%;height:100%;object-fit:cover}
 .fcard h3{margin:0;font-size:24px;color:#071a45}.fcard .ft{color:#b7791f;font-weight:700;margin:2px 0 10px}
 .fcard blockquote{margin:0;padding-left:14px;border-left:4px solid var(--gold);line-height:1.8;color:#2b3a55;white-space:pre-wrap}
+.ccard{background:linear-gradient(135deg,#fffaf0,#fff);border:2px solid var(--gold);position:relative}.ccard:before{content:"👑 ক্লাব প্রতিষ্ঠাতা";position:absolute;top:-13px;left:22px;background:var(--gold);color:#3b2400;font-weight:700;font-size:13px;padding:3px 12px;border-radius:99px}
+.wcard{background:linear-gradient(135deg,#071a45,#1e40af);border:0;color:#fff}.wcard h3{color:#fff}.wcard .ft{color:#f5b83d}.wcard blockquote{color:#dbe7ff;border-color:#f5b83d}.wcard .fp{border-color:#fff;position:relative}.wcard:before{content:"💻 ওয়েবসাইট প্রতিষ্ঠাতা";display:block;position:absolute;top:-13px;left:22px;background:#f5b83d;color:#3b2400;font-weight:700;font-size:13px;padding:3px 12px;border-radius:99px}.wcard{position:relative}
 @media(max-width:600px){.fcard{flex-direction:column;text-align:center}.fcard blockquote{text-align:left}}
 /*DV*/.dvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.dv{background:#fff;border:1px solid #e3e8e5;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.05)}.dvt{box-shadow:0 0 0 3px #f5b83d,0 8px 22px rgba(0,0,0,.12)}.dvh{position:relative;display:flex;align-items:center;gap:12px;padding:16px;color:#fff}.dve{font-size:34px;line-height:1}.dvd b{font-size:34px;line-height:1;display:block}.dvd small{font-size:13px;opacity:.95}.dvl{margin-left:auto;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}.dvb{padding:14px 16px 16px}.dvb h3{margin:4px 0 6px;font-size:17px;line-height:1.35}.dvb p{margin:0 0 8px;font-size:14px;color:#44514b;line-height:1.6}.dvb .dvm{font-weight:600;color:#0a5a3a}.dvk{font-size:12px;font-weight:700;color:#0a7a4b;background:#e6f4ec;padding:2px 9px;border-radius:99px}.dvb details{margin-top:6px;font-size:14px}.dvb summary{cursor:pointer;font-weight:700;color:#0a5a3a}.dvb ul{margin:8px 0 0;padding-left:20px;line-height:1.7}
 .nlist{display:grid;gap:14px;max-width:840px}
@@ -398,10 +400,20 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
  <div class="grid" id="matchGrid"></div>
 </div></section>
 
+<section class="s hidden" id="founder"><div class="wrap">
+ <div class="rv"><div class="eyebrow">ক্লাব</div><h2 class="t">ক্লাবের প্রতিষ্ঠাতা</h2><p class="lead" style="margin:6px 0 0">যাঁর স্বপ্ন ও উদ্যোগে ১১ অক্টোবর ২০২৪-এ কমল কলি স্পোর্টিং ক্লাবের যাত্রা শুরু।</p></div>
+ <div class="fcard ccard rv" id="fcard"></div>
+</div></section>
+
 <section class="s" id="committee"><div class="wrap">
  <div class="rv"><div class="eyebrow">নেতৃত্ব</div><h2 class="t" id="comTitle">কার্যনির্বাহী কমিটি</h2>
  <p class="lead">সংগঠন পরিচালনার দায়িত্বে যাঁরা আছেন।</p></div>
  <div class="grid" id="comGrid"></div>
+</div></section>
+
+<section class="s hidden" id="webfounder"><div class="wrap">
+ <div class="rv"><div class="eyebrow">ওয়েবসাইট</div><h2 class="t">ওয়েবসাইট প্রতিষ্ঠাতা</h2><p class="lead" style="margin:6px 0 0">এই ওয়েবসাইটের পরিকল্পনা ও নির্মাণের উদ্যোক্তা।</p></div>
+ <div class="fcard wcard rv" id="wfcard"></div>
 </div></section>
 
 <section class="s alt" id="notices"><div class="wrap">
@@ -423,15 +435,6 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
  <div class="btns"><a class="btn white" href="membership.html" id="formBtn">সদস্য ভর্তি ফরম (প্রিন্ট)</a><a class="btn ghost hidden" id="callBtn" href="#">ফোন করুন</a><a class="btn ghost hidden" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
 </div></div></section>
 
-<section class="s alt hidden" id="webfounder"><div class="wrap">
- <div class="rv"><div class="eyebrow">ওয়েবসাইট</div><h2 class="t">ওয়েবসাইট প্রতিষ্ঠাতা</h2></div>
- <div class="fcard rv" id="wfcard"></div>
-</div></section>
-
-<section class="s hidden" id="founder"><div class="wrap">
- <div class="rv"><div class="eyebrow">ক্লাব</div><h2 class="t">ক্লাব প্রতিষ্ঠাতা</h2></div>
- <div class="fcard rv" id="fcard"></div>
-</div></section>
 
 <section class="s alt hidden" id="rules"><div class="wrap">
  <div class="rv" style="text-align:center"><div class="eyebrow" style="justify-content:center">শৃঙ্খলা</div><h2 class="t">নিয়মাবলি ও আচরণবিধি</h2></div>
@@ -681,7 +684,7 @@ function reveal(){
 build();
 /* ---- পেজ সিস্টেম: নিচে স্ক্রল না করে প্রতিটি অংশ আলাদা পেজে খোলে ---- */
 (function(){
-var PAGES={home:['home','statsWrap','hubsec','vibe','daysHome','newsHome','tick','emg'],about:['about','founder','webfounder','rules'],history:['history','bnp'],activities:['activities','matches'],committee:['committee'],notices:['notices','gallery'],join:['join','faq'],contact:['contact','donate']};
+var PAGES={home:['home','statsWrap','hubsec','vibe','daysHome','newsHome','tick','emg'],about:['about','rules'],history:['history','bnp'],activities:['activities','matches'],committee:['founder','committee','webfounder'],notices:['notices','gallery'],join:['join','faq'],contact:['contact','donate']};
 var OF={};Object.keys(PAGES).forEach(function(p){PAGES[p].forEach(function(id){OF[id]=p})});
 OF.hubsec='home';
 var cur='home',anchor='';
