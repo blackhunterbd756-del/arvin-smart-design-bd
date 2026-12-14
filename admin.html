@@ -216,6 +216,8 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
    <div><label class="f">ফেসবুক পেজের লিংক</label><input id="c_fb" placeholder="https://facebook.com/..."></div>
    <div><label class="f">ইউটিউব চ্যানেলের লিংক (ঐচ্ছিক)</label><input id="c_yt" placeholder="https://youtube.com/..."></div>
    <div><label class="f">ইনস্টাগ্রামের লিংক (ঐচ্ছিক)</label><input id="c_ig" placeholder="https://instagram.com/..."></div>
+   <div><label class="f">WhatsApp চ্যানেল/গ্রুপের লিংক — নতুন নোটিশ ফোনে পেতে (ঐচ্ছিক)</label><input id="c_ch" placeholder="https://whatsapp.com/channel/..."></div>
+   <div><label class="f">Telegram চ্যানেলের লিংক (ঐচ্ছিক)</label><input id="c_tg" placeholder="https://t.me/..."></div>
   </div>
   <label class="f">ঠিকানা</label><input id="c_addr">
  </div>
@@ -348,7 +350,7 @@ function fill(){
  committee=(data.committee||[]).map(function(p){return {role:p.role||'',name:p.name||'',phone:p.phone||'',photo:p.photo||'',preview:''}});
  notices=(data.notices||[]).map(function(n){return {date:n.date||today(),title:n.title||'',body:n.body||''}});
  var c=data.contact||{};
- $('c_phone').value=c.phone||'';$('c_wa').value=c.whatsapp||'';$('c_mail').value=c.email||'';$('c_fb').value=c.facebook||'';$('c_yt').value=c.youtube||'';$('c_ig').value=c.instagram||'';$('c_addr').value=c.address||'';
+ $('c_phone').value=c.phone||'';$('c_wa').value=c.whatsapp||'';$('c_mail').value=c.email||'';$('c_fb').value=c.facebook||'';$('c_yt').value=c.youtube||'';$('c_ig').value=c.instagram||'';$('c_ch').value=c.channel||'';$('c_tg').value=c.telegram||'';$('c_addr').value=c.address||'';
  stats=(data.stats||[]).map(function(x){return {n:x.n||'',l:x.l||''}});
  gallery=(data.gallery||[]).map(function(p){return {path:p,preview:''}});
  drawCom();drawNot();matches=(data.matches||[]).map(function(m){return {date:m.date||today(),opponent:m.opponent||'',title:m.title||'',venue:m.venue||'',result:m.result||''}});
@@ -576,7 +578,7 @@ function collect(){
    if(m.sa!==''&&m.sb!==''){o.sa=Math.max(0,parseInt(m.sa,10)||0);o.sb=Math.max(0,parseInt(m.sb,10)||0)}return o})}}else{delete out.tournament}
  out.stats=stats.filter(function(x){return x.n.trim()||x.l.trim()}).map(function(x){return {n:x.n.trim(),l:x.l.trim()}});
  out.gallery=gallery.map(function(g){return g.path});
- out.contact={address:$('c_addr').value.trim(),phone:$('c_phone').value.trim(),whatsapp:$('c_wa').value.trim(),email:$('c_mail').value.trim(),facebook:$('c_fb').value.trim(),youtube:$('c_yt').value.trim(),instagram:$('c_ig').value.trim()};
+ out.contact={address:$('c_addr').value.trim(),phone:$('c_phone').value.trim(),whatsapp:$('c_wa').value.trim(),email:$('c_mail').value.trim(),facebook:$('c_fb').value.trim(),youtube:$('c_yt').value.trim(),instagram:$('c_ig').value.trim(),channel:$('c_ch').value.trim(),telegram:$('c_tg').value.trim()};
  out.rules=lines($('rulesTx').value);
  out.donate={note:$('d_note').value.trim(),bkash:$('d_bkash').value.trim(),nagad:$('d_nagad').value.trim(),rocket:$('d_rocket').value.trim(),bank:$('d_bank').value.trim()};
  return out;

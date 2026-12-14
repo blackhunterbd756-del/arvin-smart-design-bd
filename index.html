@@ -269,6 +269,17 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
 .wave{position:absolute;left:0;right:0;bottom:-1px;line-height:0}.wave svg{width:100%;height:60px;display:block}
 .nm{display:block;margin-top:12px;max-width:620px;background:rgba(246,184,59,.16);border:1px solid rgba(246,184,59,.55);border-radius:18px;padding:12px 16px;color:#fff;text-decoration:none;position:relative;z-index:1;line-height:1.5}
 .nm b{color:var(--gold)}.nm small{display:block;opacity:.85}
+.tick{background:#0b2a6f;color:#fff;font-size:15px}
+.tick a{display:flex;gap:12px;align-items:center;color:#fff;text-decoration:none;padding:9px 0;overflow:hidden}
+.tick b{background:var(--gold);color:#3b2400;border-radius:99px;padding:2px 12px;white-space:nowrap;flex:none}
+.trk{display:block;overflow:hidden;flex:1;white-space:nowrap}
+.trk span{display:inline-block;padding-left:100%;animation:tk 28s linear infinite}
+@keyframes tk{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.trk span{animation:none;padding-left:0}}
+.nbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.nbtn a{background:#25a244;color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:10px 18px}
+.nbtn a.tg{background:#229ed9}
+#mbar a.dot i{position:relative}#mbar a.dot i:after{content:"";position:absolute;top:-2px;right:-4px;width:10px;height:10px;border-radius:50%;background:#ff3b30;border:2px solid #071a45}
 .emg{background:#fdeeee;color:#7a1d1d;padding:12px 0;font-size:15px}
 .emg .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .emg a{background:#c0392b;color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:7px 16px;white-space:nowrap}
@@ -322,7 +333,8 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
    <div class="ln"><span id="ckBn"></span><span id="ckEn"></span></div></div>
   <a class="nm hidden" id="nm" href="tournament.html"></a>
 </div><div class="wave"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30 C200 70 400 0 600 30 S1000 60 1200 20 V60 H0Z" fill="#fdeeee"/></svg></div></section>
-<div class="emg"><div class="wrap"><span>📞 <b>ক্লাবের ফোন:</b> <span id="emgNum">০১৮৮৭৬৮২৬৯৬</span></span><span><a id="emgCall" href="tel:01887682696">কল করুন</a> <a href="activity.html?t=need" style="background:#7a1d1d">রক্ত চাই</a></span></div></div>
+<div class="tick hidden" id="tick"><div class="wrap"><a href="#notices"><b>📢 খবর</b><span class="trk"><span id="tk"></span></span></a></div></div>
+<div class="emg" id="emg"><div class="wrap"><span>📞 <b>ক্লাবের ফোন:</b> <span id="emgNum">০১৮৮৭৬৮২৬৯৬</span></span><span><a id="emgCall" href="tel:01887682696">কল করুন</a> <a href="activity.html?t=need" style="background:#7a1d1d">রক্ত চাই</a></span></div></div>
 
 <section class="s alt" id="hubsec"><div class="wrap">
  <div class="rv" style="text-align:center"><div class="eyebrow" style="justify-content:center">মেনু</div><h2 class="t">আমাদের ক্লাব এক নজরে</h2></div>
@@ -368,6 +380,7 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
 
 <section class="s alt" id="notices"><div class="wrap">
  <div class="rv"><div class="eyebrow">নোটিশ বোর্ড</div><h2 class="t">সাম্প্রতিক নোটিশ ও খবর</h2></div>
+ <div class="nbtn hidden" id="nbtn"></div>
  <div class="timeline" id="noticeList"></div>
 </div></section>
 
@@ -621,14 +634,14 @@ function reveal(){
 build();
 /* ---- পেজ সিস্টেম: নিচে স্ক্রল না করে প্রতিটি অংশ আলাদা পেজে খোলে ---- */
 (function(){
-var PAGES={home:['home','statsWrap','hubsec','vibe'],about:['about','rules'],history:['history','bnp'],activities:['activities','matches'],committee:['committee'],notices:['notices','gallery'],join:['join','faq'],contact:['contact','donate']};
+var PAGES={home:['home','statsWrap','hubsec','vibe','tick','emg'],about:['about','rules'],history:['history','bnp'],activities:['activities','matches'],committee:['committee'],notices:['notices','gallery'],join:['join','faq'],contact:['contact','donate']};
 var OF={};Object.keys(PAGES).forEach(function(p){PAGES[p].forEach(function(id){OF[id]=p})});
 OF.hubsec='home';
 var cur='home',anchor='';
 try{history.scrollRestoration='manual'}catch(e){}
 function mark(){
  document.querySelectorAll('#menu a').forEach(function(a){var h=a.getAttribute('href')||'';a.classList.toggle('act',h.charAt(0)==='#'&&OF[h.slice(1)]===cur&&cur!=='home')});
- document.querySelectorAll('#mbar a[data-s]').forEach(function(a){a.classList.toggle('on',OF[a.getAttribute('data-s')]===cur)});
+ document.querySelectorAll('#mbar a[data-s]').forEach(function(a){a.classList.toggle('on',OF[a.getAttribute('data-s')]===cur)}); try{newsBits()}catch(e){}
 }
 window.applyPage=function(){
  var first=null;
@@ -678,6 +691,16 @@ function nextMatch(T){var el=$('nm');if(!el)return;el.classList.add('hidden');
   h+='⚽ <b>পরবর্তী ম্যাচ:</b> '+esc(up.m.a)+' বনাম '+esc(up.m.b)+'<small>'+esc(up.m.date)+(up.m.time?' · '+esc(up.m.time):'')+(up.m.venue?' · '+esc(up.m.venue):'')+' — '+left+'</small>'}
  if(last){h+=(h?'<small style="margin-top:6px">':'<small>')+'🏆 সর্বশেষ ফল: '+esc(last.m.a)+' '+N(last.m.sa)+' – '+N(last.m.sb)+' '+esc(last.m.b)+'</small>'}
  if(h){el.innerHTML=h;el.classList.remove('hidden')}}
+
+function newsBits(){var N=Array.isArray(SITE.notices)?SITE.notices.filter(function(n){return n&&n.title}):[];
+ var t=$('tick');if(t){if(N.length){$('tk').textContent=N.slice(0,5).map(function(n){return n.title}).join('   •   ');t.classList.remove('hidden')}else t.classList.add('hidden')}
+ var c=SITE.contact||{},b=$('nbtn'),h='';function ok(u){return /^https:\/\/[^\s"'<>]+$/.test(String(u||''))}
+ if(ok(c.channel))h+='<a href="'+esc(c.channel)+'" target="_blank" rel="noopener">🔔 WhatsApp-এ নোটিশ পান</a>';
+ if(ok(c.telegram))h+='<a class="tg" href="'+esc(c.telegram)+'" target="_blank" rel="noopener">✈️ Telegram-এ নোটিশ পান</a>';
+ if(b){b.innerHTML=h;b.classList.toggle('hidden',!h)}
+ var sig=N.length?String(N[0].date||'')+'|'+N[0].title:'',seen='';try{seen=localStorage.getItem('kk_seen')||''}catch(e){}
+ var a=document.querySelector('#mbar a[data-s="notices"]');if(a){var on=document.querySelector('#mbar a.on'),onN=!!on&&on.getAttribute('data-s')==='notices';
+  if(onN){try{localStorage.setItem('kk_seen',sig)}catch(e){}a.classList.remove('dot')}else a.classList.toggle('dot',!!sig&&sig!==seen)}}
 /* সম্পাদনা প্যানেল (admin.html) থেকে সংরক্ষিত তথ্য থাকলে তা দিয়ে লেখা বদলায় */
 try{(window.KKsb?KKsb.site():fetch('site-data.json?v='+Date.now()).then(function(r){return r.ok?r.json():null})).then(function(d){
  if(!d||typeof d!=='object')return;
@@ -686,7 +709,7 @@ try{(window.KKsb?KKsb.site():fetch('site-data.json?v='+Date.now()).then(function
   var v=d[k];if(v===undefined||v===null)return;
   if(arrays[k]?Array.isArray(v):((k==='contact'||k==='donate')?typeof v==='object'&&!Array.isArray(v):typeof v==='string'))SITE[k]=v;
  });
- build();
+ build();newsBits();
  nextMatch(d.tournament&&typeof d.tournament==='object'?d.tournament:null);setInterval(function(){nextMatch(d.tournament&&typeof d.tournament==='object'?d.tournament:null)},60000);
 }).catch(function(){})}catch(e){}
 </script>
