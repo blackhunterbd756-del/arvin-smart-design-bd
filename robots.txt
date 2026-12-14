@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /inbox.html
+Disallow: /member.html
 Disallow: /organization.html
 Sitemap: https://blackhunterbd756-del.github.io/arvin-smart-design-bd/sitemap.xml

@@ -134,6 +134,12 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
   <label class="f">বাণী / কথা</label><textarea id="wf_msg" placeholder="ওয়েবসাইট বানানোর উদ্দেশ্য ও বার্তা…"></textarea>
  </div>
 
+ <div class="card" id="propCard" style="display:none">
+  <h2>সদস্যদের পাঠানো নোটিশ প্রস্তাব <span class="muted" id="propCnt"></span></h2>
+  <p class="muted">"অনুমোদন" চাপলে নোটিশ সঙ্গে সঙ্গে সাইটে চলে যাবে।</p>
+  <div id="propList"></div>
+ </div>
+
  <div class="card">
   <h2>নোটিশ ও খবর</h2>
   <div id="notList"></div>
@@ -304,7 +310,7 @@ function uLogin(){
  if(!u||!p){msg(m,'err','ইউজারনেম ও পাসওয়ার্ড লিখুন।');return}
  $('uLogin').disabled=true;msg(m,'info','যাচাই করা হচ্ছে…');
  if(window.KKsb&&KKsb.enabled){
-  KKsb.login(u,p).then(function(){sbMode=true;return loadSb()}).then(function(){showEditor();$('acctCard').classList.add('hidden');msg(m,'','')}).catch(function(e){sbMode=false;KKsb.logout();vaultLogin(u,p,m)});
+  KKsb.login(u,p).then(function(){return KKsb.isApprover()}).then(function(ap){if(!ap){location.href='member.html';return new Promise(function(){})}sbMode=true;return loadSb()}).then(function(){showEditor();drawProps();$('acctCard').classList.add('hidden');msg(m,'','')}).catch(function(e){sbMode=false;KKsb.logout();vaultLogin(u,p,m)});
   return}
  vaultLogin(u,p,m);
 }
@@ -590,6 +596,21 @@ $('wf_file').onchange=function(){var f=this.files[0];if(!f)return;$('wf_st').tex
  prepImage(f,480,true).then(function(du){var path='images/webfounder-'+Date.now()+'.jpg';return putImage(path,du,'Add web founder photo').then(function(){wfounder.photo=sbMode?du:path;$('wf_pv').src=du;$('wf_pv').style.display='block';$('wf_st').textContent='ছবি যোগ হয়েছে। সংরক্ষণ করুন।';mark()})}).catch(function(e){$('wf_st').textContent=e.message||'ছবি যোগ হয়নি।'})};
 
 /* ---- নোটিশ ---- */
+function drawProps(){
+ if(!sbMode)return;
+ KKsb.proposals().then(function(rows){
+  var P=rows.filter(function(r){return r.status==='pending'});$('propCard').style.display=rows.length?'block':'none';$('propCnt').textContent=P.length?'('+P.length+'টি অপেক্ষায়)':'';
+  var host=$('propList');host.innerHTML='';
+  if(!P.length)host.appendChild(el('p',{cls:'muted',text:'অপেক্ষায় কোনো প্রস্তাব নেই।'}));
+  P.forEach(function(r){
+   var ok=el('button',{cls:'btn s',type:'button',text:'অনুমোদন'}),no=el('button',{cls:'btn s d',type:'button',text:'বাতিল'});
+   ok.onclick=function(){ok.disabled=true;notices.unshift({date:today(),title:r.title,body:r.body,image:''});drawNot();var d=collect();
+    KKsb.saveSite(d).then(function(){data=d;dirty=false;return KKsb.setProposal(r.id,'approved')}).then(drawProps).catch(function(e){notices.shift();drawNot();ok.disabled=false;alert(e.message||'হয়নি')})};
+   no.onclick=function(){KKsb.setProposal(r.id,'rejected').then(drawProps).catch(function(e){alert(e.message)})};
+   host.appendChild(el('div',{cls:'item'},[el('b',{text:r.title}),el('div',{cls:'muted',text:'পাঠিয়েছেন: '+String(r.author).replace('@komolkoli.club','')}),el('p',{text:r.body,style:'white-space:pre-wrap'}),el('div',{cls:'row'},[ok,no])]));
+  });
+ }).catch(function(){});
+}
 function drawNot(){
  var host=$('notList');host.innerHTML='';
  if(!notices.length)host.appendChild(el('p',{cls:'muted',text:'এখনো কোনো নোটিশ নেই।'}));
