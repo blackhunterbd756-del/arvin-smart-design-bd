@@ -49,6 +49,7 @@ input{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #c8d4e8;borde
   <div class="err" id="lerr"></div>
  </div>
  <div id="box" class="hidden">
+  <div class="card" id="who" style="font-size:14px"></div>
   <div class="card"><h1>নতুন নোটিশের প্রস্তাব</h1>
    <p class="muted">এখানে লিখে পাঠান। আহ্বায়ক বা সদস্য সচিব অনুমোদন করলে সাইটে আসবে।</p>
    <label>শিরোনাম</label><input id="t" maxlength="150">
@@ -66,7 +67,9 @@ var SN={pending:'অপেক্ষায়',approved:'অনুমোদিত
 function draw(rows){var me=(KKsb.user()||{}).u||'';me=(me.indexOf('@')>-1?me:me.toLowerCase()+'@komolkoli.club').toLowerCase();
  var L=rows.filter(function(r){return r.author===me});
  $('list').innerHTML=L.length?L.map(function(r){return '<div class="card it '+(r.status==='approved'?'approved':r.status==='rejected'?'rejected':'new')+'"><div class="meta"><b>'+esc(r.title)+'</b><span>'+esc(SN[r.status]||r.status)+'</span></div><pre>'+esc(r.body)+'</pre></div>'}).join(''):'<p class="muted">এখনো কিছু পাঠাননি।</p>'}
-function load(){$('login').classList.add('hidden');$('box').classList.remove('hidden');$('out').classList.remove('hidden');
+function who(){var u=(KKsb.user()||{}).u||'',em=(u.indexOf('@')>-1?u:u.toLowerCase()+'@komolkoli.club');$('who').innerHTML='লগইন করা অ্যাকাউন্ট: <b>'+esc(em)+'</b>';
+ KKsb.isApprover().then(function(ap){if(ap)$('who').innerHTML+='<br>আপনি অনুমোদনকারী। <a href="admin.html">এডমিন (সম্পাদনা) পাতায় যান →</a> · <a href="tournament-admin.html">টুর্নামেন্ট ম্যানেজার →</a>';else $('who').innerHTML+='<br><span class="muted">আপনি অনুমোদনকারী নন, তাই নোটিশ প্রস্তাব পাঠাতে পারবেন।</span>'})}
+function load(){who();$('login').classList.add('hidden');$('box').classList.remove('hidden');$('out').classList.remove('hidden');
  KKsb.proposals().then(draw).catch(function(x){$('box').classList.add('hidden');$('out').classList.add('hidden');$('login').classList.remove('hidden');$('lerr').textContent=x.message})}
 function login(){var u=$('u').value.trim(),p=$('p').value;if(!u||!p){$('lerr').textContent='ইউজারনেম ও পাসওয়ার্ড লিখুন।';return}$('lerr').textContent='যাচাই করা হচ্ছে…';$('go').disabled=true;
  KKsb.login(u,p).then(function(){$('lerr').textContent='';load()}).catch(function(x){$('lerr').textContent=x.message||'সমস্যা হয়েছে।'}).then(function(){$('go').disabled=false})}

@@ -318,7 +318,7 @@ function uLogin(){
  if(!u||!p){msg(m,'err','ইউজারনেম ও পাসওয়ার্ড লিখুন।');return}
  $('uLogin').disabled=true;msg(m,'info','যাচাই করা হচ্ছে…');
  if(window.KKsb&&KKsb.enabled){
-  KKsb.login(u,p).then(function(){return KKsb.isApprover()}).then(function(ap){if(!ap){location.href='member.html';return new Promise(function(){})}sbMode=true;return loadSb()}).then(function(){showEditor();drawProps();$('acctCard').classList.add('hidden');msg(m,'','')}).catch(function(e){sbMode=false;KKsb.logout();vaultLogin(u,p,m)});
+  KKsb.login(u,p).then(function(){return KKsb.isApprover()}).then(function(ap){if(!ap){alert('এই অ্যাকাউন্ট অনুমোদনকারী নয়, তাই সদস্য পাতায় নেওয়া হচ্ছে।');location.href='member.html';return new Promise(function(){})}sbMode=true;return loadSb()}).then(function(){showEditor();drawProps();$('acctCard').classList.add('hidden');msg(m,'','')}).catch(function(e){sbMode=false;KKsb.logout();vaultLogin(u,p,m)});
   return}
  vaultLogin(u,p,m);
 }
