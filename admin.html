@@ -479,7 +479,7 @@ $('impBtn').onclick=function(){
 function loadTour(){var t=data.tournament||{};
  $('t_name').value=t.name||'';$('t_game').value=t.game||'ফুটবল';$('t_win').value=(t.win==null?3:t.win);$('t_draw').value=(t.draw==null?1:t.draw);
  $('t_teams').value=(t.teams||[]).join('\n');
- tm=(t.matches||[]).map(function(m){return {round:m.round||'',date:m.date||'',time:m.time||'',venue:m.venue||'',a:m.a||'',b:m.b||'',sa:m.sa==null?'':String(m.sa),sb:m.sb==null?'':String(m.sb),ko:!!m.ko,note:m.note||''}});
+ tm=(t.matches||[]).map(function(m){return {round:m.round||'',date:m.date||'',time:m.time||'',venue:m.venue||'',a:m.a||'',b:m.b||'',sa:m.sa==null?'':String(m.sa),sb:m.sb==null?'':String(m.sb),ko:!!m.ko,note:m.note||'',w:m.w||''}});
  drawTm()}
 function teamList(){return lines($('t_teams').value)}
 function drawTm(){
@@ -661,9 +661,9 @@ function collect(){
  out.bnp=bnp.filter(function(h){return h.title.trim()}).map(function(h){return {when:h.when.trim(),title:h.title.trim(),text:h.text.trim()}});
  out.matches=matches.filter(function(m){return m.opponent.trim()}).map(function(m){return {date:m.date||today(),opponent:m.opponent.trim(),title:m.title.trim(),venue:m.venue.trim(),result:m.result.trim()}});
  var tn=$('t_name').value.trim(),tt=teamList();
- if(tn||tt.length||tm.length){out.tournament={name:tn,game:$('t_game').value,win:Math.max(0,parseInt($('t_win').value,10)||0),draw:Math.max(0,parseInt($('t_draw').value,10)||0),teams:tt,
-  matches:tm.filter(function(m){return m.a&&m.b&&m.a!==m.b}).map(function(m){var o={round:m.round.trim(),date:m.date,time:m.time,venue:m.venue.trim(),a:m.a,b:m.b,ko:!!m.ko,note:m.note.trim()};
-   if(m.sa!==''&&m.sb!==''){o.sa=Math.max(0,parseInt(m.sa,10)||0);o.sb=Math.max(0,parseInt(m.sb,10)||0)}return o})}}else{delete out.tournament}
+ if(tn||tt.length||tm.length){out.tournament=Object.assign({},data&&data.tournament||{},{name:tn,game:$('t_game').value,win:Math.max(0,parseInt($('t_win').value,10)||0),draw:Math.max(0,parseInt($('t_draw').value,10)||0),teams:tt,
+  matches:tm.filter(function(m){return m.a&&m.b&&m.a!==m.b}).map(function(m){var o={round:m.round.trim(),date:m.date,time:m.time,venue:m.venue.trim(),a:m.a,b:m.b,ko:!!m.ko,note:m.note.trim()};if(m.w)o.w=m.w;
+   if(m.sa!==''&&m.sb!==''){o.sa=Math.max(0,parseInt(m.sa,10)||0);o.sb=Math.max(0,parseInt(m.sb,10)||0)}return o})})}else{delete out.tournament}
  out.stats=stats.filter(function(x){return x.n.trim()||x.l.trim()}).map(function(x){return {n:x.n.trim(),l:x.l.trim()}});
  out.gallery=gallery.map(function(g){return g.path});
  out.contact={address:$('c_addr').value.trim(),phone:$('c_phone').value.trim(),whatsapp:$('c_wa').value.trim(),email:$('c_mail').value.trim(),facebook:$('c_fb').value.trim(),youtube:$('c_yt').value.trim(),instagram:$('c_ig').value.trim(),channel:$('c_ch').value.trim(),telegram:$('c_tg').value.trim()};
