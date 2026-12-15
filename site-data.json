@@ -275,8 +275,5 @@
     "photo": ""
   },
   "rev": 2,
-  "force": ["committeeTitle", 
-    "committee",
-    "founder"
-  ]
+  "force": []
 }
