@@ -335,6 +335,17 @@ h2.t:after{content:"";display:block;width:54px;height:4px;border-radius:4px;marg
 #members{background:rgba(255,255,255,.93) !important}
 .mcnt{font-size:.55em;background:var(--gold);color:#3b2400;border-radius:99px;padding:2px 12px;vertical-align:middle}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:6px}.mem{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 4px 12px rgba(10,30,80,.05)}.mem i{font-style:normal;flex:0 0 38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--navy2),var(--blue));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}.mem span{font-weight:600;color:var(--navy);line-height:1.3}
+/* খবরের ফিতা ও জরুরি ফিতা ঠিকঠাক */
+#tick{width:auto !important;height:auto !important;border-radius:0 !important;display:block !important;margin:0 !important;flex:none !important;background:linear-gradient(90deg,#071a45,#0b2a6f) !important;font-size:15px !important;align-items:initial !important;justify-content:initial !important;box-shadow:0 6px 16px rgba(7,26,69,.18);position:relative;z-index:3}
+#tick .wrap{padding-top:0;padding-bottom:0}
+#tick a{padding:10px 0 !important;gap:12px}
+#tick b{font-size:14px}
+.emg{padding:14px 0 !important}
+.emg .wrap{display:flex !important;flex-direction:row !important;flex-wrap:wrap !important;gap:10px 14px !important;justify-content:space-between}
+.emg .wrap>span:first-child{flex:1 1 100%;font-size:16px}
+.emg .wrap>span:last-child{flex:1 1 100%;display:flex;gap:10px}
+.emg .wrap>span:last-child a{flex:1;text-align:center;padding:10px 14px;font-size:15px}
+@media(min-width:700px){.emg .wrap>span:first-child{flex:1 1 auto}.emg .wrap>span:last-child{flex:0 0 auto}.emg .wrap>span:last-child a{flex:none}}
 </style>
 </head>
 <body>
