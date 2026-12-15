@@ -44,3 +44,5 @@ document.addEventListener('click',function(e){
  setTimeout(function(){location.href=h},520);
 });
 })();
+/* ভাষা বদল (বাংলা/English) শুধু জনসাধারণের পাতায় */
+if(!/(admin|organization|inbox|member|tournament-admin)\.html/.test(location.pathname)){var _l=document.createElement('script');_l.src='i18n.js?v=1';_l.defer=true;document.head.appendChild(_l)}
