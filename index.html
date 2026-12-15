@@ -315,6 +315,23 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
  .join{padding:36px 22px;border-radius:22px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+/* hero v3: সাংগঠনিক ব্র্যান্ড ব্যাকগ্রাউন্ড */
+.hero{background:url(images/hero-art.svg) center/cover no-repeat,#06184a !important;padding:120px 0 120px !important}
+.hero:before{content:"" !important;display:block !important;position:absolute !important;inset:auto !important;right:-60px !important;bottom:40px !important;left:auto !important;top:auto !important;width:380px;height:380px;background:url(logo.svg) center/contain no-repeat !important;opacity:.17;filter:none !important;transform:none !important;-webkit-mask-image:none !important;mask-image:none !important;pointer-events:none}
+.hero:after{content:"" !important;display:block !important;position:absolute !important;inset:0 !important;background:linear-gradient(180deg,rgba(5,16,47,0) 40%,rgba(5,16,47,.55) 100%) !important;pointer-events:none}
+.hero .pill{background:rgba(255,255,255,.12);border:1px solid rgba(245,184,61,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero h1{text-shadow:0 4px 24px rgba(0,0,0,.35)}
+.hero .btns .btn.gold{box-shadow:0 12px 30px rgba(245,184,61,.45)}
+@media(max-width:900px){.hero{padding:96px 0 76px !important}.hero:before{width:250px;height:250px;right:-70px !important;bottom:60px !important;opacity:.16}}
+/* হোম আরও সুন্দর */
+h2.t:after{content:"";display:block;width:54px;height:4px;border-radius:4px;margin-top:10px;background:linear-gradient(90deg,var(--gold),#ff9d3d)}
+.rv[style*="center"] h2.t:after{margin-left:auto;margin-right:auto}
+.card,.dv,.stat{transition:transform .25s ease,box-shadow .25s ease}.card:hover,.dv:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(10,30,80,.14)}
+#family{background:#fff !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+.fam{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 22px 50px rgba(7,26,69,.28);min-height:260px;color:#fff;background:#06184a}
+.fam img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover}
+.fam .cap{position:absolute;left:0;right:0;bottom:0;padding:70px 22px 20px;background:linear-gradient(180deg,transparent,rgba(5,16,47,.92))}
+.fam .cap small{color:var(--gold);font-weight:700;letter-spacing:1px}.fam .cap h3{margin:4px 0 4px;font-size:clamp(20px,3.4vw,30px)}.fam .cap p{margin:0;color:rgba(255,255,255,.85)}
 </style>
 </head>
 <body>
@@ -360,6 +377,11 @@ footer .cp{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top
 <section class="s" id="vibe"><div class="wrap">
  <div class="vibe rv" id="vibeBox"><div class="vibe-in"><small>কমল কলি স্পোর্টিং ক্লাব</small><h2>একসঙ্গে খেলি, একসঙ্গে গড়ি</h2><p>খেলার মাঠ থেকে সমাজ পর্যন্ত, সুস্থ ও ঐক্যবদ্ধ তরুণদের পথচলা।</p><a class="btn" href="membership.html" style="background:#f5b83d;color:#3b2400">সদস্য হোন</a><a class="btn" href="#history" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4)">আমাদের গল্প</a></div></div>
  <div class="vals" id="valsBox"></div>
+</div></section>
+
+<section class="s" id="family"><div class="wrap">
+ <div class="rv"><div class="eyebrow">আমাদের পরিবার</div><h2 class="t">তরুণদের এক পরিবার</h2></div>
+ <div class="fam rv"><img src="images/bg-club.jpg" alt="কমল কলি স্পোর্টিং ক্লাবের সদস্যরা" loading="lazy"><div class="cap"><small>কমল কলি স্পোর্টিং ক্লাব</small><h3>একসঙ্গে খেলি, একসঙ্গে গড়ি</h3><p>বন্দর, পোর্ট কলোনি, চট্টগ্রাম</p></div></div>
 </div></section>
 
 <section class="s hidden" id="daysHome"><div class="wrap">
@@ -684,7 +706,7 @@ function reveal(){
 build();
 /* ---- পেজ সিস্টেম: নিচে স্ক্রল না করে প্রতিটি অংশ আলাদা পেজে খোলে ---- */
 (function(){
-var PAGES={home:['home','statsWrap','hubsec','vibe','daysHome','newsHome','tick','emg'],about:['about','rules'],history:['history','bnp'],activities:['activities','matches'],committee:['founder','committee','webfounder'],notices:['notices','gallery'],join:['join','faq'],contact:['contact','donate']};
+var PAGES={home:['home','statsWrap','hubsec','vibe','family','daysHome','newsHome','tick','emg'],about:['about','rules'],history:['history','bnp'],activities:['activities','matches'],committee:['founder','committee','webfounder'],notices:['notices','gallery'],join:['join','faq'],contact:['contact','donate']};
 var OF={};Object.keys(PAGES).forEach(function(p){PAGES[p].forEach(function(id){OF[id]=p})});
 OF.hubsec='home';
 var cur='home',anchor='';
