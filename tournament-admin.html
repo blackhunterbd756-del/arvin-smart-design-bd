@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://prpzuxywmndbgbzklkdz.supabase.co https://api.github.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<script src="site.js"></script>
+<script src="supabase-config.js?v=5"></script>
+<script src="sb.js?v=5"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>টুর্নামেন্ট ম্যানেজার | কমল কলি স্পোর্টিং ক্লাব</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF0123456789&display=swap">
+<style>
+:root{--navy:#071a45;--blue:#2563eb;--gold:#f5b83d;--ink:#142036;--muted:#5a6a82;--line:#dbe4f2}
+*{box-sizing:border-box}
+body{margin:0;background:#eef3fb;color:var(--ink);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,Arial,sans-serif;font-size:16px;line-height:1.6}
+.top{background:linear-gradient(135deg,#071a45,#0b2a6f);color:#fff}
+.top-in{max-width:760px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.top a{color:#cfe0ff;text-decoration:none}.top b{flex:1}
+main{max-width:760px;margin:16px auto 40px;padding:0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 10px 30px rgba(10,30,80,.06)}
+h1,h2{margin:0 0 10px;color:var(--navy)}h1{font-size:24px}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #c8d4e8;border-radius:12px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px 16px;cursor:pointer;background:var(--navy);color:#fff}
+.btn.s{background:#eef3ff;color:var(--navy);padding:7px 12px;font-size:14px}.btn.d{background:#fdecea;color:#b3261e}
+.btn.g{background:#e6f6ec;color:#0b7a3b}
+.err{color:#c0262d;font-weight:600;margin-top:8px}.muted{color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs button{font:inherit;font-weight:600;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.it{border-left:5px solid #94a3b8}.it.new{border-color:var(--gold)}.it.approved{border-color:#22b455}.it.rejected{border-color:#d93025}
+.it pre{white-space:pre-wrap;word-break:break-word;font:inherit;margin:8px 0}
+.meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.badge{background:#fff3d1;color:#7a5200;border-radius:99px;padding:1px 10px;font-weight:700;font-size:13px}
+.hidden{display:none}textarea,select{width:100%;font:inherit;padding:11px 13px;border:1.5px solid #c8d4e8;border-radius:12px;background:#fff}textarea{min-height:90px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.g2{grid-template-columns:1fr}}
+.mi{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;background:#f8fbff}.sticky{position:sticky;bottom:0;background:#eef3fb;padding:10px 0}.ok{color:#0b7a3b;font-weight:600}
+.rg pre{white-space:pre-wrap;font:inherit;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in"><a href="tournament.html">← টুর্নামেন্ট পাতা</a><b>টুর্নামেন্ট ম্যানেজার</b><a href="#" id="out" class="hidden">বের হই</a></div></div>
+<main>
+ <div id="off" class="card hidden"><h1>এখনো চালু হয়নি</h1><p class="muted">সাইটের সার্ভার-সংযোগ বসানো হয়নি।</p></div>
+ <div id="login" class="card hidden">
+  <h1>প্রবেশ করুন</h1><p class="muted">শুধু অনুমোদিত কমিটির সদস্যদের জন্য।</p>
+  <label>ইউজারনেম</label><input id="u" autocapitalize="none" autocomplete="username">
+  <label>পাসওয়ার্ড</label><input id="p" type="password" autocomplete="current-password">
+  <div style="margin-top:14px"><button class="btn" id="go" type="button">প্রবেশ</button></div><div class="err" id="lerr"></div>
+ </div>
+ <div id="box" class="hidden">
+  <div class="card"><h1>১. টুর্নামেন্টের তথ্য</h1>
+   <label>টুর্নামেন্টের নাম</label><input id="t_name" placeholder="যেমন: কমল কলি কাপ ২০২৭">
+   <div class="g2"><div><label>খেলা</label><select id="t_game"><option>ফুটবল</option><option>ক্রিকেট</option><option>অন্যান্য</option></select></div>
+   <div><label>দল নিবন্ধন</label><select id="t_reg"><option value="1">খোলা</option><option value="0">বন্ধ</option></select></div>
+   <div><label>জয়ে পয়েন্ট</label><input id="t_win" type="number" min="0" value="3"></div><div><label>ড্রয়ে পয়েন্ট</label><input id="t_draw" type="number" min="0" value="1"></div>
+   <div><label>তারিখ (লেখা)</label><input id="i_dates" placeholder="যেমন: ২০–২৫ জানুয়ারি ২০২৭"></div><div><label>মাঠ</label><input id="i_venue"></div>
+   <div><label>নিবন্ধন ফি</label><input id="i_fee" placeholder="যেমন: ১০০০ টাকা"></div><div><label>পুরস্কার</label><input id="i_prize"></div>
+   <div><label>নিবন্ধনের শেষ দিন</label><input id="i_deadline" type="date"></div></div>
+   <label>নিয়মাবলি (প্রতি লাইনে একটি)</label><textarea id="i_rules"></textarea></div>
+  <div class="card"><h1>২. দল নিবন্ধনের আবেদন <span class="badge" id="rcnt"></span></h1><p class="muted">দলগুলো সাইট থেকে পাঠালে এখানে আসে। "দলে যোগ করুন" চাপলে দলের নাম নিচের তালিকায় ঢুকবে (পরে সংরক্ষণ করতে ভুলবেন না)।</p><div id="rlist"></div></div>
+  <div class="card"><h1>৩. অংশগ্রহণকারী দল</h1><label>প্রতি লাইনে একটি দল</label><textarea id="t_teams" rows="6"></textarea></div>
+  <div class="card"><h1>৪. খেলার সূচি ও ফলাফল</h1><p class="muted">দল লিখে "সব ম্যাচ তৈরি করুন" চাপুন। খেলা শেষে স্কোর লিখুন, পয়েন্ট টেবিল নিজে হিসাব হবে।</p>
+   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" id="gen" type="button">সব ম্যাচ তৈরি করুন</button><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="twice" style="width:auto"> হোম ও অ্যাওয়ে (দুইবার)</label></div>
+   <div id="ml"></div><div style="margin-top:12px"><button class="btn s" id="madd" type="button">+ নতুন ম্যাচ</button></div></div>
+  <div class="sticky"><button class="btn" id="save" type="button" style="width:100%">সংরক্ষণ করুন</button><div id="sm" style="margin-top:8px"></div></div>
+ </div>
+</main>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var BN='০১২৩৪৫৬৭৮৯';function bn(n){return String(n).replace(/\d/g,function(d){return BN[d]})}
+var M=[],R=[],dirty=false;
+function lines(v){return String(v||'').split(/\n+/).map(function(x){return x.trim()}).filter(Boolean).filter(function(x,i,a){return a.indexOf(x)===i})}
+function teams(){return lines($('t_teams').value)}
+function mark(){dirty=true;$('sm').textContent=''}
+function opt(sel,list,v){sel.innerHTML='<option value="">দল বাছুন</option>'+list.map(function(n){return '<option>'+esc(n)+'</option>'}).join('');if(v&&list.indexOf(v)<0)sel.innerHTML+='<option>'+esc(v)+'</option>';sel.value=v||''}
+function drawM(){var h=$('ml');h.innerHTML='';var T=teams();if(!M.length)h.innerHTML='<p class="muted">এখনো কোনো ম্যাচ নেই।</p>';
+ M.forEach(function(m,i){var d=document.createElement('div');d.className='mi';
+  d.innerHTML='<div class="g2"><div><label>দল ১</label><select data-k="a"></select></div><div><label>দল ২</label><select data-k="b"></select></div>'+
+  '<div><label>দল ১ স্কোর</label><input data-k="sa" type="number" min="0"></div><div><label>দল ২ স্কোর</label><input data-k="sb" type="number" min="0"></div>'+
+  '<div><label>তারিখ</label><input data-k="date" type="date"></div><div><label>সময়</label><input data-k="time" type="time"></div>'+
+  '<div><label>পর্ব</label><input data-k="round" placeholder="গ্রুপ / সেমিফাইনাল"></div><div><label>মাঠ</label><input data-k="venue"></div></div>'+
+  '<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-k="ko" style="width:auto"> নকআউট/ফাইনাল (পয়েন্ট টেবিলে গণনা নয়)</label><div style="margin-top:8px"><button type="button" class="btn s d">মুছুন</button></div>';
+  [].forEach.call(d.querySelectorAll('[data-k]'),function(x){var k=x.getAttribute('data-k');
+   if(x.tagName==='SELECT')opt(x,T,m[k]);else if(x.type==='checkbox')x.checked=!!m[k];else x.value=m[k]==null?'':m[k];
+   x.oninput=x.onchange=function(){m[k]=x.type==='checkbox'?x.checked:x.value;mark()}});
+  d.querySelector('button').onclick=function(){if(confirm('এই ম্যাচ মুছবেন?')){M.splice(i,1);mark();drawM()}};h.appendChild(d)})}
+$('t_teams').oninput=function(){mark()};$('t_teams').onchange=drawM;
+['t_name','t_game','t_reg','t_win','t_draw','i_dates','i_venue','i_fee','i_prize','i_deadline','i_rules'].forEach(function(i){$(i).oninput=$(i).onchange=mark});
+$('madd').onclick=function(){M.push({a:'',b:'',sa:'',sb:'',date:'',time:'',round:'',venue:'',ko:false});mark();drawM()};
+$('gen').onclick=function(){var T=teams();if(T.length<2){alert('আগে কমপক্ষে দুটি দল লিখুন।');return}var tw=$('twice').checked,add=[];
+ function has(x,y){return M.some(function(m){return m.a===x&&m.b===y||(!tw&&m.a===y&&m.b===x)})}
+ for(var i=0;i<T.length;i++)for(var j=i+1;j<T.length;j++){if(!has(T[i],T[j]))add.push(nm(T[i],T[j]));if(tw&&!has(T[j],T[i]))add.push(nm(T[j],T[i]))}
+ if(!add.length){alert('সব ম্যাচ আগেই তৈরি।');return}if(!confirm(add.length+'টি নতুন ম্যাচ যোগ হবে। এগোবেন?'))return;M=M.concat(add);mark();drawM()};
+function nm(a,b){return {a:a,b:b,sa:'',sb:'',date:'',time:'',round:'লিগ',venue:'',ko:false}}
+function teamName(msg){var m=/^দল:\s*(.+)$/m.exec(msg||'');return m?m[1].trim():''}
+function drawR(){var P=R.filter(function(r){return r.status==='new'});$('rcnt').textContent=P.length?bn(P.length)+'টি নতুন':'';
+ $('rlist').innerHTML=R.length?R.map(function(r){var n=teamName(r.message),st=r.status;return '<div class="mi rg"><b>'+esc(n||'দল')+'</b> <span class="muted">'+(st==='approved'?'✅ যোগ হয়েছে':st==='rejected'?'❌ বাতিল':'নতুন')+'</span><pre>'+esc(r.message)+'</pre>'+(st==='new'?'<button class="btn g s" data-a="ok" data-id="'+esc(r.id)+'">দলে যোগ করুন</button> <button class="btn d s" data-a="no" data-id="'+esc(r.id)+'">বাতিল</button>':'')+'</div>'}).join(''):'<p class="muted">কোনো আবেদন নেই।</p>'}
+$('rlist').onclick=function(e){var b=e.target.closest('button[data-a]');if(!b)return;var id=b.getAttribute('data-id'),r=R.filter(function(x){return String(x.id)===id})[0];if(!r)return;
+ var ok=b.getAttribute('data-a')==='ok';if(ok){var n=teamName(r.message);if(!n){alert('দলের নাম পাওয়া যায়নি।');return}var T=teams();if(T.indexOf(n)<0){T.push(n);$('t_teams').value=T.join('\n');mark();drawM()}}
+ KKsb.setStatus(id,ok?'approved':'rejected').then(function(){r.status=ok?'approved':'rejected';drawR();if(ok)$('sm').innerHTML='<span class="ok">দল তালিকায় যোগ হয়েছে। নিচে "সংরক্ষণ করুন" চাপুন।</span>'}).catch(function(x){alert(x.message)})};
+function fill(t){t=t||{};var i=t.info||{};$('t_name').value=t.name||'';$('t_game').value=t.game||'ফুটবল';$('t_reg').value=t.regOpen===false?'0':'1';$('t_win').value=t.win==null?3:t.win;$('t_draw').value=t.draw==null?1:t.draw;
+ $('i_dates').value=i.dates||'';$('i_venue').value=i.venue||'';$('i_fee').value=i.fee||'';$('i_prize').value=i.prize||'';$('i_deadline').value=i.deadline||'';$('i_rules').value=i.rules||'';
+ $('t_teams').value=(t.teams||[]).join('\n');M=(t.matches||[]).map(function(m){return {a:m.a||'',b:m.b||'',sa:m.sa==null?'':m.sa,sb:m.sb==null?'':m.sb,date:m.date||'',time:m.time||'',round:m.round||'',venue:m.venue||'',ko:!!m.ko}});drawM()}
+function collect(){var T=teams(),o={name:$('t_name').value.trim(),game:$('t_game').value,regOpen:$('t_reg').value==='1',win:Math.max(0,parseInt($('t_win').value,10)||0),draw:Math.max(0,parseInt($('t_draw').value,10)||0),
+  info:{dates:$('i_dates').value.trim(),venue:$('i_venue').value.trim(),fee:$('i_fee').value.trim(),prize:$('i_prize').value.trim(),deadline:$('i_deadline').value,rules:$('i_rules').value.trim()},teams:T,
+  matches:M.filter(function(m){return m.a&&m.b&&m.a!==m.b}).map(function(m){var x={round:String(m.round).trim(),date:m.date,time:m.time,venue:String(m.venue).trim(),a:m.a,b:m.b,ko:!!m.ko};if(m.sa!==''&&m.sb!==''){x.sa=Math.max(0,parseInt(m.sa,10)||0);x.sb=Math.max(0,parseInt(m.sb,10)||0)}return x})};return o}
+$('save').onclick=function(){var b=$('save');b.disabled=true;$('sm').textContent='সংরক্ষণ হচ্ছে…';
+ KKsb.site().then(function(d){d=d&&typeof d==='object'?d:{};d.tournament=collect();return KKsb.saveSite(d)}).then(function(){dirty=false;$('sm').innerHTML='<span class="ok">সংরক্ষিত হয়েছে ✓ সাইটে নতুন তথ্য এখন দেখা যাবে।</span>'}).catch(function(x){$('sm').innerHTML='<span class="err">সংরক্ষণ হয়নি: '+esc(x.message||'সমস্যা')+'</span>'}).then(function(){b.disabled=false})};
+window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
+function load(){$('login').classList.add('hidden');$('box').classList.remove('hidden');$('out').classList.remove('hidden');
+ KKsb.isApprover().then(function(ap){if(!ap){alert('এই পাতা শুধু অনুমোদনকারীদের জন্য।');location.href='member.html';return}
+  return Promise.all([KKsb.site(),KKsb.list()]).then(function(x){fill(x[0]&&x[0].tournament);R=(x[1]||[]).filter(function(r){return r.kind==='tournament:team'});drawR()})}).catch(function(x){$('box').classList.add('hidden');$('out').classList.add('hidden');$('login').classList.remove('hidden');$('lerr').textContent=x.message||'সমস্যা'})}
+function login(){var u=$('u').value.trim(),p=$('p').value;if(!u||!p){$('lerr').textContent='ইউজারনেম ও পাসওয়ার্ড লিখুন।';return}$('lerr').textContent='যাচাই করা হচ্ছে…';$('go').disabled=true;
+ KKsb.login(u,p).then(function(){$('lerr').textContent='';load()}).catch(function(x){$('lerr').textContent=x.message||'সমস্যা হয়েছে।'}).then(function(){$('go').disabled=false})}
+$('go').onclick=login;$('p').addEventListener('keydown',function(e){if(e.key==='Enter')login()});
+$('out').onclick=function(e){e.preventDefault();KKsb.logout();location.reload()};
+if(!window.KKsb||!KKsb.enabled){$('off').classList.remove('hidden')}else if(KKsb.user()){load()}else{$('login').classList.remove('hidden')}
+})();
+</script>
+</body>
+</html>
