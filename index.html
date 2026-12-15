@@ -332,6 +332,9 @@ h2.t:after{content:"";display:block;width:54px;height:4px;border-radius:4px;marg
 .fam img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover}
 .fam .cap{position:absolute;left:0;right:0;bottom:0;padding:70px 22px 20px;background:linear-gradient(180deg,transparent,rgba(5,16,47,.92))}
 .fam .cap small{color:var(--gold);font-weight:700;letter-spacing:1px}.fam .cap h3{margin:4px 0 4px;font-size:clamp(20px,3.4vw,30px)}.fam .cap p{margin:0;color:rgba(255,255,255,.85)}
+#members{background:rgba(255,255,255,.93) !important}
+.mcnt{font-size:.55em;background:var(--gold);color:#3b2400;border-radius:99px;padding:2px 12px;vertical-align:middle}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:6px}.mem{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 4px 12px rgba(10,30,80,.05)}.mem i{font-style:normal;flex:0 0 38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--navy2),var(--blue));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}.mem span{font-weight:600;color:var(--navy);line-height:1.3}
 </style>
 </head>
 <body>
@@ -431,6 +434,12 @@ h2.t:after{content:"";display:block;width:54px;height:4px;border-radius:4px;marg
  <div class="rv"><div class="eyebrow">নেতৃত্ব</div><h2 class="t" id="comTitle">আহ্বায়ক কমিটি</h2>
  <p class="lead">সংগঠন পরিচালনার দায়িত্বে যাঁরা আছেন।</p></div>
  <div class="grid" id="comGrid"></div>
+</div></section>
+
+<section class="s hidden" id="members"><div class="wrap">
+ <div class="rv"><div class="eyebrow">সদস্য</div><h2 class="t">আমাদের সদস্যরা <span id="memCnt" class="mcnt"></span></h2>
+ <p class="lead">যাঁরা ক্লাবের সঙ্গে আছেন (সদস্যের অনুমতিক্রমে নাম দেওয়া হয়েছে)।</p></div>
+ <div class="mgrid" id="memGrid"></div>
 </div></section>
 
 <section class="s hidden" id="webfounder"><div class="wrap">
@@ -616,6 +625,10 @@ $('comGrid').innerHTML=SITE.committee.filter(function(p){return p&&p.name}).map(
  var ph=safeUrl(p.photo),inner=ph?'<img src="'+esc(ph)+'" alt="'+esc(p.name)+'" loading="lazy">':esc(String(p.name).trim().charAt(0));
  return '<div class="card person rv"><div class="avatar"><div>'+inner+'</div></div><b>'+esc(p.name)+'</b><span>'+esc(p.role||'')+'</span>'+(function(){var d=digits(p.phone);if(!/^(88)?01\d{9}$/.test(d))return '';var w=/^01/.test(d)?'88'+d:d;return '<div class="pc"><a href="tel:'+esc(d)+'">'+esc(p.phone)+'</a><div><a class="b1" href="tel:'+esc(d)+'">কল</a><a class="b2" href="https://wa.me/'+w+'" target="_blank" rel="noopener">WhatsApp</a></div></div>'})()+'</div>';
 }).join('');
+(function(){var L=(Array.isArray(SITE.members)?SITE.members:[]).filter(function(m){return m&&typeof m.name==='string'&&m.name.trim()}),h=$('members');if(!h)return;
+ if(!L.length){h.classList.add('hidden');return}
+ $('memCnt').textContent=bn(L.length)+' জন';
+ $('memGrid').innerHTML=L.map(function(m){return '<div class="mem"><i>'+esc(m.name.trim().replace(/^(মোঃ|মোহাম্মদ|মোঃ)\s*/,'').charAt(0))+'</i><span>'+esc(m.name.trim())+'</span></div>'}).join('');h.classList.remove('hidden')})();
 var ns=SITE.notices.slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))});
 $('noticeList').innerHTML=ns.length?ns.map(function(n){
  var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(n.date||''),d=m?'<div class="date">'+bn(Number(m[3]))+'<small>'+M[Number(m[2])-1]+' '+bn(m[1])+'</small></div>':'';
@@ -706,7 +719,7 @@ function reveal(){
 build();
 /* ---- পেজ সিস্টেম: নিচে স্ক্রল না করে প্রতিটি অংশ আলাদা পেজে খোলে ---- */
 (function(){
-var PAGES={home:['home','statsWrap','hubsec','vibe','family','daysHome','newsHome','tick','emg'],about:['about','rules'],history:['history','bnp'],activities:['activities','matches'],committee:['founder','committee','webfounder'],notices:['notices','gallery'],join:['join','faq'],contact:['contact','donate']};
+var PAGES={home:['home','statsWrap','hubsec','vibe','family','daysHome','newsHome','tick','emg'],about:['about','rules'],history:['history','bnp'],activities:['activities','matches'],committee:['founder','committee','members','webfounder'],notices:['notices','gallery'],join:['join','faq'],contact:['contact','donate']};
 var OF={};Object.keys(PAGES).forEach(function(p){PAGES[p].forEach(function(id){OF[id]=p})});
 OF.hubsec='home';
 var cur='home',anchor='';
@@ -776,8 +789,8 @@ function newsBits(){var N=Array.isArray(SITE.notices)?SITE.notices.filter(functi
 /* সম্পাদনা প্যানেল (admin.html) থেকে সংরক্ষিত তথ্য থাকলে তা দিয়ে লেখা বদলায় */
 try{(window.KKsb?KKsb.site():fetch('site-data.json?v='+Date.now()).then(function(r){return r.ok?r.json():null})).then(function(d){
  if(!d||typeof d!=='object')return;
- var arrays={about:1,aims:1,committee:1,notices:1,stats:1,gallery:1,matches:1,history:1,bnp:1,faq:1,rules:1,days:1};
- ['intro','about','aims','committeeTitle','committee','notices','contact','stats','gallery','matches','history','bnp','faq','rules','donate','founder','webFounder','days'].forEach(function(k){
+ var arrays={about:1,aims:1,committee:1,notices:1,stats:1,gallery:1,matches:1,history:1,bnp:1,faq:1,rules:1,days:1,members:1};
+ ['intro','about','aims','committeeTitle','committee','notices','contact','stats','gallery','matches','history','bnp','faq','rules','donate','founder','webFounder','days','members'].forEach(function(k){
   var v=d[k];if(v===undefined||v===null)return;
   if(arrays[k]?Array.isArray(v):((k==='contact'||k==='donate'||k==='founder'||k==='webFounder')?typeof v==='object'&&!Array.isArray(v):typeof v==='string'))SITE[k]=v;
  });
