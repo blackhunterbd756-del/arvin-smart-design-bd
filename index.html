@@ -346,11 +346,12 @@ h2.t:after{content:"";display:block;width:54px;height:4px;border-radius:4px;marg
 .emg .wrap>span:last-child{flex:1 1 100%;display:flex;gap:10px}
 .emg .wrap>span:last-child a{flex:1;text-align:center;padding:10px 14px;font-size:15px}
 @media(min-width:700px){.emg .wrap>span:first-child{flex:1 1 auto}.emg .wrap>span:last-child{flex:0 0 auto}.emg .wrap>span:last-child a{flex:none}}
-/* স্ট্যাট কার্ড ও ঘড়ি: স্পষ্ট ও গাঢ় */
-.hero .stat{background:linear-gradient(160deg,rgba(7,26,69,.88),rgba(11,42,111,.82)) !important;border:1px solid rgba(245,184,61,.45) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:0 10px 24px rgba(0,0,0,.35)}
-.hero .stat b{text-shadow:none}.hero .stat span{color:#fff !important;font-size:14.5px;font-weight:500}
-.clk{background:linear-gradient(160deg,rgba(7,26,69,.9),rgba(5,18,55,.86)) !important;border:1px solid rgba(255,255,255,.28) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:0 10px 24px rgba(0,0,0,.35)}
-.clk small,.clk .ln{color:#fff !important}
+/* স্ট্যাট কার্ড ও ঘড়ি: স্বচ্ছ, পেছনের ছবি দেখা যায় */
+.hero .stat{background:rgba(5,16,47,.26) !important;border:1px solid rgba(255,255,255,.28) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:none !important;text-align:left !important;padding:14px 16px !important;border-radius:16px}
+.hero .stat b{color:var(--gold) !important;font-size:30px !important;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.65)}
+.hero .stat span{color:rgba(255,255,255,.92) !important;font-size:13.5px !important;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.75)}
+.clk{background:rgba(5,16,47,.30) !important;border:1px solid rgba(255,255,255,.26) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:none !important}
+.clk small,.clk .ln{color:#fff !important;text-shadow:0 1px 8px rgba(0,0,0,.75)}.clk .tm{text-shadow:0 2px 10px rgba(0,0,0,.65)}
 </style>
 </head>
 <body>
