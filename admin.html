@@ -134,6 +134,12 @@ code{background:#eef2f8;padding:1px 6px;border-radius:6px;font-size:14px;word-br
   <label class="f">বাণী / কথা</label><textarea id="wf_msg" placeholder="ওয়েবসাইট বানানোর উদ্দেশ্য ও বার্তা…"></textarea>
  </div>
 
+ <div class="card" id="bkCard">
+  <h2>💾 ব্যাকআপ (সব তথ্য ডাউনলোড)</h2>
+  <p class="muted">সাইটের সব লেখা, কমিটি, নোটিশ, সদস্য, টুর্নামেন্ট ও সব আবেদন একটি ফাইলে ডাউনলোড হবে। মাসে একবার করে রাখুন এবং ফাইলটি নিরাপদ জায়গায় রাখুন (এতে সদস্যদের ফোন নম্বর থাকে, কাউকে দেবেন না)।</p>
+  <button type="button" class="btn" id="bkBtn">⬇ ব্যাকআপ ডাউনলোড করুন</button> <span class="muted" id="bkSt"></span>
+ </div>
+
  <div class="card" id="propCard" style="display:none">
   <h2>সদস্যদের পাঠানো নোটিশ প্রস্তাব <span class="muted" id="propCnt"></span></h2>
   <p class="muted">"অনুমোদন" চাপলে নোটিশ সঙ্গে সঙ্গে সাইটে চলে যাবে।</p>
@@ -695,6 +701,14 @@ $('saveBtn').onclick=function(){
 /* সংরক্ষিত টোকেন থাকলে স্বয়ংক্রিয় প্রবেশ */
 try{var st=localStorage.getItem('kk_token');if(st){$('tok').value=st;$('remember').checked=true;doLogin()}}catch(e){}
 })();
+
+$('bkBtn').onclick=function(){var st=$('bkSt');st.textContent='সংগ্রহ হচ্ছে…';
+ Promise.all([KKsb.site().catch(function(){return null}),KKsb.list().catch(function(){return []}),KKsb.proposals().catch(function(){return []})]).then(function(a){
+  var d={তারিখ:new Date().toISOString(),site:a[0],applications:a[1],notice_proposals:a[2]};
+  var b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'}),l=document.createElement('a');
+  l.href=URL.createObjectURL(b);l.download='komolkoli-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(l);l.click();l.remove();
+  st.textContent='✅ ডাউনলোড হয়েছে ('+(a[1].length)+'টি আবেদন)';
+ }).catch(function(e){st.textContent='ব্যর্থ: '+e.message})};
 </script>
 </body>
 </html>
